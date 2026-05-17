@@ -20,10 +20,13 @@ export default async function handler(req, res) {
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { body = {}; }
   }
+  const incomingMessages = body && body.messages;
   const prompt = body && body.prompt;
-  if (!prompt || typeof prompt !== 'string') {
-    return res.status(400).json({ error: 'Missing "prompt" string' });
+  const hasMessages = Array.isArray(incomingMessages) && incomingMessages.length > 0;
+  if (!hasMessages && (!prompt || typeof prompt !== 'string')) {
+    return res.status(400).json({ error: 'Missing "messages" array or "prompt" string' });
   }
+  const messages = hasMessages ? incomingMessages : [{ role: 'user', content: prompt }];
 
   try {
     const upstream = await fetch(GROQ_ENDPOINT, {
@@ -35,10 +38,10 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: 'user', content: prompt }],
+        messages: messages,
         temperature: 0.6,
         top_p: 0.9,
-        max_tokens: 800,
+        max_tokens: 280,
         stream: false
       })
     });
