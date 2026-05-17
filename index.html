@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="image-slot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   /* ============ TOKENS ============ */
   :root {
@@ -186,7 +187,7 @@
     display: grid; place-items: center;
     overflow: hidden;
   }
-  .nav-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; }
+  .nav-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1.18); }
   .nav-brand .wordmark {
     font-family: var(--font-display);
     font-weight: 700;
@@ -404,7 +405,7 @@
     display: grid; place-items: center;
     box-shadow: 0 30px 80px -20px rgba(165,28,32,0.45), inset 0 0 0 1px rgba(255,255,255,0.04);
   }
-  .hero-logo image-slot { width: 100%; height: 100%; --shape-radius: 50%; }
+  .hero-logo image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1.18); }
 
   /* Circular text around logo */
   .hero-logo .circle-text {
@@ -1186,7 +1187,7 @@
     overflow: hidden;
     margin-bottom: 24px;
   }
-  .footer-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; }
+  .footer-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1.18); }
   .footer-brand .wordmark {
     font-family: var(--font-display);
     font-weight: 700;
@@ -1401,6 +1402,7 @@
   .chat-head .avatar image-slot {
     width: 100%; height: 100%;
     --shape-radius: 50%;
+    transform: scale(1.18);
   }
   .chat-head .info { flex: 1; min-width: 0; }
   .chat-head .name {
@@ -2786,11 +2788,11 @@
       </a>
     </div>
 
-    <div class="students-card reveal">
+    <div class="students-card reveal" id="nextTrainCard">
       <div class="eyebrow"><span class="dot"></span>Próximo treino disponível</div>
-      <div class="num">19<span class="accent">:</span>30</div>
-      <div class="copy">Hoje · Gi · Tatame principal</div>
-      <a href="#" class="btn btn-primary" data-open-chat-session>
+      <div class="num" id="nextTrainNum">19<span class="accent">:</span>30</div>
+      <div class="copy" id="nextTrainCopy">Hoje · Gi · Tatame principal</div>
+      <a href="#" class="btn btn-primary" id="nextTrainCta" data-open-chat-session>
         Reservar minha vaga <span class="arrow"></span>
       </a>
     </div>
@@ -3486,10 +3488,10 @@ TOM:
           ['Turma', TYPE_LABEL[f.data.type]],
           ['Faixa', formatBelt(f.data.belt, f.data.type)]
         ], function() {
-          // Adiciona o aluno experimental no roster do dia/horário correto
-          addLocalRoster(f.data.day, f.data.time, f.data.type, {
+          // INSERT no Supabase (fire-and-forget, UX otimista)
+          addSupabaseRoster(f.data.day, f.data.time, f.data.type, {
             name: f.data.name, belt: f.data.belt
-          });
+          }).catch(function(err) { console.error('[chat-trial] supabase:', err); });
           const msg = 'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.%0A%0A'
             + '*Nome:* ' + encodeURIComponent(f.data.name) + '%0A'
             + '*WhatsApp:* ' + encodeURIComponent(f.data.phone) + '%0A'
@@ -3539,9 +3541,10 @@ TOM:
           ['Nome', f.data.name],
           ['Faixa', formatBelt(f.data.belt, f.data.type)]
         ], function() {
-          addLocalRoster(f.data.day, f.data.time, f.data.type, {
+          // INSERT no Supabase (fire-and-forget, UX otimista)
+          addSupabaseRoster(f.data.day, f.data.time, f.data.type, {
             name: f.data.name, belt: f.data.belt
-          });
+          }).catch(function(err) { console.error('[chat-session] supabase:', err); });
           const firstName = f.data.name.split(/\s+/)[0];
           renderMessage('ai', 'Presença confirmada, ' + firstName + '. Você está no roster da ' + DAY_FULL[f.data.day] + ' às ' + f.data.time + '. Boas mãos no tatame.');
           bookingFlow = null;
@@ -3665,7 +3668,12 @@ TOM:
     el.addEventListener('click', function(e) {
       e.preventDefault();
       openChat();
-      setTimeout(function() { startSessionFlow(); }, 250);
+      if (el.id === 'nextTrainCta' && currentNextSession) {
+        const s = currentNextSession;
+        setTimeout(function() { startSessionFlowPrefilled(s.day, s.time, s.type); }, 250);
+      } else {
+        setTimeout(function() { startSessionFlow(); }, 250);
+      }
     });
   });
 
@@ -3806,21 +3814,64 @@ TOM:
   function formatBelt(belt, type) {
     return type === 'juvenil' ? belt : 'Faixa ' + belt.toLowerCase();
   }
-  function rosterKey(day, time, type) {
-    return 'imperial-roster::' + day + '::' + time + '::' + type;
+  /* ---------- Supabase roster (substitui localStorage) ---------- */
+  const SUPA_URL = 'https://hemventterwovmirfohx.supabase.co';
+  const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlbXZlbnR0ZXJ3b3ZtaXJmb2h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMzgyODUsImV4cCI6MjA5NDYxNDI4NX0.9kuTMBliJi4Fy3rdemXbAZRq4qkQAF7N9clU8Nh-XpU';
+  let _supa = null;
+  function supa() {
+    if (_supa) return _supa;
+    if (!window.supabase) { console.warn('[supabase] SDK não carregada'); return null; }
+    _supa = window.supabase.createClient(SUPA_URL, SUPA_ANON);
+    return _supa;
   }
-  function getLocalRoster(day, time, type) {
-    try {
-      const raw = localStorage.getItem(rosterKey(day, time, type));
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) { return []; }
+
+  // Mapa dia da semana ("Seg") → próxima data ISO local (YYYY-MM-DD)
+  const _DOW = { Seg: 1, Ter: 2, Qua: 3, Qui: 4, Sex: 5 };
+  function meetingDateFor(day) {
+    const target = _DOW[day] || 1;
+    const now = new Date();
+    const delta = (target - now.getDay() + 7) % 7;
+    const d = new Date(now);
+    d.setDate(now.getDate() + delta);
+    const off = d.getTimezoneOffset();
+    return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
   }
-  function addLocalRoster(day, time, type, entry) {
-    try {
-      const list = getLocalRoster(day, time, type);
-      list.push({ name: entry.name, belt: entry.belt, t: Date.now() });
-      localStorage.setItem(rosterKey(day, time, type), JSON.stringify(list));
-    } catch (e) {}
+
+  // Leitura: SELECT direto via anon (RLS permite select público)
+  async function getSupabaseRoster(day, time, type) {
+    const client = supa();
+    if (!client) return [];
+    const turma = TYPE_LABEL[type];
+    const { data, error } = await client
+      .from('presencas')
+      .select('nome, confirmado_em')
+      .eq('turma', turma)
+      .eq('horario', time)
+      .eq('data_treino', meetingDateFor(day))
+      .order('confirmado_em', { ascending: true });
+    if (error) { console.warn('[supabase] roster fetch:', error.message); return []; }
+    return (data || []).map(function(r) {
+      return { name: r.nome, belt: '', t: new Date(r.confirmado_em).getTime() };
+    });
+  }
+
+  // Escrita: POST /api/presenca (server-side com service_role — RLS bloqueia anon)
+  async function addSupabaseRoster(day, time, type, entry) {
+    const r = await fetch('/api/presenca', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nome: entry.name,
+        turma: TYPE_LABEL[type],
+        horario: time,
+        data_treino: meetingDateFor(day)
+      })
+    });
+    if (!r.ok) {
+      const detail = await r.text().catch(function(){return '';});
+      throw new Error('Insert failed: ' + detail.slice(0, 200));
+    }
+    return r.json();
   }
 
   function hashStr(s) {
@@ -3828,7 +3879,7 @@ TOM:
     for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
     return Math.abs(h);
   }
-  function rosterFor(day, time, type) {
+  async function rosterFor(day, time, type) {
     const pool = type === 'juvenil' ? ROSTER_KIDS : ROSTER_ADULT;
     const key = day + '-' + time + '-' + type;
     let seed = hashStr(key);
@@ -3842,10 +3893,11 @@ TOM:
       usedIdx.add(idx);
       picks.push(pool[idx]);
     }
-    // Prepend user-added entries (most recent first)
-    const userEntries = getLocalRoster(day, time, type);
+    // Prepend entradas REAIS do Supabase (mais recente primeiro)
+    const userEntries = await getSupabaseRoster(day, time, type);
     const userPicks = userEntries.slice().reverse().map(function(u) {
-      return [u.name, formatBelt(u.belt, type), true];
+      // Sem belt persistido no Supabase — só nome
+      return [u.name, type === 'juvenil' ? 'Juvenil' : 'Faixa branca', true];
     });
     return userPicks.concat(picks);
   }
@@ -3887,8 +3939,8 @@ TOM:
       + '<p class="legal">Seu nome aparece na lista de confirmados acima. Sem WhatsApp, sem etapa extra.</p>';
   }
 
-  function renderRoster(day, time, type, newName) {
-    const roster = rosterFor(day, time, type);
+  async function renderRoster(day, time, type, newName) {
+    const roster = await rosterFor(day, time, type);
     bkCountEl.textContent = roster.length;
     bkRosterEl.innerHTML = roster.map(function(r) {
       const name = r[0], belt = r[1];
@@ -3951,10 +4003,14 @@ TOM:
     if (!name || !belt) return;
 
     const day = currentBooking.day, time = currentBooking.time, type = currentBooking.type;
-    addLocalRoster(day, time, type, { name: name, belt: belt });
 
-    // Re-render roster, highlight the new entry
-    renderRoster(day, time, type, name);
+    // INSERT no Supabase via /api/presenca, depois re-render
+    addSupabaseRoster(day, time, type, { name: name, belt: belt })
+      .then(function() { return renderRoster(day, time, type, name); })
+      .catch(function(err) {
+        console.error('[booking] supabase insert:', err);
+        renderRoster(day, time, type, name);
+      });
 
     // Swap form for success state
     const form = document.getElementById('bookingForm');
@@ -4003,6 +4059,82 @@ TOM:
       });
     });
   })();
+
+  /* --------- Próximo treino dinâmico (students-card) --------- */
+  // Calcula a próxima sessão a partir do CHAT_SCHEDULE + Date(),
+  // renderiza no card e atualiza a cada 60s. O botão "Reservar minha
+  // vaga" abre o chat já no fluxo session com day/time/type prefilled.
+  const DAY_ORDER = ['Seg','Ter','Qua','Qui','Sex'];
+  const JS_TO_DAY = { 1:'Seg', 2:'Ter', 3:'Qua', 4:'Qui', 5:'Sex' };
+  let currentNextSession = null;
+
+  function timeToMinutes(t) {
+    const clean = t.replace('h','');
+    const parts = clean.split(':');
+    const h = parseInt(parts[0], 10);
+    const m = parts[1] ? parseInt(parts[1], 10) : 0;
+    return h * 60 + m;
+  }
+
+  function computeNextSession(now) {
+    now = now || new Date();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    const todayName = JS_TO_DAY[now.getDay()] || null;
+    if (todayName) {
+      const sessions = CHAT_SCHEDULE[todayName] || [];
+      const up = sessions.find(function(s){ return timeToMinutes(s.t) > cur; });
+      if (up) return { day: todayName, time: up.t, type: up.k, isToday: true, isTomorrow: false, label: 'HOJE' };
+    }
+    const startIdx = todayName ? DAY_ORDER.indexOf(todayName) : -1;
+    for (let i = 1; i <= 7; i++) {
+      const idx = (startIdx + i + 7) % 7;
+      const cand = DAY_ORDER[idx];
+      if (!cand) continue;
+      const sessions = CHAT_SCHEDULE[cand];
+      if (!sessions || !sessions.length) continue;
+      const first = sessions[0];
+      const isTomorrow = (i === 1) && (todayName !== null);
+      return { day: cand, time: first.t, type: first.k, isToday: false, isTomorrow: isTomorrow, label: isTomorrow ? 'AMANHÃ' : cand.toUpperCase() };
+    }
+    return { day: 'Seg', time: '08h', type: 'gi', isToday: false, isTomorrow: false, label: 'SEG' };
+  }
+
+  function formatNumTime(t) {
+    const clean = t.replace('h','');
+    if (clean.indexOf(':') >= 0) {
+      const parts = clean.split(':');
+      return parts[0] + '<span class="accent">:</span>' + parts[1];
+    }
+    return clean + '<span class="accent">h</span>';
+  }
+
+  function renderNextSession(s) {
+    const numEl = document.getElementById('nextTrainNum');
+    const copyEl = document.getElementById('nextTrainCopy');
+    if (!numEl || !copyEl) return;
+    numEl.innerHTML = formatNumTime(s.time);
+    const tatame = s.type === 'juvenil' ? 'Tatame infantil' : 'Tatame principal';
+    copyEl.innerHTML = s.label + ' · ' + TYPE_LABEL[s.type] + ' · ' + tatame;
+  }
+
+  function tickNextSession() {
+    currentNextSession = computeNextSession();
+    renderNextSession(currentNextSession);
+  }
+  tickNextSession();
+  setInterval(tickNextSession, 60000);
+
+  function startSessionFlowPrefilled(day, time, type) {
+    if (bookingFlow) cancelFlow(true);
+    clearTools();
+    clearSuggestions();
+    bookingFlow = { mode: 'session', step: 'name', data: { day: day, time: time, type: type } };
+    setQuickActive('session');
+    chatText.placeholder = 'Digite seu nome completo...';
+    renderMessage('ai', 'Beleza! Vou te colocar no roster de ' + DAY_FULL[day] + ' às ' + time + ' (' + TYPE_LABEL[type] + '). Pra fechar, qual seu nome?');
+    renderFlowControls();
+    chatText.focus();
+  }
 
   /* --------- Smooth anchor scroll (account for nav) --------- */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
