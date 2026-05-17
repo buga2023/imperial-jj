@@ -1,9 +1,9 @@
 // Serverless proxy for the Imperial AI chatbot.
-// Calls NVIDIA NIM (OpenAI-compatible) using NVIDIA_API_KEY from the host environment.
+// Calls Groq (OpenAI-compatible) using GROQ_API_KEY from the host environment.
 // Deploy on Vercel / Netlify (Edge or Node). Never inline the key in the client.
 
-const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
-const MODEL = process.env.NVIDIA_MODEL || 'meta/llama-3.3-70b-instruct';
+const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -11,9 +11,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.NVIDIA_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'NVIDIA_API_KEY not configured on the server' });
+    return res.status(500).json({ error: 'GROQ_API_KEY not configured on the server' });
   }
 
   let body = req.body;
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch(NVIDIA_ENDPOINT, {
+    const upstream = await fetch(GROQ_ENDPOINT, {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer ' + apiKey,
