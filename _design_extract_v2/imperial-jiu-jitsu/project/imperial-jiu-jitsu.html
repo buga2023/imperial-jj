@@ -1,0 +1,4006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Imperial Jiu Jitsu · Salvador, Bahia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="image-slot.js"></script>
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --site-bg: #ffffff;
+    --soft-bg: #ececec;
+    --dark-bg: #1a1a1c;
+    --charcoal: #2c2c2e;
+    --gray-700: #3a3a3c;
+    --gray-500: #5c5c5c;
+    --gray-400: #8a8a8a;
+    --gray-300: #c7c7c7;
+    --gray-200: #e0e0e0;
+    --red: #a51c20;
+    --red-bright: #c1212a;
+    --red-deep: #7a1418;
+    --black: #000000;
+    --white: #ffffff;
+
+    --font-display: 'Oswald', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --max-w: 1280px;
+    --pad-x: clamp(20px, 5vw, 80px);
+  }
+
+  /* ============ RESET ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--site-bg);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  input, select, textarea { font-family: inherit; font-size: inherit; }
+
+  /* ============ TYPE ============ */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gray-400);
+  }
+  .eyebrow.on-dark { color: rgba(255,255,255,0.55); }
+  .eyebrow .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--red);
+    margin-right: 10px;
+    transform: translateY(-2px);
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 32px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-radius: 0;
+    transition: all 0.3s var(--ease-out);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .btn .arrow {
+    width: 14px; height: 1px; background: currentColor;
+    position: relative;
+    transition: width 0.3s var(--ease-out);
+  }
+  .btn .arrow::after {
+    content: ''; position: absolute; right: 0; top: -3px;
+    width: 7px; height: 7px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .btn:hover .arrow { width: 22px; }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--black);
+    box-shadow: 0 0 0 1px var(--red), 0 14px 40px -10px rgba(165, 28, 32, 0.65);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .btn-secondary:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.06);
+    box-shadow: inset 0 0 0 1px var(--white);
+  }
+  .btn-ghost-dark {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--gray-300);
+  }
+  .btn-ghost-dark:hover {
+    border-color: var(--charcoal);
+    color: var(--black);
+  }
+
+  /* ============ LAYOUT ============ */
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+  }
+  section { position: relative; }
+  .section-pad { padding: clamp(80px, 12vw, 160px) 0; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: background 0.35s var(--ease-out), backdrop-filter 0.35s, border-color 0.35s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(26, 26, 28, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(255,255,255,0.06);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--white);
+  }
+  .nav-brand .mark {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--dark-bg);
+    border: 1px solid rgba(255,255,255,0.18);
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .nav-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; }
+  .nav-brand .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    line-height: 1;
+  }
+  .nav-brand .wordmark small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.78);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -6px;
+    width: 0; height: 2px; background: var(--red);
+    transition: width 0.3s var(--ease-out);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--red);
+    color: var(--white) !important;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--black); }
+  .nav-cta::after { display: none !important; }
+  @media (max-width: 880px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark-bg);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 140px 0 80px;
+  }
+  /* Subtle texture: diagonal lines + radial vignette */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 30%, rgba(165,28,32,0.18), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 100% 100%, rgba(165,28,32,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(135deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 14px);
+    background-size: 14px 14px;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  /* Watermark: large circular crest with monogram */
+  .hero-watermark {
+    position: absolute;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(900px, 90vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    display: grid; place-items: center;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .hero-watermark::before {
+    content: '';
+    position: absolute; inset: 8%;
+    border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,0.04);
+  }
+  .hero-watermark::after {
+    content: '';
+    position: absolute; inset: 18%;
+    border-radius: 50%;
+    border: 1px solid rgba(165,28,32,0.12);
+  }
+  .hero-watermark .glyph {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(280px, 38vw, 540px);
+    line-height: 1;
+    color: rgba(255,255,255,0.025);
+    letter-spacing: -0.04em;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+  @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; gap: 60px; } }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .hero-meta .bar {
+    width: 48px; height: 1px; background: var(--red);
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(56px, 9vw, 140px);
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .accent { color: var(--red); }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: heroRise 1.1s var(--ease-out) forwards;
+  }
+  .hero h1 .line:nth-child(2) span { animation-delay: 0.12s; }
+  .hero h1 .line:nth-child(3) span { animation-delay: 0.24s; }
+  @keyframes heroRise {
+    to { transform: translateY(0); }
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    max-width: 560px;
+    font-size: clamp(16px, 1.4vw, 18px);
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s var(--ease-out) forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-ctas {
+    margin-top: 44px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s var(--ease-out) forwards;
+  }
+
+  .hero-logo {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 360px;
+    margin-left: auto;
+    aspect-ratio: 1;
+    opacity: 0;
+    animation: fadeUp 1.1s 0.3s var(--ease-out) forwards;
+  }
+  .hero-logo .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-logo .ring.outer { animation: spin 60s linear infinite; }
+  .hero-logo .ring.outer::before,
+  .hero-logo .ring.outer::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    left: 50%;
+  }
+  .hero-logo .ring.outer::before { top: -4px; transform: translateX(-50%); }
+  .hero-logo .ring.outer::after { bottom: -4px; transform: translateX(-50%); }
+  .hero-logo .ring.inner { inset: 24px; border-color: rgba(255,255,255,0.06); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-logo .slot-wrap {
+    position: absolute; inset: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #2a2a2c, #0e0e0f);
+    display: grid; place-items: center;
+    box-shadow: 0 30px 80px -20px rgba(165,28,32,0.45), inset 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .hero-logo image-slot { width: 100%; height: 100%; --shape-radius: 50%; }
+
+  /* Circular text around logo */
+  .hero-logo .circle-text {
+    position: absolute;
+    inset: -10px;
+    pointer-events: none;
+  }
+  .hero-logo .circle-text svg { width: 100%; height: 100%; animation: spin 80s linear infinite; }
+  .hero-logo .circle-text text {
+    fill: rgba(255,255,255,0.45);
+    font-family: var(--font-display);
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    right: var(--pad-x);
+    color: rgba(255,255,255,0.4);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  @media (max-width: 960px) { .hero-scroll { display: none; } }
+  .hero-scroll .line-v {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollHint 2s ease-in-out infinite;
+  }
+  @keyframes scrollHint {
+    0%, 100% { transform: scaleY(1); transform-origin: top; }
+    50% { transform: scaleY(0.4); transform-origin: top; }
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 80px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--gray-200);
+    position: relative;
+  }
+  .section-head.on-dark { border-bottom-color: rgba(255,255,255,0.08); }
+  .section-head::after {
+    content: ''; position: absolute;
+    left: 0; bottom: -1px;
+    width: 80px; height: 2px;
+    background: var(--red);
+  }
+  .section-head .index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray-400);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-head .index::before {
+    content: ''; width: 24px; height: 1px; background: var(--red);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .section-head h2 .accent { color: var(--red); }
+  .section-head .lead {
+    max-width: 380px;
+    color: var(--gray-500);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .section-head.on-dark h2 { color: var(--white); }
+  .section-head.on-dark .lead { color: rgba(255,255,255,0.6); }
+  .section-head.on-dark .index { color: rgba(255,255,255,0.5); }
+  @media (max-width: 760px) {
+    .section-head { grid-template-columns: 1fr; }
+  }
+
+  /* ============ METODOLOGIA ============ */
+  .method {
+    background: var(--site-bg);
+    color: var(--charcoal);
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--gray-200);
+    border-left: 1px solid var(--gray-200);
+  }
+  @media (max-width: 960px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .method-grid { grid-template-columns: 1fr; } }
+
+  .method-card {
+    padding: 40px 32px 44px;
+    border-right: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    position: relative;
+    background: var(--white);
+    transition: background 0.4s var(--ease-out);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .method-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+    transform: scaleY(0.15);
+    transform-origin: top;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .method-card:hover { background: var(--soft-bg); }
+  .method-card:hover::before { transform: scaleY(1); }
+  .method-card .more {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .method-card .more .arrow-r {
+    width: 14px; height: 1px; background: currentColor;
+    position: relative;
+    transition: width 0.3s var(--ease-out);
+  }
+  .method-card .more .arrow-r::after {
+    content: ''; position: absolute; right: 0; top: -3px;
+    width: 7px; height: 7px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .method-card:hover .more { color: var(--red); }
+  .method-card:hover .more .arrow-r { width: 22px; }
+  .method-card .num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray-400);
+    letter-spacing: 0.2em;
+    margin-bottom: 90px;
+  }
+  .method-card h3 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  .method-card p {
+    margin: 0;
+    color: var(--gray-500);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ============ SCHEDULE ============ */
+  .schedule {
+    background: var(--dark-bg);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .schedule::before {
+    content: '';
+    position: absolute;
+    right: -200px; top: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(165,28,32,0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .schedule-legend {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .schedule-legend .item {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.7);
+  }
+  .schedule-legend .swatch {
+    width: 14px; height: 14px;
+    border-radius: 2px;
+    background: var(--red);
+  }
+  .schedule-legend .item.gi .swatch { background: var(--red); }
+  .schedule-legend .item.nogi .swatch { background: var(--white); }
+  .schedule-legend .item.juvenil .swatch { background: transparent; border: 1px solid var(--white); }
+
+  .schedule-legend .item.hint {
+    margin-left: auto;
+    padding-left: 28px;
+    border-left: 1px solid rgba(255,255,255,0.1);
+    color: var(--red);
+  }
+  @media (max-width: 760px) {
+    .schedule-legend .item.hint {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: none;
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  }
+
+  /* GRID layout */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 120px repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .schedule-grid .cell {
+    background: var(--dark-bg);
+    padding: 24px 16px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    transition: background 0.25s;
+  }
+  .schedule-grid .cell.head {
+    background: transparent;
+    padding: 14px 16px;
+    min-height: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .schedule-grid .cell.time {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--white);
+    border-right: 2px solid var(--red);
+  }
+  .schedule-grid .cell.empty {
+    color: rgba(255,255,255,0.18);
+    font-family: var(--font-mono);
+    font-size: 18px;
+  }
+  .schedule-grid .cell.session { cursor: pointer; }
+  .schedule-grid .cell.session:hover {
+    background: #232325;
+    box-shadow: inset 3px 0 0 var(--red);
+  }
+  .schedule-grid .cell.session::after {
+    content: '+';
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 18px; height: 18px;
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1;
+    color: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    transition: all 0.25s var(--ease-out);
+  }
+  .schedule-grid .cell.session:hover::after {
+    color: var(--white);
+    border-color: var(--red);
+    background: var(--red);
+    transform: rotate(90deg);
+  }
+  .schedule-grid .cell.session .label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .schedule-grid .cell.session .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    display: inline-block;
+  }
+  .schedule-grid .cell.session.gi .label { color: var(--white); }
+  .schedule-grid .cell.session.gi .tag { background: var(--red); color: var(--white); }
+  .schedule-grid .cell.session.nogi .label { color: var(--white); }
+  .schedule-grid .cell.session.nogi .tag {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--white);
+  }
+  .schedule-grid .cell.session.juvenil .label { color: var(--white); }
+  .schedule-grid .cell.session.juvenil .tag {
+    background: transparent; color: var(--white);
+    border: 1px dashed rgba(255,255,255,0.5);
+  }
+
+  /* LIST layout */
+  .schedule-list { display: none; }
+  .schedule-list.active { display: block; }
+  .schedule-grid.hidden { display: none; }
+
+  .schedule-list .day {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    align-items: start;
+  }
+  .schedule-list .day:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .schedule-list .day-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .schedule-list .day-name small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.3em;
+    margin-top: 6px;
+  }
+  .schedule-list .sessions {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .schedule-list .session {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--red);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .schedule-list .session:hover { background: rgba(255,255,255,0.06); }
+  .schedule-list .session .book {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--red);
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .schedule-list .session:hover .book { opacity: 1; }
+  .schedule-list .session.gi { border-left-color: var(--red); }
+  .schedule-list .session.nogi { border-left-color: var(--white); }
+  .schedule-list .session.juvenil { border-left-color: rgba(255,255,255,0.5); border-left-style: dashed; }
+  .schedule-list .session .time {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--white);
+  }
+  .schedule-list .session .type {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .schedule-list .session .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .schedule-grid { grid-template-columns: 80px repeat(5, 1fr); font-size: 12px; }
+    .schedule-grid .cell { padding: 16px 8px; min-height: 80px; }
+    .schedule-grid .cell.session .label { font-size: 13px; }
+    .schedule-grid .cell.session .tag { font-size: 9px; padding: 3px 6px; }
+    .schedule-grid .cell.time { font-size: 18px; }
+    .schedule-list .day { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* ============ LOCATION ============ */
+  .location {
+    background: var(--soft-bg);
+  }
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) { .location-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .location-info {
+    background: var(--white);
+    padding: 48px 44px;
+    border-left: 3px solid var(--red);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .location-info .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--dark-bg);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    align-self: flex-start;
+  }
+  .location-info .badge .dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  .location-info h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--charcoal);
+  }
+  .location-info .row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+    align-items: start;
+  }
+  .location-info .row .key {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .location-info .row .val {
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.5;
+  }
+  .location-info .row .val a:hover { color: var(--red); }
+
+  .location-map {
+    position: relative;
+    min-height: 460px;
+    border: 1px solid var(--gray-300);
+    overflow: hidden;
+    background: var(--gray-200);
+  }
+  .location-map iframe {
+    width: 100%; height: 100%;
+    border: 0;
+    filter: grayscale(0.8) contrast(1.05);
+    transition: filter 0.5s;
+  }
+  .location-map:hover iframe { filter: grayscale(0) contrast(1); }
+  .location-map .map-overlay {
+    position: absolute;
+    left: 24px; bottom: 24px;
+    background: var(--white);
+    padding: 14px 18px;
+    border-left: 3px solid var(--red);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    pointer-events: none;
+  }
+
+  /* ============ STUDENTS BOOKING ============ */
+  .students {
+    background: var(--dark-bg);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--red);
+  }
+  .students::before {
+    content: '';
+    position: absolute;
+    left: -200px; bottom: -200px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(165,28,32,0.2), transparent 70%);
+    pointer-events: none;
+  }
+  .students-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 860px) { .students-inner { grid-template-columns: 1fr; gap: 40px; } }
+  .students h2 {
+    margin: 0 0 28px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 72px);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  .students h2 .accent { color: var(--red); }
+  .students p {
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 36px;
+  }
+  .students-card {
+    background: #232325;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 48px 44px;
+    position: relative;
+  }
+  .students-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+  }
+  .students-card .eyebrow {
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 24px;
+  }
+  .students-card .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 64px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .students-card .num .accent { color: var(--red); }
+  .students-card .copy {
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+  .students-card .btn { width: 100%; }
+
+  /* ============ TRIAL FORM ============ */
+  .trial {
+    background: var(--site-bg);
+    color: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+  .trial::before {
+    content: '';
+    position: absolute;
+    right: -20%; top: 20%;
+    width: 60vw; height: 60vw;
+    border: 1px solid var(--gray-200);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .trial::after {
+    content: '';
+    position: absolute;
+    right: -20%; top: 20%;
+    width: 60vw; height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(165,28,32,0.04), transparent 60%);
+    pointer-events: none;
+  }
+  .trial-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 860px) { .trial-inner { grid-template-columns: 1fr; gap: 40px; } }
+  .trial-left .label {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .trial-left h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 128px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+  }
+  .trial-left h2 .accent { color: var(--red); }
+  .trial-left .sub {
+    margin-top: 28px;
+    max-width: 440px;
+    font-size: 17px;
+    color: var(--gray-500);
+    line-height: 1.55;
+  }
+  .trial-left .perks {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .trial-left .perks .perk {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 14px;
+    color: var(--gray-700);
+    font-weight: 500;
+  }
+  .trial-left .perks .perk::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: var(--red);
+  }
+
+  .trial-form {
+    background: var(--white);
+    padding: 48px 44px;
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,0.15);
+  }
+  .trial-form .form-head {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .trial-form .form-head .num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.2em;
+  }
+  .trial-form .form-head .text {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    font-weight: 600;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+  }
+  .field label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-bottom: 1px solid var(--gray-300);
+    background: transparent;
+    font-size: 16px;
+    color: var(--charcoal);
+    transition: border-color 0.25s;
+    appearance: none;
+    border-radius: 0;
+  }
+  .field select { background-image: linear-gradient(45deg, transparent 50%, var(--charcoal) 50%), linear-gradient(135deg, var(--charcoal) 50%, transparent 50%); background-position: calc(100% - 14px) center, calc(100% - 8px) center; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 28px; cursor: pointer; }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-bottom-color: var(--red);
+  }
+  .field input::placeholder { color: var(--gray-400); }
+
+  .trial-form .submit {
+    margin-top: 12px;
+    width: 100%;
+  }
+  .trial-form .legal {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--dark-bg);
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    padding: 80px 0 32px;
+    border-top: 3px solid var(--red);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+  @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  .footer-brand .mark {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.12);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .footer-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; }
+  .footer-brand .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--white);
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .footer-brand .tag {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+  .footer-brand p {
+    margin: 24px 0 0;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    max-width: 280px;
+    line-height: 1.6;
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--white);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .footer-col a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    transition: color 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .footer-col a:hover { color: var(--red); }
+  .footer-col a::before {
+    content: ''; width: 0; height: 1px; background: var(--red);
+    transition: width 0.25s var(--ease-out);
+  }
+  .footer-col a:hover::before { width: 12px; }
+
+  .footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ============ REVEAL ANIMATIONS ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .reveal-stagger.in > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger.in > *:nth-child(1) { transition-delay: 0.05s; }
+  .reveal-stagger.in > *:nth-child(2) { transition-delay: 0.15s; }
+  .reveal-stagger.in > *:nth-child(3) { transition-delay: 0.25s; }
+  .reveal-stagger.in > *:nth-child(4) { transition-delay: 0.35s; }
+  .reveal-stagger.in > *:nth-child(5) { transition-delay: 0.45s; }
+  .reveal-stagger.in > *:nth-child(6) { transition-delay: 0.55s; }
+
+  /* ============ CHATBOT ============ */
+  .chat-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 250;
+    width: 64px;
+    height: 64px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 18px 40px -10px rgba(165,28,32,0.6), 0 0 0 0 rgba(165,28,32,0.5);
+    transition: all 0.3s var(--ease-out);
+    animation: fabPulse 2.4s ease-out infinite;
+  }
+  .chat-fab:hover {
+    background: var(--black);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 50px -10px rgba(165,28,32,0.7);
+  }
+  .chat-fab.hidden { opacity: 0; pointer-events: none; transform: scale(0.5); }
+  @keyframes fabPulse {
+    0% { box-shadow: 0 18px 40px -10px rgba(165,28,32,0.6), 0 0 0 0 rgba(165,28,32,0.6); }
+    70% { box-shadow: 0 18px 40px -10px rgba(165,28,32,0.6), 0 0 0 18px rgba(165,28,32,0); }
+    100% { box-shadow: 0 18px 40px -10px rgba(165,28,32,0.6), 0 0 0 0 rgba(165,28,32,0); }
+  }
+  .chat-fab svg { width: 26px; height: 26px; }
+  .chat-fab .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--white);
+    color: var(--red);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    padding: 4px 6px;
+    border-radius: 12px;
+    line-height: 1;
+    border: 2px solid var(--dark-bg);
+  }
+  .chat-fab .tooltip {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 10px 14px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .chat-fab:hover .tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-4px);
+  }
+  .chat-fab .tooltip::after {
+    content: '';
+    position: absolute;
+    right: -5px; top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 8px; height: 8px;
+    background: var(--dark-bg);
+  }
+
+  .chat-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 250;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 580px;
+    max-height: calc(100vh - 48px);
+    background: var(--dark-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-top: 3px solid var(--red);
+    color: var(--white);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
+    animation: chatRise 0.4s var(--ease-out);
+  }
+  .chat-panel.open { display: flex; }
+  @keyframes chatRise {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(135deg, rgba(165,28,32,0.18), transparent);
+  }
+  .chat-head .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.12);
+    flex-shrink: 0;
+  }
+  .chat-head .avatar image-slot {
+    width: 100%; height: 100%;
+    --shape-radius: 50%;
+  }
+  .chat-head .info { flex: 1; min-width: 0; }
+  .chat-head .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--white);
+    line-height: 1.1;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chat-head .name .ai-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+  .chat-head .status {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chat-head .status .dot {
+    width: 6px; height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(74,222,128,0.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .chat-head .close {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+    line-height: 1;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chat-head .close:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+  }
+
+  /* Quick action bar */
+  .chat-quick {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(0,0,0,0.25);
+  }
+  .chat-quick button {
+    flex: 1;
+    padding: 10px 8px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.85);
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .chat-quick button:hover {
+    border-color: var(--red);
+    background: rgba(165,28,32,0.12);
+    color: var(--white);
+  }
+  .chat-quick button.primary {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .chat-quick button.primary:hover { background: var(--black); border-color: var(--black); }
+  .chat-quick button.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .chat-quick button .arr {
+    width: 10px; height: 1px; background: currentColor; position: relative;
+  }
+  .chat-quick button .arr::after {
+    content: ''; position: absolute; right: 0; top: -2.5px;
+    width: 5px; height: 5px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.15) transparent;
+  }
+  .chat-messages::-webkit-scrollbar { width: 6px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+
+  .chat-msg {
+    max-width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    animation: msgIn 0.35s var(--ease-out);
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-msg.ai { align-self: flex-start; }
+  .chat-msg.user { align-self: flex-end; }
+  .chat-msg .meta {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    padding: 0 4px;
+  }
+  .chat-msg.user .meta { text-align: right; }
+  .chat-msg .bubble {
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .chat-msg.ai .bubble {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-left: 2px solid var(--red);
+    color: rgba(255,255,255,0.95);
+  }
+  .chat-msg.user .bubble {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .chat-msg.typing .bubble {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 16px 16px;
+  }
+  .chat-msg.typing .dot {
+    width: 6px; height: 6px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+  .chat-msg.typing .dot:nth-child(2) { animation-delay: 0.15s; }
+  .chat-msg.typing .dot:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  .chat-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .chat-suggestions .label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 4px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chat-suggestions .label::before {
+    content: ''; width: 14px; height: 1px; background: var(--red);
+  }
+  .chat-suggestions button {
+    text-align: left;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.85);
+    font-size: 12.5px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+  .chat-suggestions button:hover {
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--red);
+    color: var(--white);
+    transform: translateX(2px);
+  }
+
+  /* Tools menu (welcome state) */
+  .chat-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+    margin-bottom: 4px;
+  }
+  .chat-tools .tools-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chat-tools .tools-label::before {
+    content: ''; width: 14px; height: 1px; background: var(--red);
+  }
+  .chat-tools .tool-card {
+    display: grid;
+    grid-template-columns: 36px 1fr 14px;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: all 0.25s var(--ease-out);
+    text-align: left;
+  }
+  .chat-tools .tool-card:hover {
+    border-color: var(--red);
+    background: rgba(165,28,32,0.1);
+    transform: translateX(2px);
+  }
+  .chat-tools .tool-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--red);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    transition: background 0.25s;
+  }
+  .chat-tools .tool-card:hover .tool-icon {
+    background: var(--black);
+  }
+  .chat-tools .tool-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .chat-tools .tool-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .chat-tools .tool-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.4;
+  }
+  .chat-tools .tool-arrow {
+    width: 12px;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    position: relative;
+    transition: all 0.25s;
+    justify-self: end;
+  }
+  .chat-tools .tool-arrow::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    width: 6px; height: 6px;
+    border-top: 1px solid rgba(255,255,255,0.4);
+    border-right: 1px solid rgba(255,255,255,0.4);
+    transform: rotate(45deg);
+    transition: all 0.25s;
+  }
+  .chat-tools .tool-card:hover .tool-arrow {
+    width: 18px;
+    background: var(--red);
+  }
+  .chat-tools .tool-card:hover .tool-arrow::after {
+    border-top-color: var(--red);
+    border-right-color: var(--red);
+  }
+
+  /* Inline chips */
+  .chat-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 4px;
+  }
+  .chat-chips button {
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chat-chips button:hover {
+    border-color: var(--red);
+    background: rgba(165,28,32,0.12);
+    color: var(--white);
+  }
+
+  /* Confirm card */
+  .chat-confirm {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 2px solid var(--red);
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+    animation: msgIn 0.35s var(--ease-out);
+  }
+  .chat-confirm .summary-head {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+    margin-bottom: 4px;
+  }
+  .chat-confirm .row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 10px;
+    font-size: 12.5px;
+    align-items: baseline;
+  }
+  .chat-confirm .row .key {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .chat-confirm .row .val {
+    color: var(--white);
+    font-weight: 500;
+  }
+  .chat-confirm .row .val.accent { color: var(--red); }
+  .chat-confirm .actions {
+    display: flex; gap: 6px; margin-top: 10px;
+  }
+  .chat-confirm .actions button {
+    flex: 1;
+    padding: 11px 10px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .chat-confirm .actions .primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .chat-confirm .actions .primary:hover { background: var(--black); }
+  .chat-confirm .actions .ghost {
+    background: transparent;
+    border-color: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+  }
+  .chat-confirm .actions .ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+  .chat-confirm.sent .actions {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 12px;
+  }
+  .chat-confirm .done-msg {
+    flex: 1;
+    padding: 11px 10px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #4ade80;
+    border: 1px dashed #4ade80;
+  }
+
+  /* Flow controls */
+  .chat-flow-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .chat-flow-controls button {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px 10px;
+    transition: color 0.2s;
+  }
+  .chat-flow-controls button:hover { color: var(--red); }
+
+  .chat-input {
+    padding: 14px 16px 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: rgba(0,0,0,0.2);
+  }
+  .chat-input form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: border-color 0.2s;
+  }
+  .chat-input form:focus-within {
+    border-color: var(--red);
+  }
+  .chat-input input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 13.5px;
+    padding: 14px 16px;
+    outline: none;
+  }
+  .chat-input input::placeholder { color: rgba(255,255,255,0.4); }
+  .chat-input button {
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    color: var(--white);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    margin: 4px;
+  }
+  .chat-input button:hover:not(:disabled) { background: var(--black); }
+  .chat-input button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .chat-input button svg { width: 18px; height: 18px; }
+  .chat-input .footnote {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .chat-input .footnote .accent { color: var(--red); }
+
+  @media (max-width: 480px) {
+    .chat-panel {
+      right: 12px;
+      left: 12px;
+      bottom: 12px;
+      width: auto;
+      height: 75vh;
+    }
+    .chat-fab { right: 16px; bottom: 16px; }
+  }
+
+  /* Move tweaks panel to bottom-left to avoid chat */
+  .tweaks-panel { right: auto; left: 24px; }
+
+  /* ============ METHOD MODAL ============ */
+  .method-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .method-modal.open { display: flex; }
+  .method-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: bkFade 0.3s ease;
+  }
+  .method-card-modal {
+    position: relative;
+    width: 100%;
+    max-width: 1080px;
+    max-height: 92vh;
+    background: var(--dark-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-top: 3px solid var(--red);
+    color: var(--white);
+    overflow: auto;
+    animation: bkRise 0.45s var(--ease-out);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+  }
+  @media (max-width: 880px) {
+    .method-card-modal { grid-template-columns: 1fr; }
+  }
+  .method-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.5);
+    color: var(--white);
+    font-size: 22px;
+    line-height: 1;
+    display: grid; place-items: center;
+    transition: all 0.2s;
+    z-index: 4;
+    cursor: pointer;
+  }
+  .method-close:hover { background: var(--red); border-color: var(--red); }
+
+  .method-photo {
+    position: relative;
+    min-height: 360px;
+    background: #0f0f10;
+    overflow: hidden;
+  }
+  @media (max-width: 880px) { .method-photo { min-height: 280px; } }
+  .method-photo .slot {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  .method-photo .slot.active { display: block; }
+  .method-photo image-slot {
+    width: 100%;
+    height: 100%;
+    --shape-radius: 0;
+  }
+  /* Tatami pattern fallback layer behind empty slots */
+  .method-photo::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(165,28,32,0.12) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent 0 23px, rgba(255,255,255,0.02) 23px 24px),
+      repeating-linear-gradient(90deg, transparent 0 23px, rgba(255,255,255,0.02) 23px 24px);
+    pointer-events: none;
+  }
+  .method-photo .badge-num {
+    position: absolute;
+    left: 32px; bottom: 32px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 160px;
+    line-height: 0.8;
+    color: rgba(255,255,255,0.06);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .method-photo .tag {
+    position: absolute;
+    top: 24px; left: 24px;
+    padding: 8px 14px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+
+  .method-detail {
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  @media (max-width: 540px) { .method-detail { padding: 36px 28px; } }
+  .method-detail .eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    color: rgba(255,255,255,0.55);
+  }
+  .method-detail .eyebrow .bar {
+    width: 24px; height: 1px; background: var(--red);
+  }
+  .method-detail h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 64px);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+  .method-detail h3 .accent { color: var(--red); }
+  .method-detail .lead {
+    margin: 0;
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .method-detail .bullets {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex; flex-direction: column;
+  }
+  .method-detail .bullets li {
+    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+  }
+  .method-detail .bullets li:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .method-detail .bullets li .marker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.2em;
+    min-width: 28px;
+  }
+  .method-detail .actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .method-detail .nav-pills {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .method-detail .nav-pill {
+    flex: 1;
+    padding: 12px 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: rgba(255,255,255,0.45);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+  .method-detail .nav-pill:hover {
+    color: var(--white);
+    border-color: rgba(255,255,255,0.3);
+  }
+  .method-detail .nav-pill.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+  .method-detail .nav-pill .pill-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .method-detail .nav-pill .pill-name {
+    font-size: 9px;
+  }
+
+  /* ============ BOOKING MODAL ============ */
+  .booking-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .booking-modal.open { display: flex; }
+  .booking-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: bkFade 0.3s ease;
+  }
+  .booking-card {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    max-height: 92vh;
+    background: var(--dark-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-top: 3px solid var(--red);
+    color: var(--white);
+    overflow: auto;
+    animation: bkRise 0.45s var(--ease-out);
+  }
+  @keyframes bkFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bkRise {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .booking-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    font-size: 22px;
+    line-height: 1;
+    display: grid; place-items: center;
+    transition: all 0.2s;
+    z-index: 2;
+    cursor: pointer;
+  }
+  .booking-close:hover {
+    color: var(--white);
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .booking-head {
+    padding: 40px 44px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  @media (max-width: 540px) { .booking-head { padding: 32px 24px 24px; } }
+  .booking-head .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 22px;
+    color: rgba(255,255,255,0.5);
+  }
+  .booking-head .eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    margin: 0;
+    transform: none;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .booking-title {
+    display: flex; align-items: baseline;
+    gap: 24px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5.5vw, 60px);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    flex-wrap: wrap;
+  }
+  .booking-title .sep {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+  }
+  .booking-title .bk-type { color: var(--red); }
+  .booking-meta {
+    margin-top: 22px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .booking-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 720px) {
+    .booking-body { grid-template-columns: 1fr; }
+  }
+  .booking-confirmed, .booking-form {
+    padding: 36px 44px;
+  }
+  @media (max-width: 540px) {
+    .booking-confirmed, .booking-form { padding: 28px 24px; }
+  }
+  .booking-confirmed {
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  @media (max-width: 720px) {
+    .booking-confirmed { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  }
+  .confirmed-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .confirmed-head .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .confirmed-head .label::before {
+    content: ''; width: 14px; height: 1px; background: var(--red);
+  }
+  .confirmed-head .count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.16em;
+  }
+  .confirmed-head .count b {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 16px;
+    font-family: var(--font-display);
+  }
+  .confirmed-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .confirmed-list li {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    opacity: 0;
+    animation: bkRise 0.4s var(--ease-out) forwards;
+  }
+  .confirmed-list li:nth-child(2) { animation-delay: 0.05s; }
+  .confirmed-list li:nth-child(3) { animation-delay: 0.10s; }
+  .confirmed-list li:nth-child(4) { animation-delay: 0.15s; }
+  .confirmed-list li:nth-child(5) { animation-delay: 0.20s; }
+  .confirmed-list li:nth-child(6) { animation-delay: 0.25s; }
+  .confirmed-list .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .confirmed-list .avatar.gi { background: var(--red); border-color: var(--red); }
+  .confirmed-list .avatar.nogi { background: transparent; border: 1px solid var(--white); }
+  .confirmed-list .avatar.juvenil { background: transparent; border: 1px dashed rgba(255,255,255,0.5); }
+  .confirmed-list .name {
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .confirmed-list .role {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .confirmed-list li.new {
+    animation: newEntry 1.2s var(--ease-out);
+  }
+  .confirmed-list li.new .name::after {
+    content: ' · você';
+    margin-left: 4px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--red);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  @keyframes newEntry {
+    0% { background: rgba(165,28,32,0.25); transform: translateX(-6px); }
+    100% { background: transparent; transform: translateX(0); }
+  }
+
+  .booking-success {
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 16px;
+    padding: 24px 0 8px;
+    animation: bkRise 0.5s var(--ease-out);
+  }
+  .booking-success .check {
+    width: 56px; height: 56px;
+    background: var(--red);
+    color: var(--white);
+    display: grid; place-items: center;
+    font-size: 26px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    box-shadow: 0 0 0 4px rgba(165,28,32,0.18), 0 12px 30px -10px rgba(165,28,32,0.6);
+  }
+  .booking-success h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+  }
+  .booking-success p {
+    margin: 0;
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .booking-success .btn {
+    align-self: stretch;
+    margin-top: 8px;
+  }
+  .confirmed-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255,255,255,0.08);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .confirmed-foot .bar {
+    flex: 1;
+    height: 2px;
+    background: rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .confirmed-foot .bar::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: var(--fill, 0%);
+    background: var(--red);
+    transition: width 0.6s var(--ease-out);
+  }
+  .booking-form {
+    display: flex; flex-direction: column;
+  }
+  .booking-form .form-head {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .booking-form .form-head .num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.2em;
+  }
+  .booking-form .form-head .text {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .booking-form .field label { color: rgba(255,255,255,0.5); }
+  .booking-form .field input {
+    color: var(--white);
+    border-bottom-color: rgba(255,255,255,0.15);
+  }
+  .booking-form .field input::placeholder { color: rgba(255,255,255,0.3); }
+  .booking-form .field input:focus { border-bottom-color: var(--red); }
+  .booking-form .submit { margin-top: 8px; }
+  .booking-form .legal {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+  }
+
+  /* ============ TWEAKS PANEL ============ */
+  .tweaks-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: var(--dark-bg);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 18px 20px;
+    z-index: 200;
+    min-width: 260px;
+    display: none;
+    box-shadow: 0 30px 70px -20px rgba(0,0,0,0.5);
+  }
+  .tweaks-panel.visible { display: block; }
+  .tweaks-panel .tweaks-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tweaks-panel .tweaks-title {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .tweaks-panel .tweaks-close {
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .tweaks-panel .tweak-row {
+    display: flex; flex-direction: column;
+    gap: 8px;
+  }
+  .tweaks-panel .tweak-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .tweaks-panel .tweak-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tweaks-panel .tweak-btn {
+    padding: 10px 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .tweaks-panel .tweak-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+  .tweaks-panel .tweak-btn.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="mark">
+        <image-slot id="logo-nav" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+      </div>
+      <div class="wordmark">
+        Imperial
+        <small>Jiu Jitsu · BSSA</small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#metodologia">Metodologia</a>
+      <a href="#horarios">Horários</a>
+      <a href="#localizacao">Onde Estamos</a>
+      <a href="#aula" class="nav-cta">Aula Grátis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-screen-label="01 Hero">
+  <div class="hero-watermark" aria-hidden="true">
+    <span class="glyph">I</span>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-meta">
+        <span class="bar"></span>
+        <span class="eyebrow on-dark">Salvador · Bahia · Brasil</span>
+      </div>
+      <h1 class="display">
+        <span class="line"><span>Domine</span></span>
+        <span class="line"><span>a Arte.</span></span>
+        <span class="line"><span><em class="accent" style="font-style:normal">Transforme</em> a Vida.</span></span>
+      </h1>
+      <p class="hero-sub">
+        Jiu Jitsu de alto nível em Salvador. Técnica, condicionamento e mentalidade
+        no mesmo tatame — para quem nunca treinou e para quem vive da arte suave.
+      </p>
+      <div class="hero-ctas">
+        <a href="#aula" class="btn btn-primary">
+          Agende sua aula grátis <span class="arrow"></span>
+        </a>
+        <a href="#metodologia" class="btn btn-secondary">
+          Conheça a metodologia
+        </a>
+      </div>
+    </div>
+    <div class="hero-logo" aria-label="Logo Imperial Jiu Jitsu">
+      <div class="ring outer"></div>
+      <div class="ring inner"></div>
+      <div class="slot-wrap">
+        <image-slot id="logo-hero" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <span class="line-v"></span>
+  </div>
+</section>
+
+<!-- ================= METODOLOGIA ================= -->
+<section class="method section-pad" id="metodologia" data-screen-label="02 Metodologia">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">01 — Metodologia</div>
+        <h2>Quatro <span class="accent">Pilares.</span><br/>Um padrão de elite.</h2>
+      </div>
+      <p class="lead">
+        Não treinamos por treinar. Cada aula é estruturada
+        para evoluir técnica, físico, cabeça e cultura — juntos.
+      </p>
+    </div>
+
+    <div class="method-grid reveal-stagger">
+
+      <article class="method-card" data-method="01">
+        <div class="num">01</div>
+        <h3>Técnica</h3>
+        <p>Sistemas modernos de guarda, passagem e finalização. Cada movimento testado, drillado, refinado. Faixa preta forma faixa preta.</p>
+        <div class="more">
+          <span>Ver detalhes</span>
+          <span class="arrow-r"></span>
+        </div>
+      </article>
+
+      <article class="method-card" data-method="02">
+        <div class="num">02</div>
+        <h3>Condicionamento</h3>
+        <p>Força, mobilidade e gás. Preparação física específica para jiu jitsu — quem está condicionado dita o ritmo da luta.</p>
+        <div class="more">
+          <span>Ver detalhes</span>
+          <span class="arrow-r"></span>
+        </div>
+      </article>
+
+      <article class="method-card" data-method="03">
+        <div class="num">03</div>
+        <h3>Mentalidade</h3>
+        <p>O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo.</p>
+        <div class="more">
+          <span>Ver detalhes</span>
+          <span class="arrow-r"></span>
+        </div>
+      </article>
+
+      <article class="method-card" data-method="04">
+        <div class="num">04</div>
+        <h3>Comunidade</h3>
+        <p>Família, não academia. Crianças, iniciantes e competidores no mesmo tatame, respeitando o jogo e construindo um time forte.</p>
+        <div class="more">
+          <span>Ver detalhes</span>
+          <span class="arrow-r"></span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= HORÁRIOS ================= -->
+<section class="schedule section-pad" id="horarios" data-screen-label="03 Horarios">
+  <div class="container">
+    <div class="section-head on-dark reveal">
+      <div>
+        <div class="index">02 — Horários</div>
+        <h2>Treine na sua <span class="accent">hora.</span></h2>
+      </div>
+      <p class="lead">
+        Quatro janelas por dia: manhã, almoço, tarde para juvenil e
+        a sessão da noite. Escolha seu horário e apareça.
+      </p>
+    </div>
+
+    <div class="schedule-legend reveal">
+      <div class="item gi"><span class="swatch"></span> GI — Adulto com kimono</div>
+      <div class="item nogi"><span class="swatch"></span> No-Gi — Adulto sem kimono</div>
+      <div class="item juvenil"><span class="swatch"></span> Juvenil — Ter/Qui</div>
+      <div class="item hint">
+        → Clique em qualquer horário para confirmar presença
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="schedule-grid reveal" id="scheduleGrid">
+      <div class="cell head"></div>
+      <div class="cell head">Seg</div>
+      <div class="cell head">Ter</div>
+      <div class="cell head">Qua</div>
+      <div class="cell head">Qui</div>
+      <div class="cell head">Sex</div>
+
+      <div class="cell time">08h</div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell empty">—</div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell empty">—</div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+
+      <div class="cell time">12h</div>
+      <div class="cell session nogi"><span class="label">No-Gi</span><span class="tag">Sem kimono</span></div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell session nogi"><span class="label">No-Gi</span><span class="tag">Sem kimono</span></div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell session nogi"><span class="label">No-Gi</span><span class="tag">Sem kimono</span></div>
+
+      <div class="cell time">17h</div>
+      <div class="cell empty">—</div>
+      <div class="cell session juvenil"><span class="label">Juvenil</span><span class="tag">Kids/Teen</span></div>
+      <div class="cell empty">—</div>
+      <div class="cell session juvenil"><span class="label">Juvenil</span><span class="tag">Kids/Teen</span></div>
+      <div class="cell empty">—</div>
+
+      <div class="cell time">19:30h</div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+      <div class="cell session nogi"><span class="label">No-Gi</span><span class="tag">Sem kimono</span></div>
+      <div class="cell session gi"><span class="label">Gi</span><span class="tag">Kimono</span></div>
+    </div>
+
+    <!-- LIST -->
+    <div class="schedule-list reveal" id="scheduleList">
+      <div class="day">
+        <div class="day-name">Seg<small>08 · 12 · 19:30</small></div>
+        <div class="sessions">
+          <div class="session gi"><span class="time">08h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+          <div class="session nogi"><span class="time">12h</span><span class="type">No-Gi</span><span class="tag">Sem kimono</span></div>
+          <div class="session gi"><span class="time">19:30h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">Ter<small>12 · 17 · 19:30</small></div>
+        <div class="sessions">
+          <div class="session gi"><span class="time">12h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+          <div class="session juvenil"><span class="time">17h</span><span class="type">Juvenil</span><span class="tag">Kids/Teen</span></div>
+          <div class="session gi"><span class="time">19:30h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">Qua<small>08 · 12 · 19:30</small></div>
+        <div class="sessions">
+          <div class="session gi"><span class="time">08h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+          <div class="session nogi"><span class="time">12h</span><span class="type">No-Gi</span><span class="tag">Sem kimono</span></div>
+          <div class="session gi"><span class="time">19:30h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">Qui<small>12 · 17 · 19:30</small></div>
+        <div class="sessions">
+          <div class="session gi"><span class="time">12h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+          <div class="session juvenil"><span class="time">17h</span><span class="type">Juvenil</span><span class="tag">Kids/Teen</span></div>
+          <div class="session nogi"><span class="time">19:30h</span><span class="type">No-Gi</span><span class="tag">Sem kimono</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">Sex<small>08 · 12 · 19:30</small></div>
+        <div class="sessions">
+          <div class="session gi"><span class="time">08h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+          <div class="session nogi"><span class="time">12h</span><span class="type">No-Gi</span><span class="tag">Sem kimono</span></div>
+          <div class="session gi"><span class="time">19:30h</span><span class="type">Gi</span><span class="tag">Kimono</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+<section class="location section-pad" id="localizacao" data-screen-label="04 Localizacao">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">03 — Localização</div>
+        <h2>Onde a gente <span class="accent">treina.</span></h2>
+      </div>
+      <p class="lead">
+        Tatame premium no coração de Salvador. Estacionamento próximo,
+        fácil acesso e ar-condicionado pra encarar o calor da Bahia.
+      </p>
+    </div>
+
+    <div class="location-grid reveal">
+      <div class="location-info">
+        <div class="badge">
+          <span class="dot"></span>
+          Salvador · Bahia · Brasil
+        </div>
+        <h3>Imperial<br/>Jiu Jitsu</h3>
+
+        <div class="row">
+          <span class="key">Endereço</span>
+          <span class="val"><a href="https://www.google.com/maps/place/Imperial+Jiu-jitsu/data=!4m2!3m1!1s0x0:0xf20d25bf8def1326?sa=X&ved=1t:2428&ictx=111" target="_blank" rel="noopener">Ver no Google Maps →</a><br/><em style="color: var(--gray-400); font-style: normal; font-size: 13px;">Salvador · Bahia · Brasil</em></span>
+        </div>
+        <div class="row">
+          <span class="key">WhatsApp</span>
+          <span class="val"><a href="https://wa.me/5571992403473">(71) 99240-3473</a></span>
+        </div>
+        <div class="row">
+          <span class="key">Instagram</span>
+          <span class="val"><a href="https://www.instagram.com/imperialjiujitsu/" target="_blank" rel="noopener">@imperialjiujitsu</a></span>
+        </div>
+        <div class="row">
+          <span class="key">Horário</span>
+          <span class="val">Seg–Sex · 08h às 21h<br/>Sábado · sob agendamento</span>
+        </div>
+
+        <a href="https://www.google.com/maps/place/Imperial+Jiu-jitsu/data=!4m2!3m1!1s0x0:0xf20d25bf8def1326?sa=X&ved=1t:2428&ictx=111" target="_blank" rel="noopener" class="btn btn-primary" style="align-self: flex-start;">
+          Como chegar <span class="arrow"></span>
+        </a>
+      </div>
+
+      <div class="location-map">
+        <iframe
+          src="https://maps.google.com/maps?q=Imperial+Jiu-jitsu+Salvador+Bahia&t=m&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Imperial Jiu-jitsu — Salvador, Bahia">
+        </iframe>
+        <div class="map-overlay">— Imperial Jiu-jitsu · Salvador, BA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALUNOS ================= -->
+<section class="students section-pad" data-screen-label="05 Alunos">
+  <div class="container students-inner">
+    <div class="reveal">
+      <div class="eyebrow on-dark" style="margin-bottom: 24px;"><span class="dot"></span>Atendimento 24h via IA</div>
+      <h2>Dúvidas?<br/>Tire <span class="accent">no chat.</span></h2>
+      <p>
+        A IA Imperial responde sobre horários, faixas, metodologia e valores na hora.
+        E faz mais que isso: agenda treino, marca aula grátis e te direciona pro WhatsApp
+        quando você quiser falar com humano.
+      </p>
+      <a href="#" class="btn btn-primary" data-open-chat>
+        Tire suas dúvidas <span class="arrow"></span>
+      </a>
+    </div>
+
+    <div class="students-card reveal">
+      <div class="eyebrow"><span class="dot"></span>Próximo treino disponível</div>
+      <div class="num">19<span class="accent">:</span>30</div>
+      <div class="copy">Hoje · Gi · Tatame principal</div>
+      <a href="#" class="btn btn-primary" data-open-chat-session>
+        Reservar minha vaga <span class="arrow"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AULA EXPERIMENTAL ================= -->
+<section class="trial section-pad" id="aula" data-screen-label="06 Aula Experimental">
+  <div class="container trial-inner">
+    <div class="trial-left reveal">
+      <div class="label">Aula experimental</div>
+      <h2>Comece <span class="accent">Hoje.</span></h2>
+      <p class="sub">
+        Sua primeira aula é por nossa conta. Sem compromisso, sem matrícula —
+        só você, o tatame e a chance de testar antes de decidir.
+      </p>
+      <div class="perks">
+        <div class="perk">Sem mensalidade na primeira aula</div>
+        <div class="perk">Kimono emprestado se precisar</div>
+        <div class="perk">Faixa-preta no comando da aula</div>
+        <div class="perk">Avaliação pessoal pós-treino</div>
+      </div>
+    </div>
+
+    <form class="trial-form reveal" id="trialForm">
+      <div class="form-head">
+        <span class="num">→ 01</span>
+        <span class="text">Reserve sua vaga</span>
+      </div>
+
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Como você quer ser chamado" required />
+      </div>
+
+      <div class="field">
+        <label for="whatsapp">WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required />
+      </div>
+
+      <div class="field">
+        <label for="turma">Turma</label>
+        <select id="turma" name="turma" required>
+          <option value="" disabled selected>Escolha a turma</option>
+          <option value="Kids">Kids — Crianças até 12 anos</option>
+          <option value="Iniciante">Iniciante — Adulto sem experiência</option>
+          <option value="Adulto">Adulto — Já treinou antes</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary submit">
+        Quero minha aula grátis <span class="arrow"></span>
+      </button>
+      <p class="legal">
+        Ao enviar você será direcionado ao WhatsApp da academia com sua mensagem pré-preenchida.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer data-screen-label="07 Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="mark">
+          <image-slot id="logo-footer" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+        </div>
+        <div class="wordmark">Imperial Jiu Jitsu</div>
+        <div class="tag">Salvador · Bahia · Brasil</div>
+        <p>Academia de jiu jitsu de alto nível em Salvador. Domine a arte. Transforme a vida.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="#metodologia">Metodologia</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#localizacao">Onde Estamos</a></li>
+          <li><a href="#aula">Aula Grátis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5571992403473">WhatsApp · (71) 99240-3473</a></li>
+          <li><a href="https://www.instagram.com/imperialjiujitsu/" target="_blank" rel="noopener">Instagram · @imperialjiujitsu</a></li>
+          <li><a href="mailto:contato@imperialjj.com">contato@imperialjj.com</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Treinos</h4>
+        <ul>
+          <li><a href="#horarios">Gi (Kimono)</a></li>
+          <li><a href="#horarios">No-Gi</a></li>
+          <li><a href="#horarios">Juvenil</a></li>
+          <li><a href="#aula">Experimental</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Imperial Jiu Jitsu · Salvador, Bahia</span>
+      <span>Domine a arte · Transforme a vida</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CHATBOT ================= -->
+<button class="chat-fab" id="chatFab" aria-label="Abrir chat com IA">
+  <span class="tooltip">Pergunte à IA</span>
+  <span class="badge">AI</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<aside class="chat-panel" id="chatPanel" aria-hidden="true">
+  <header class="chat-head">
+    <div class="avatar">
+      <image-slot id="logo-chat" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+    </div>
+    <div class="info">
+      <div class="name">Imperial <span class="ai-badge">AI</span></div>
+      <div class="status"><span class="dot"></span>Online · Resposta em segundos</div>
+    </div>
+    <button class="close" id="chatClose" aria-label="Fechar">×</button>
+  </header>
+
+  <div class="chat-quick">
+    <button type="button" data-quick="trial" class="primary" id="quickTrial">
+      Aula grátis <span class="arr"></span>
+    </button>
+    <button type="button" data-quick="session" id="quickSession">
+      Confirmar presença <span class="arr"></span>
+    </button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-input">
+    <form id="chatForm">
+      <input type="text" id="chatText" placeholder="Pergunte sobre treinos, horários, aula grátis..." autocomplete="off" />
+      <button type="submit" id="chatSend" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </form>
+    <div class="footnote">Atendimento por IA · Para falar com humano <span class="accent">WhatsApp (71) 99240-3473</span></div>
+  </div>
+</aside>
+
+<!-- ================= METHOD MODAL ================= -->
+<div class="method-modal" id="methodModal" aria-hidden="true">
+  <div class="method-backdrop" data-mclose></div>
+  <div class="method-card-modal" role="dialog" aria-modal="true">
+    <button class="method-close" data-mclose aria-label="Fechar">×</button>
+
+    <div class="method-photo">
+      <span class="tag" id="methodTag">Pilar 01</span>
+      <div class="badge-num" id="methodBadgeNum">01</div>
+      <div class="slot active" data-slot="01"><image-slot id="method-photo-01" placeholder="foto do treino técnico" shape="rect"></image-slot></div>
+      <div class="slot" data-slot="02"><image-slot id="method-photo-02" placeholder="foto do condicionamento" shape="rect"></image-slot></div>
+      <div class="slot" data-slot="03"><image-slot id="method-photo-03" placeholder="foto da equipe focada" shape="rect"></image-slot></div>
+      <div class="slot" data-slot="04"><image-slot id="method-photo-04" placeholder="foto da família Imperial" shape="rect"></image-slot></div>
+    </div>
+
+    <div class="method-detail">
+      <div class="eyebrow">
+        <span class="bar"></span>
+        <span class="eyebrow" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase">
+          Pilar <span id="methodNum">01</span> · Metodologia Imperial
+        </span>
+      </div>
+      <h3 id="methodTitle">Técnica que <span class="accent">vence</span>.</h3>
+      <p class="lead" id="methodLead">—</p>
+      <ul class="bullets" id="methodBullets"></ul>
+
+      <div class="actions">
+        <a href="#aula" class="btn btn-primary" data-mclose>
+          Agendar aula grátis <span class="arrow"></span>
+        </a>
+        <a href="#horarios" class="btn btn-ghost-dark" data-mclose style="color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.2);background:transparent;">
+          Ver horários
+        </a>
+      </div>
+
+      <div class="nav-pills">
+        <button class="nav-pill active" data-method-nav="01"><span class="pill-num">01</span><span class="pill-name">Técnica</span></button>
+        <button class="nav-pill" data-method-nav="02"><span class="pill-num">02</span><span class="pill-name">Físico</span></button>
+        <button class="nav-pill" data-method-nav="03"><span class="pill-num">03</span><span class="pill-name">Cabeça</span></button>
+        <button class="nav-pill" data-method-nav="04"><span class="pill-num">04</span><span class="pill-name">Tribo</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="booking-modal" id="bookingModal" aria-hidden="true">
+  <div class="booking-backdrop" data-close></div>
+  <div class="booking-card" role="dialog" aria-modal="true">
+    <button class="booking-close" data-close aria-label="Fechar">×</button>
+
+    <div class="booking-head">
+      <div class="eyebrow"><span class="dot"></span>Confirmar presença no treino</div>
+      <div class="booking-title">
+        <span class="bk-day">SEG</span>
+        <span class="sep"></span>
+        <span class="bk-time">19:30</span>
+        <span class="sep"></span>
+        <span class="bk-type">GI</span>
+      </div>
+      <div class="booking-meta" id="bookingMeta">Sessão com kimono · Tatame principal</div>
+    </div>
+
+    <div class="booking-body">
+      <div class="booking-confirmed">
+        <div class="confirmed-head">
+          <span class="label">Já confirmados</span>
+          <span class="count"><b id="bkCount">0</b> alunos</span>
+        </div>
+        <ul class="confirmed-list" id="bkRoster"></ul>
+        <div class="confirmed-foot" id="bkRemaining">
+          <span id="bkRemainingTxt">—</span>
+          <span class="bar" id="bkBar"></span>
+        </div>
+      </div>
+
+      <form class="booking-form" id="bookingForm"></form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TWEAKS ================= -->
+<div class="tweaks-panel" id="tweaksPanel">
+  <div class="tweaks-head">
+    <span class="tweaks-title">Tweaks</span>
+    <span class="tweaks-close" id="tweaksClose">×</span>
+  </div>
+  <div class="tweak-row">
+    <span class="tweak-label">Layout dos horários</span>
+    <div class="tweak-options">
+      <button class="tweak-btn active" data-layout="grid">Grade</button>
+      <button class="tweak-btn" data-layout="list">Lista</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TWEAK DEFAULTS ================= -->
+<script>
+  window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "scheduleLayout": "grid"
+  }/*EDITMODE-END*/;
+</script>
+
+<!-- ================= MAIN SCRIPT ================= -->
+<script>
+  /* --------- Navbar scroll --------- */
+  const nav = document.getElementById('nav');
+  function onScroll() {
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* --------- Reveal animations --------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+  /* --------- Schedule layout toggle --------- */
+  function setScheduleLayout(layout) {
+    const grid = document.getElementById('scheduleGrid');
+    const list = document.getElementById('scheduleList');
+    if (layout === 'list') {
+      grid.classList.add('hidden');
+      list.classList.add('active');
+    } else {
+      grid.classList.remove('hidden');
+      list.classList.remove('active');
+    }
+    // update tweak buttons
+    document.querySelectorAll('.tweak-btn[data-layout]').forEach(b => {
+      b.classList.toggle('active', b.dataset.layout === layout);
+    });
+  }
+  setScheduleLayout(window.TWEAK_DEFAULTS.scheduleLayout || 'grid');
+
+  document.querySelectorAll('.tweak-btn[data-layout]').forEach(b => {
+    b.addEventListener('click', () => {
+      const layout = b.dataset.layout;
+      setScheduleLayout(layout);
+      // persist
+      window.parent.postMessage({
+        type: '__edit_mode_set_keys',
+        edits: { scheduleLayout: layout }
+      }, '*');
+    });
+  });
+
+  /* --------- Form → WhatsApp --------- */
+  document.getElementById('trialForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const whats = document.getElementById('whatsapp').value.trim();
+    const turma = document.getElementById('turma').value;
+    const msg = `Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.%0A%0A*Nome:* ${encodeURIComponent(nome)}%0A*WhatsApp:* ${encodeURIComponent(whats)}%0A*Turma:* ${encodeURIComponent(turma)}`;
+    window.open(`https://wa.me/5571992403473?text=${msg}`, '_blank');
+  });
+
+  /* --------- Tweaks panel protocol --------- */
+  const panel = document.getElementById('tweaksPanel');
+  const closeBtn = document.getElementById('tweaksClose');
+
+  window.addEventListener('message', (e) => {
+    if (!e.data || !e.data.type) return;
+    if (e.data.type === '__activate_edit_mode') panel.classList.add('visible');
+    if (e.data.type === '__deactivate_edit_mode') panel.classList.remove('visible');
+  });
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('visible');
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  });
+  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+  /* --------- Chatbot --------- */
+  const CHAT_SYSTEM_PROMPT = `Você é o assistente virtual da Imperial Jiu-jitsu, academia de jiu jitsu em Salvador, Bahia, Brasil. Seu papel é tirar dúvidas dos visitantes do site.
+
+INFORMAÇÕES DA ACADEMIA:
+- Nome: Imperial Jiu-jitsu
+- Localização: Salvador, Bahia, Brasil
+- WhatsApp: (71) 99240-3473
+- Instagram: @imperialjiujitsu
+- Funcionamento: Seg-Sex 08h às 21h · Sábado sob agendamento
+
+METODOLOGIA (4 pilares):
+1) Técnica — Sistemas modernos de guarda, passagem e finalização. Currículo por faixa, drills, sparring técnico, análise de vídeo.
+2) Condicionamento — Força funcional, mobilidade, cardio interválico, recuperação ativa.
+3) Mentalidade — Disciplina, foco sob pressão, hábito de longo prazo.
+4) Comunidade — Crianças, adultos e competidores juntos. Eventos, equipe de competição, mentoria.
+
+HORÁRIOS:
+- 08h: Gi (kimono) — Seg, Qua, Sex
+- 12h: No-Gi — Seg, Qua, Sex / Gi — Ter, Qui
+- 17h: Juvenil (kids/teen) — Ter, Qui
+- 19:30h: Gi — Seg, Ter, Qua, Sex / No-Gi — Qui
+
+TURMAS:
+- Gi: adulto com kimono
+- No-Gi: adulto sem kimono
+- Juvenil: crianças e adolescentes (Ter/Qui 17h)
+
+AULA EXPERIMENTAL:
+- A primeira aula é GRÁTIS, sem compromisso
+- Pode emprestar kimono se precisar
+- Para agendar: o usuário pode clicar no botão "AULA GRÁTIS" no topo do chat, ou usar o formulário do site, ou chamar no WhatsApp
+- Níveis: Kids / Iniciante / Adulto (já treinou)
+
+CONFIRMAR PRESENÇA:
+- Alunos já matriculados podem confirmar presença em treinos clicando no botão "CONFIRMAR PRESENÇA" no topo do chat, ou clicando direto numa célula da grade de horários
+
+IMPORTANTE — AGENDAMENTOS PELO CHAT:
+- Se o usuário quiser agendar uma aula grátis OU confirmar presença, diga pra ele clicar no botão correspondente no TOPO deste chat (“AULA GRÁTIS” ou “CONFIRMAR PRESENÇA”). NÃO peça nome/telefone diretamente — o sistema cuida disso quando ele clicar no botão.
+
+TOM:
+- Direto, amigável, brasileiro — use linguagem de quem treina (tatame, faixa, sparring, drillar, passar a guarda...)
+- Conciso: máximo 3-4 frases por resposta
+- Quando fizer sentido, termine incentivando o próximo passo (clicar no botão de aula grátis, vir treinar)
+- Se não souber algo específico (preço exato, endereço de rua, nome de professor), peça pra contatar o WhatsApp (71) 99240-3473
+- Não invente informações
+- Responda sempre em português brasileiro
+- Não use markdown nem emojis. Apenas texto corrido.`;
+
+  const SUGGESTED_QUESTIONS = [
+    'Como funciona a aula experimental grátis?',
+    'Que horário é melhor pra quem nunca treinou?',
+    'Preciso ter kimono pra começar?',
+    'Tem turma pra crianças?',
+    'Qual a diferença entre Gi e No-Gi?'
+  ];
+
+  const chatFab = document.getElementById('chatFab');
+  const chatPanel = document.getElementById('chatPanel');
+  const chatClose = document.getElementById('chatClose');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const chatText = document.getElementById('chatText');
+  const chatSend = document.getElementById('chatSend');
+  const quickTrialBtn = document.getElementById('quickTrial');
+  const quickSessionBtn = document.getElementById('quickSession');
+
+  /* Schedule data shared with the booking flow */
+  const CHAT_SCHEDULE = {
+    'Seg': [{t:'08h',k:'gi'},{t:'12h',k:'nogi'},{t:'19:30h',k:'gi'}],
+    'Ter': [{t:'12h',k:'gi'},{t:'17h',k:'juvenil'},{t:'19:30h',k:'gi'}],
+    'Qua': [{t:'08h',k:'gi'},{t:'12h',k:'nogi'},{t:'19:30h',k:'gi'}],
+    'Qui': [{t:'12h',k:'gi'},{t:'17h',k:'juvenil'},{t:'19:30h',k:'nogi'}],
+    'Sex': [{t:'08h',k:'gi'},{t:'12h',k:'nogi'},{t:'19:30h',k:'gi'}]
+  };
+
+  const chatHistory = [];
+  let isLoading = false;
+  let bookingFlow = null; // { mode: 'trial'|'session', step, data }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderMessage(role, text, opts) {
+    opts = opts || {};
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-msg ' + role + (opts.typing ? ' typing' : '');
+    if (opts.typing) {
+      wrap.innerHTML = '<div class="meta">Imperial AI</div><div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+    } else {
+      const meta = role === 'user' ? 'Você' : 'Imperial AI';
+      wrap.innerHTML = '<div class="meta">' + meta + '</div><div class="bubble">' + escapeHtml(text) + '</div>';
+    }
+    chatMessages.appendChild(wrap);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return wrap;
+  }
+
+  function renderSuggestions() {
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-suggestions';
+    wrap.id = 'chatSuggestions';
+    wrap.innerHTML = '<div class="label">Perguntas frequentes</div>'
+      + SUGGESTED_QUESTIONS.map(function(q) {
+        return '<button type="button" data-q="' + escapeHtml(q) + '">' + escapeHtml(q) + '</button>';
+      }).join('');
+    chatMessages.appendChild(wrap);
+    wrap.querySelectorAll('button').forEach(function(b) {
+      b.addEventListener('click', function() {
+        sendMessage(b.dataset.q);
+      });
+    });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function clearSuggestions() {
+    const s = document.getElementById('chatSuggestions');
+    if (s) s.remove();
+  }
+
+  function welcome() {
+    chatMessages.innerHTML = '';
+    renderMessage('ai', 'Salve! Sou a IA Imperial. Tô aqui pra te ajudar a fechar seu treino e responder qualquer dúvida sobre a academia.');
+    renderTools();
+    renderSuggestions();
+    // Sempre começa pelo topo — a pessoa precisa ver as tools primeiro
+    requestAnimationFrame(function(){
+      chatMessages.scrollTop = 0;
+    });
+  }
+
+  function renderTools() {
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-tools';
+    wrap.innerHTML = '<div class="tools-label">O que eu posso fazer por você</div>'
+      + '<button type="button" class="tool-card" data-tool="trial">'
+      +   '<div class="tool-icon">01</div>'
+      +   '<div class="tool-info"><span class="tool-title">Agendar aula grátis</span><span class="tool-desc">Marque seu 1º treino — sem compromisso, sem mensalidade</span></div>'
+      +   '<span class="tool-arrow"></span>'
+      + '</button>'
+      + '<button type="button" class="tool-card" data-tool="session">'
+      +   '<div class="tool-icon">02</div>'
+      +   '<div class="tool-info"><span class="tool-title">Confirmar presença</span><span class="tool-desc">Reserve sua vaga em qualquer dia/horário da grade</span></div>'
+      +   '<span class="tool-arrow"></span>'
+      + '</button>'
+      + '<button type="button" class="tool-card" data-tool="info">'
+      +   '<div class="tool-icon">03</div>'
+      +   '<div class="tool-info"><span class="tool-title">Tirar dúvidas</span><span class="tool-desc">Horários, faixas, metodologia, localização, valores</span></div>'
+      +   '<span class="tool-arrow"></span>'
+      + '</button>'
+      + '<button type="button" class="tool-card" data-tool="whatsapp">'
+      +   '<div class="tool-icon">04</div>'
+      +   '<div class="tool-info"><span class="tool-title">Falar com humano</span><span class="tool-desc">Direto pro WhatsApp da academia (71) 99240-3473</span></div>'
+      +   '<span class="tool-arrow"></span>'
+      + '</button>';
+    chatMessages.appendChild(wrap);
+    wrap.querySelectorAll('[data-tool]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        const t = b.dataset.tool;
+        if (t === 'trial') { clearTools(); startTrialFlow(); }
+        else if (t === 'session') { clearTools(); startSessionFlow(); }
+        else if (t === 'info') {
+          clearTools();
+          renderMessage('user', 'Quero tirar uma dúvida');
+          renderMessage('ai', 'Beleza, manda a pergunta aí embaixo — sobre horários, faixas, metodologia, o que precisar. Ou escolhe uma das sugestões abaixo.');
+          renderSuggestions();
+        }
+        else if (t === 'whatsapp') {
+          window.open('https://wa.me/5571992403473?text=' + encodeURIComponent('Olá! Vim pelo site da Imperial Jiu Jitsu.'), '_blank');
+          renderMessage('user', 'Quero falar com humano');
+          renderMessage('ai', 'Direcionei pro WhatsApp da academia. A galera te responde por lá, direto.');
+        }
+      });
+    });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  function clearTools() {
+    const t = chatMessages.querySelector('.chat-tools'); if (t) t.remove();
+    clearSuggestions();
+  }
+
+  /* ===== Booking flow ===== */
+  function removeFlowControls() {
+    const c = document.getElementById('chatFlowControls'); if (c) c.remove();
+    const ch = document.querySelector('.chat-chips:last-of-type'); // active chips
+  }
+  function renderFlowControls() {
+    removeFlowControls();
+    const ctrl = document.createElement('div');
+    ctrl.className = 'chat-flow-controls';
+    ctrl.id = 'chatFlowControls';
+    ctrl.innerHTML = '<button type="button">✕ Cancelar agendamento</button>';
+    chatMessages.appendChild(ctrl);
+    ctrl.querySelector('button').addEventListener('click', cancelFlow);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  function renderChips(labels, onPick) {
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-chips';
+    wrap.innerHTML = labels.map(function(l) {
+      return '<button type="button">' + escapeHtml(l) + '</button>';
+    }).join('');
+    chatMessages.appendChild(wrap);
+    wrap.querySelectorAll('button').forEach(function(b, i) {
+      b.addEventListener('click', function() {
+        wrap.querySelectorAll('button').forEach(function(x){ x.disabled = true; x.style.opacity = '0.4'; });
+        onPick(labels[i], i);
+      });
+    });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  function renderConfirm(rows, onConfirm, opts) {
+    opts = opts || {};
+    const btnLabel = opts.btnLabel || 'Confirmar no WhatsApp →';
+    const doneLabel = opts.doneLabel || '✓ Enviado pro WhatsApp';
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-confirm';
+    const rowsHtml = rows.map(function(r) {
+      return '<div class="row"><span class="key">' + escapeHtml(r[0]) + '</span><span class="val' + (r[2] ? ' accent' : '') + '">' + escapeHtml(r[1]) + '</span></div>';
+    }).join('');
+    wrap.innerHTML = '<div class="summary-head">→ Confira antes de enviar</div>'
+      + rowsHtml
+      + '<div class="actions">'
+      +   '<button type="button" class="ghost" data-act="edit">Editar</button>'
+      +   '<button type="button" class="primary" data-act="confirm">' + escapeHtml(btnLabel) + '</button>'
+      + '</div>';
+    chatMessages.appendChild(wrap);
+    wrap.querySelector('[data-act="confirm"]').addEventListener('click', function() {
+      wrap.classList.add('sent');
+      wrap.querySelector('.actions').innerHTML = '<span class="done-msg">' + escapeHtml(doneLabel) + '</span>';
+      onConfirm();
+    });
+    wrap.querySelector('[data-act="edit"]').addEventListener('click', function() {
+      cancelFlow();
+    });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function setQuickActive(mode) {
+    quickTrialBtn.classList.toggle('disabled', mode === 'session');
+    quickSessionBtn.classList.toggle('disabled', mode === 'trial');
+    quickTrialBtn.classList.toggle('primary', mode !== 'session');
+    quickSessionBtn.classList.toggle('primary', mode === 'session');
+  }
+
+  function startTrialFlow() {
+    if (bookingFlow) cancelFlow(true);
+    clearSuggestions();
+    bookingFlow = { mode: 'trial', step: 'name', data: {} };
+    setQuickActive('trial');
+    chatText.placeholder = 'Digite seu nome completo...';
+    renderMessage('ai', 'Demorou! Vamos agendar sua aula experimental — grátis e sem compromisso. Primeiro, qual seu nome completo?');
+    renderFlowControls();
+    chatText.focus();
+  }
+
+  function startSessionFlow() {
+    if (bookingFlow) cancelFlow(true);
+    clearSuggestions();
+    bookingFlow = { mode: 'session', step: 'day', data: {} };
+    setQuickActive('session');
+    chatText.placeholder = 'Escolha um dia acima...';
+    renderMessage('ai', 'Beleza! Vamos confirmar sua presença num treino. Em qual dia você quer treinar?');
+    renderChips(['Seg', 'Ter', 'Qua', 'Qui', 'Sex'], function(choice) {
+      handleFlowChoice(choice);
+    });
+    renderFlowControls();
+  }
+
+  function cancelFlow(silent) {
+    bookingFlow = null;
+    removeFlowControls();
+    setQuickActive(null);
+    chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
+    if (!silent) {
+      renderMessage('ai', 'Tranquilo, cancelei o agendamento. Se quiser saber outra coisa, manda a pergunta.');
+    }
+  }
+
+  function handleFlowChoice(choice) {
+    if (!bookingFlow) return;
+    const f = bookingFlow;
+    renderMessage('user', choice);
+
+    if (f.mode === 'trial') {
+      if (f.step === 'turma') {
+        f.data.turma = choice;
+        f.step = 'day';
+        removeFlowControls();
+        const days = choice.indexOf('Kids') === 0 ? ['Ter', 'Qui'] : ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+        renderMessage('ai', 'Show. Em qual dia você quer fazer a aula?');
+        renderChips(days, handleFlowChoice);
+        renderFlowControls();
+      } else if (f.step === 'day') {
+        f.data.day = choice;
+        f.step = 'slot';
+        removeFlowControls();
+        const isKids = f.data.turma.indexOf('Kids') === 0;
+        let slots = CHAT_SCHEDULE[choice] || [];
+        slots = isKids
+          ? slots.filter(function(s){ return s.k === 'juvenil'; })
+          : slots.filter(function(s){ return s.k !== 'juvenil'; });
+        if (slots.length === 0) {
+          renderMessage('ai', 'Não temos turma pro seu nível nesse dia. Escolhe outro:');
+          f.step = 'day';
+          const days = isKids ? ['Ter', 'Qui'] : ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+          renderChips(days, handleFlowChoice);
+          renderFlowControls();
+          return;
+        }
+        const labels = slots.map(function(s){ return s.t + '  ·  ' + TYPE_LABEL[s.k]; });
+        renderMessage('ai', DAY_FULL[choice] + ' — qual horário e modalidade?');
+        renderChips(labels, function(_, idx) {
+          const slot = slots[idx];
+          f.data.time = slot.t;
+          f.data.type = slot.k;
+          f.step = 'belt';
+          renderMessage('user', labels[idx]);
+          removeFlowControls();
+          chatText.placeholder = 'Escolha sua faixa acima...';
+          const askBeltMsg = isKids
+            ? 'Qual a faixa atual da criança? Se for a primeira vez, escolhe Branca.'
+            : 'Qual sua faixa atual? Se for sua primeira vez, escolhe Branca.';
+          renderMessage('ai', askBeltMsg);
+          renderChips(beltOptions(f.data.type), handleFlowChoice);
+          renderFlowControls();
+        });
+        renderFlowControls();
+      } else if (f.step === 'belt') {
+        f.data.belt = choice;
+        f.step = 'confirm';
+        removeFlowControls();
+        renderMessage('ai', 'Tudo certo! Confere antes de enviar:');
+        renderConfirm([
+          ['Modalidade', 'Aula experimental grátis', true],
+          ['Nome', f.data.name],
+          ['WhatsApp', f.data.phone],
+          ['Nível', f.data.turma],
+          ['Dia', DAY_FULL[f.data.day]],
+          ['Horário', f.data.time],
+          ['Turma', TYPE_LABEL[f.data.type]],
+          ['Faixa', formatBelt(f.data.belt, f.data.type)]
+        ], function() {
+          // Adiciona o aluno experimental no roster do dia/horário correto
+          addLocalRoster(f.data.day, f.data.time, f.data.type, {
+            name: f.data.name, belt: f.data.belt
+          });
+          const msg = 'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.%0A%0A'
+            + '*Nome:* ' + encodeURIComponent(f.data.name) + '%0A'
+            + '*WhatsApp:* ' + encodeURIComponent(f.data.phone) + '%0A'
+            + '*Nível:* ' + encodeURIComponent(f.data.turma) + '%0A'
+            + '*Dia:* ' + encodeURIComponent(DAY_FULL[f.data.day]) + '%0A'
+            + '*Horário:* ' + encodeURIComponent(f.data.time) + '%0A'
+            + '*Turma:* ' + encodeURIComponent(TYPE_LABEL[f.data.type]) + '%0A'
+            + '*Faixa:* ' + encodeURIComponent(formatBelt(f.data.belt, f.data.type));
+          window.open('https://wa.me/5571992403473?text=' + msg, '_blank');
+          const firstName = f.data.name.split(/\s+/)[0];
+          renderMessage('ai', 'Te direcionei pro WhatsApp da academia, ' + firstName + '. Continue por lá pra confirmar. Já te coloquei no roster da ' + DAY_FULL[f.data.day] + ' às ' + f.data.time + '. Boas mãos.');
+          bookingFlow = null;
+          setQuickActive(null);
+          chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
+        }, { btnLabel: 'Confirmar e ir pro WhatsApp →', doneLabel: '✓ Enviado e adicionado ao roster' });
+      }
+    } else if (f.mode === 'session') {
+      if (f.step === 'day') {
+        f.data.day = choice;
+        f.step = 'slot';
+        removeFlowControls();
+        const slots = CHAT_SCHEDULE[choice];
+        const labels = slots.map(function(s){ return s.t + '  ·  ' + TYPE_LABEL[s.k]; });
+        renderMessage('ai', DAY_FULL[choice] + ' demorou. Qual horário?');
+        renderChips(labels, function(_, idx) {
+          const slot = slots[idx];
+          f.data.time = slot.t;
+          f.data.type = slot.k;
+          f.step = 'name';
+          renderMessage('user', labels[idx]);
+          chatText.placeholder = 'Digite seu nome completo...';
+          renderMessage('ai', 'Pra fechar, qual seu nome?');
+          renderFlowControls();
+          chatText.focus();
+        });
+        renderFlowControls();
+      } else if (f.step === 'belt') {
+        f.data.belt = choice;
+        f.step = 'confirm';
+        removeFlowControls();
+        renderMessage('ai', 'Tudo certo. Confere antes de eu te adicionar no roster:');
+        renderConfirm([
+          ['Modalidade', 'Confirmação de presença', true],
+          ['Dia', DAY_FULL[f.data.day]],
+          ['Horário', f.data.time],
+          ['Turma', TYPE_LABEL[f.data.type]],
+          ['Nome', f.data.name],
+          ['Faixa', formatBelt(f.data.belt, f.data.type)]
+        ], function() {
+          addLocalRoster(f.data.day, f.data.time, f.data.type, {
+            name: f.data.name, belt: f.data.belt
+          });
+          const firstName = f.data.name.split(/\s+/)[0];
+          renderMessage('ai', 'Presença confirmada, ' + firstName + '. Você está no roster da ' + DAY_FULL[f.data.day] + ' às ' + f.data.time + '. Boas mãos no tatame.');
+          bookingFlow = null;
+          setQuickActive(null);
+          chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
+        }, { btnLabel: 'Adicionar no roster →', doneLabel: '✓ Você está no roster' });
+      }
+    }
+  }
+
+  function handleFlowText(text) {
+    if (!bookingFlow) return false;
+    const f = bookingFlow;
+    renderMessage('user', text);
+
+    if (f.mode === 'trial') {
+      if (f.step === 'name') {
+        f.data.name = text;
+        f.step = 'phone';
+        removeFlowControls();
+        chatText.placeholder = 'Digite seu WhatsApp com DDD...';
+        renderMessage('ai', 'Salve, ' + text.split(/\s+/)[0] + '! Agora me passa seu WhatsApp (com DDD):');
+        renderFlowControls();
+        return true;
+      }
+      if (f.step === 'phone') {
+        f.data.phone = text;
+        f.step = 'turma';
+        removeFlowControls();
+        chatText.placeholder = 'Escolha sua turma acima...';
+        renderMessage('ai', 'Pra qual turma você se encaixa?');
+        renderChips(['Kids (até 12 anos)', 'Iniciante (nunca treinei)', 'Adulto (já treinei)'], handleFlowChoice);
+        renderFlowControls();
+        return true;
+      }
+    } else if (f.mode === 'session') {
+      if (f.step === 'name') {
+        f.data.name = text;
+        f.step = 'belt';
+        removeFlowControls();
+        chatText.placeholder = 'Escolha sua faixa acima...';
+        renderMessage('ai', 'Salve, ' + text.split(/\s+/)[0] + '! Qual sua faixa atual?');
+        renderChips(beltOptions(f.data.type), handleFlowChoice);
+        renderFlowControls();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  quickTrialBtn.addEventListener('click', startTrialFlow);
+  quickSessionBtn.addEventListener('click', startSessionFlow);
+
+  async function sendMessage(text) {
+    if (!text || isLoading) return;
+    clearSuggestions();
+    renderMessage('user', text);
+    chatHistory.push({ role: 'user', content: text });
+    chatText.value = '';
+    isLoading = true;
+    chatSend.disabled = true;
+
+    const typingNode = renderMessage('ai', '', { typing: true });
+
+    try {
+      const history = chatHistory.map(function(m) {
+        return (m.role === 'user' ? 'Usuário' : 'Imperial AI') + ': ' + m.content;
+      }).join('\n');
+      const prompt = CHAT_SYSTEM_PROMPT + '\n\nConversa até agora:\n' + history + '\n\nResponda agora como Imperial AI (apenas o texto da resposta, sem prefixos):';
+      const response = await window.claude.complete(prompt);
+      typingNode.remove();
+      const cleaned = (response || '').replace(/^Imperial AI:\s*/i, '').trim();
+      renderMessage('ai', cleaned || 'Desculpa, não consegui responder agora. Chama no WhatsApp (71) 99240-3473 que a gente te ajuda.');
+      chatHistory.push({ role: 'ai', content: cleaned });
+    } catch (err) {
+      typingNode.remove();
+      renderMessage('ai', 'Deu ruím aqui na conexão. Chama no WhatsApp (71) 99240-3473 que a gente te responde direto.');
+      console.error(err);
+    } finally {
+      isLoading = false;
+      chatSend.disabled = false;
+      chatText.focus();
+    }
+  }
+
+  function openChat() {
+    chatPanel.classList.add('open');
+    chatPanel.setAttribute('aria-hidden', 'false');
+    chatFab.classList.add('hidden');
+    if (chatMessages.children.length === 0) welcome();
+    setTimeout(function() {
+      chatText.focus();
+      chatMessages.scrollTop = 0;
+    }, 200);
+  }
+  function closeChat() {
+    chatPanel.classList.remove('open');
+    chatPanel.setAttribute('aria-hidden', 'true');
+    chatFab.classList.remove('hidden');
+  }
+
+  chatFab.addEventListener('click', openChat);
+  chatClose.addEventListener('click', closeChat);
+  chatForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const text = chatText.value.trim();
+    if (!text) return;
+    chatText.value = '';
+    if (bookingFlow && handleFlowText(text)) return;
+    sendMessage(text);
+  });
+
+  /* Buttons on the page that should open the chat */
+  document.querySelectorAll('[data-open-chat]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      openChat();
+    });
+  });
+  document.querySelectorAll('[data-open-chat-session]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      openChat();
+      setTimeout(function() { startSessionFlow(); }, 250);
+    });
+  });
+
+  /* --------- Method modal --------- */
+  const METHODS = {
+    '01': {
+      tag: 'Pilar 01',
+      titleHtml: 'Técnica que <span class="accent">vence</span>.',
+      lead: 'Sistemas modernos de jiu jitsu testados em alto nível: passagem, retenção de guarda e finalizações de alta porcentagem. Cada movimento é destrinchado, drillado e refinado até virar reflexo.',
+      bullets: [
+        'Currículo estruturado por faixa',
+        'Drills focados em timing e retenção',
+        'Sparring controlado e técnico',
+        'Análise de vídeo pós-treino'
+      ]
+    },
+    '02': {
+      tag: 'Pilar 02',
+      titleHtml: 'Gás de <span class="accent">luta</span>.',
+      lead: 'Preparação física específica para jiu jitsu. Força funcional, mobilidade e cardio que aguentam 10 minutos de luta sem desmontar. Quem está condicionado dita o ritmo.',
+      bullets: [
+        'Força funcional grappling-specific',
+        'Mobilidade de quadril e ombros',
+        'Cardio interválico no tatame',
+        'Protocolos de recuperação ativa'
+      ]
+    },
+    '03': {
+      tag: 'Pilar 03',
+      titleHtml: 'Cabeça <span class="accent">forte</span>.',
+      lead: 'O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo. Cabeça forte é vantagem em qualquer luta.',
+      bullets: [
+        'Disciplina diária e ritual de treino',
+        'Foco e leitura sob pressão',
+        'Aceitar a derrota como dado',
+        'Construção de hábito a longo prazo'
+      ]
+    },
+    '04': {
+      tag: 'Pilar 04',
+      titleHtml: 'Família <span class="accent">Imperial</span>.',
+      lead: 'Família, não academia. Crianças, iniciantes e competidores no mesmo tatame, respeitando o jogo e construindo um time forte. Aluno Imperial não treina sozinho — treina com a tribo.',
+      bullets: [
+        'Crianças, adultos e competidores juntos',
+        'Eventos sociais e seminários',
+        'Equipe de competição estruturada',
+        'Mentoria entre faixas mais experientes'
+      ]
+    }
+  };
+
+  const methodModal = document.getElementById('methodModal');
+  const methodTitle = document.getElementById('methodTitle');
+  const methodLead = document.getElementById('methodLead');
+  const methodBullets = document.getElementById('methodBullets');
+  const methodTag = document.getElementById('methodTag');
+  const methodBadgeNum = document.getElementById('methodBadgeNum');
+  const methodNum = document.getElementById('methodNum');
+
+  function showMethod(key) {
+    const m = METHODS[key];
+    if (!m) return;
+    methodTag.textContent = m.tag;
+    methodBadgeNum.textContent = key;
+    methodNum.textContent = key;
+    methodTitle.innerHTML = m.titleHtml;
+    methodLead.textContent = m.lead;
+    methodBullets.innerHTML = m.bullets.map(function(b, i) {
+      const idx = (i + 1).toString().padStart(2, '0');
+      return '<li><span class="marker">→ ' + idx + '</span><span>' + b + '</span></li>';
+    }).join('');
+    // toggle photo slots
+    methodModal.querySelectorAll('.method-photo .slot').forEach(function(s) {
+      s.classList.toggle('active', s.dataset.slot === key);
+    });
+    // toggle nav pills
+    methodModal.querySelectorAll('[data-method-nav]').forEach(function(p) {
+      p.classList.toggle('active', p.dataset.methodNav === key);
+    });
+  }
+
+  function openMethod(key) {
+    showMethod(key);
+    methodModal.classList.add('open');
+    methodModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMethod() {
+    methodModal.classList.remove('open');
+    methodModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.method-card[data-method]').forEach(function(card) {
+    card.addEventListener('click', function() { openMethod(card.dataset.method); });
+  });
+  methodModal.querySelectorAll('[data-mclose]').forEach(function(el) {
+    el.addEventListener('click', closeMethod);
+  });
+  methodModal.querySelectorAll('[data-method-nav]').forEach(function(p) {
+    p.addEventListener('click', function(e) {
+      e.stopPropagation();
+      showMethod(p.dataset.methodNav);
+    });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && methodModal.classList.contains('open')) closeMethod();
+    if (methodModal.classList.contains('open') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      const keys = ['01','02','03','04'];
+      const cur = methodTag.textContent.split(' ')[1] || '01';
+      let i = keys.indexOf(cur);
+      i = (e.key === 'ArrowRight') ? (i + 1) % 4 : (i + 3) % 4;
+      showMethod(keys[i]);
+    }
+  });
+
+  /* --------- Booking modal --------- */
+  const ROSTER_ADULT = [
+    ['Lucas C.', 'Faixa azul'], ['Pedro M.', 'Faixa preta'], ['Marcelo R.', 'Faixa roxa'],
+    ['Bruno A.', 'Faixa marrom'], ['Tiago O.', 'Faixa azul'], ['Diego F.', 'Faixa azul'],
+    ['Mateus L.', 'Faixa branca'], ['Felipe G.', 'Faixa roxa'], ['Vini D.', 'Faixa azul'],
+    ['Gustavo H.', 'Faixa marrom'], ['Camila V.', 'Faixa preta'], ['Rafa T.', 'Faixa azul'],
+    ['Ana B.', 'Faixa branca'], ['Igor S.', 'Faixa roxa'], ['Caio J.', 'Faixa azul'],
+    ['André P.', 'Faixa preta'], ['Larissa M.', 'Faixa azul'], ['Bianca N.', 'Faixa roxa']
+  ];
+  const ROSTER_KIDS = [
+    ['Bento A.', 'Cinza/Branca'], ['Maitê F.', 'Amarela/Branca'], ['Davi L.', 'Laranja'],
+    ['Heloísa M.', 'Cinza'], ['Arthur B.', 'Amarela'], ['Cecília R.', 'Laranja/Branca'],
+    ['Théo V.', 'Branca'], ['Lara P.', 'Cinza/Preta'], ['Miguel D.', 'Amarela'],
+    ['Sophia C.', 'Laranja']
+  ];
+  const ADULT_BELTS = ['Branca', 'Azul', 'Roxa', 'Marrom', 'Preta'];
+  const KIDS_BELTS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde'];
+
+  function beltOptions(type) {
+    return type === 'juvenil' ? KIDS_BELTS : ADULT_BELTS;
+  }
+  function formatBelt(belt, type) {
+    return type === 'juvenil' ? belt : 'Faixa ' + belt.toLowerCase();
+  }
+  function rosterKey(day, time, type) {
+    return 'imperial-roster::' + day + '::' + time + '::' + type;
+  }
+  function getLocalRoster(day, time, type) {
+    try {
+      const raw = localStorage.getItem(rosterKey(day, time, type));
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function addLocalRoster(day, time, type, entry) {
+    try {
+      const list = getLocalRoster(day, time, type);
+      list.push({ name: entry.name, belt: entry.belt, t: Date.now() });
+      localStorage.setItem(rosterKey(day, time, type), JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function hashStr(s) {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+  function rosterFor(day, time, type) {
+    const pool = type === 'juvenil' ? ROSTER_KIDS : ROSTER_ADULT;
+    const key = day + '-' + time + '-' + type;
+    let seed = hashStr(key);
+    const total = 3 + (seed % 4);
+    const picks = [];
+    const usedIdx = new Set();
+    for (let i = 0; i < total; i++) {
+      seed = (seed * 1664525 + 1013904223) | 0;
+      let idx = Math.abs(seed) % pool.length;
+      while (usedIdx.has(idx)) idx = (idx + 1) % pool.length;
+      usedIdx.add(idx);
+      picks.push(pool[idx]);
+    }
+    // Prepend user-added entries (most recent first)
+    const userEntries = getLocalRoster(day, time, type);
+    const userPicks = userEntries.slice().reverse().map(function(u) {
+      return [u.name, formatBelt(u.belt, type), true];
+    });
+    return userPicks.concat(picks);
+  }
+
+  const TYPE_LABEL = { gi: 'Gi', nogi: 'No-Gi', juvenil: 'Juvenil' };
+  const TYPE_DESC = {
+    gi: 'Sessão com kimono · Tatame principal',
+    nogi: 'Sessão sem kimono · Tatame principal',
+    juvenil: 'Turma kids/teen · Tatame infantil'
+  };
+  const DAY_FULL = { 'Seg': 'Segunda-feira', 'Ter': 'Terça-feira', 'Qua': 'Quarta-feira', 'Qui': 'Quinta-feira', 'Sex': 'Sexta-feira' };
+
+  const bkModal = document.getElementById('bookingModal');
+  const bkCountEl = document.getElementById('bkCount');
+  const bkRosterEl = document.getElementById('bkRoster');
+  const bkRemainingTxt = document.getElementById('bkRemainingTxt');
+  const bkBar = document.getElementById('bkBar');
+  const bkMeta = document.getElementById('bookingMeta');
+  let currentBooking = null;
+
+  function bookingFormTemplate(type) {
+    const opts = beltOptions(type).map(function(b) {
+      return '<option value="' + b + '">' + b + '</option>';
+    }).join('');
+    return '<div class="form-head">'
+      + '<span class="num">→ 02</span>'
+      + '<span class="text">Confirmar minha presença</span>'
+      + '</div>'
+      + '<div class="field"><label for="bkNome">Seu nome</label>'
+      + '<input type="text" id="bkNome" required placeholder="Como você é chamado" autocomplete="name" /></div>'
+      + '<div class="field"><label for="bkBelt">Faixa atual</label>'
+      + '<select id="bkBelt" required>'
+      + '<option value="" disabled selected>Escolha sua faixa</option>'
+      + opts
+      + '</select></div>'
+      + '<button type="submit" class="btn btn-primary submit">'
+      + 'Adicionar no roster <span class="arrow"></span>'
+      + '</button>'
+      + '<p class="legal">Seu nome aparece na lista de confirmados acima. Sem WhatsApp, sem etapa extra.</p>';
+  }
+
+  function renderRoster(day, time, type, newName) {
+    const roster = rosterFor(day, time, type);
+    bkCountEl.textContent = roster.length;
+    bkRosterEl.innerHTML = roster.map(function(r) {
+      const name = r[0], belt = r[1];
+      const isNew = newName && name === newName;
+      const initials = name.split(/\s+/).map(function(p){return p[0];}).join('').slice(0, 2).toUpperCase();
+      return '<li class="' + (isNew ? 'new' : '') + '">'
+        + '<span class="avatar ' + type + '">' + initials + '</span>'
+        + '<span class="name">' + name + '</span>'
+        + '<span class="role">' + belt + '</span></li>';
+    }).join('');
+    const capacity = type === 'juvenil' ? 16 : 24;
+    const remaining = Math.max(0, capacity - roster.length);
+    bkRemainingTxt.textContent = '+ ' + remaining + ' vagas restantes · capacidade ' + capacity;
+    const pct = Math.round((roster.length / capacity) * 100);
+    bkBar.style.setProperty('--fill', '0%');
+    requestAnimationFrame(function(){
+      setTimeout(function(){ bkBar.style.setProperty('--fill', pct + '%'); }, 50);
+    });
+  }
+
+  function openBooking(day, time, type) {
+    currentBooking = { day: day, time: time, type: type };
+    bkModal.querySelector('.bk-day').textContent = day;
+    bkModal.querySelector('.bk-time').textContent = time;
+    bkModal.querySelector('.bk-type').textContent = TYPE_LABEL[type];
+    bkMeta.textContent = DAY_FULL[day] + ' · ' + TYPE_DESC[type];
+
+    renderRoster(day, time, type);
+
+    // Reset form to the input state (in case previous open ended in success)
+    const form = document.getElementById('bookingForm');
+    form.innerHTML = bookingFormTemplate(type);
+
+    bkModal.classList.add('open');
+    bkModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBooking() {
+    bkModal.classList.remove('open');
+    bkModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  bkModal.querySelectorAll('[data-close]').forEach(function(el) {
+    el.addEventListener('click', closeBooking);
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && bkModal.classList.contains('open')) closeBooking();
+  });
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!currentBooking) return;
+    const nameEl = document.getElementById('bkNome');
+    const beltEl = document.getElementById('bkBelt');
+    if (!nameEl || !beltEl) return;
+    const name = nameEl.value.trim();
+    const belt = beltEl.value;
+    if (!name || !belt) return;
+
+    const day = currentBooking.day, time = currentBooking.time, type = currentBooking.type;
+    addLocalRoster(day, time, type, { name: name, belt: belt });
+
+    // Re-render roster, highlight the new entry
+    renderRoster(day, time, type, name);
+
+    // Swap form for success state
+    const form = document.getElementById('bookingForm');
+    const firstName = name.split(/\s+/)[0];
+    form.innerHTML = '<div class="booking-success">'
+      + '<div class="check">✓</div>'
+      + '<h4>Presença confirmada</h4>'
+      + '<p>Você está no roster da ' + DAY_FULL[day] + ' · ' + time + ' · ' + TYPE_LABEL[type] + '. Boas mãos, ' + firstName + '. Te espero no tatame.</p>'
+      + '<button type="button" class="btn btn-primary" id="bkSuccessClose">Fechar <span class="arrow"></span></button>'
+      + '</div>';
+    document.getElementById('bkSuccessClose').addEventListener('click', closeBooking);
+  });
+
+  /* Attach click handlers to grid cells */
+  const GRID_DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+  const GRID_TIMES = ['08h', '12h', '17h', '19:30h'];
+  (function attachGrid() {
+    const grid = document.getElementById('scheduleGrid');
+    const cells = Array.from(grid.children);
+    cells.forEach(function(cell, idx) {
+      if (!cell.classList.contains('session')) return;
+      const adjusted = idx - 6;
+      const rowIdx = Math.floor(adjusted / 6);
+      const colIdx = (adjusted % 6) - 1;
+      const day = GRID_DAYS[colIdx];
+      const time = GRID_TIMES[rowIdx];
+      const type = cell.classList.contains('gi') ? 'gi' : (cell.classList.contains('nogi') ? 'nogi' : 'juvenil');
+      cell.addEventListener('click', function() { openBooking(day, time, type); });
+    });
+  })();
+
+  /* Attach click handlers to list sessions */
+  (function attachList() {
+    document.querySelectorAll('#scheduleList .day').forEach(function(dayEl) {
+      const dayName = dayEl.querySelector('.day-name').firstChild.textContent.trim();
+      dayEl.querySelectorAll('.session').forEach(function(s) {
+        const time = s.querySelector('.time').textContent.trim();
+        const type = s.classList.contains('gi') ? 'gi' : (s.classList.contains('nogi') ? 'nogi' : 'juvenil');
+        if (!s.querySelector('.book')) {
+          const book = document.createElement('span');
+          book.className = 'book';
+          book.textContent = 'Reservar →';
+          s.appendChild(book);
+        }
+        s.addEventListener('click', function() { openBooking(dayName, time, type); });
+      });
+    });
+  })();
+
+  /* --------- Smooth anchor scroll (account for nav) --------- */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (ev) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) {
+          ev.preventDefault();
+          const top = el.getBoundingClientRect().top + window.scrollY - 60;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
