@@ -1,0 +1,261 @@
+{
+  "theme": "imersao",
+  "theme_overrides": {
+    "--bg": "#1A1A1C",
+    "--bg-alt": "#000000",
+    "--bg-light": "#ECECEC",
+    "--card": "#26262A",
+    "--card-alt": "#26262A",
+    "--line": "rgba(255,255,255,.10)",
+    "--accent": "#C1212A",
+    "--accent-2": "#B8892B",
+    "--text": "#FFFFFF",
+    "--text-alt": "#FFFFFF",
+    "--text-dim": "#A0A0A6",
+    "--text-dim-alt": "#A0A0A6",
+    "--ink": "#2C2C2E",
+    "--ink-dim": "#6B6B70",
+    "--radius": "4px"
+  },
+  "meta": {
+    "title": "O que levar pro primeiro treino — Imperial Jiu Jitsu",
+    "header": "Imperial Jiu Jitsu · Salvador",
+    "footer": "Sua primeira aula é por nossa conta",
+    "lang": "pt-BR"
+  },
+  "pages": [
+    {
+      "type": "cover",
+      "logo": "logo.png",
+      "kicker": "Guia do primeiro treino",
+      "title": [
+        { "text": "O que", "style": "white" },
+        { "text": "levar", "style": "accent" },
+        { "text": "pro tatame", "style": "white" }
+      ],
+      "sub": "Tudo o que você precisa saber antes da sua aula grátis na Imperial. Leva dois minutos pra ler.",
+      "pill": "Salvador · Bahia",
+      "size": "h-lg"
+    },
+    {
+      "type": "statement",
+      "bg": "light",
+      "kicker": "Vaga reservada",
+      "lines": [
+        { "text": "Você deu", "style": "grey" },
+        { "text": "o passo", "style": "white" },
+        { "text": "difícil.", "style": "accent" }
+      ],
+      "sub": "O resto é simples. Este guia responde a pergunta que trava todo mundo na véspera do primeiro treino: o que eu levo?",
+      "callout": "Guarde este PDF no celular. Ele tem a lista, o passo a passo da aula e os horários.",
+      "size": "h-lg"
+    },
+    {
+      "type": "toc",
+      "bg": "",
+      "heading": "Neste guia:",
+      "items": [
+        "A lista do que levar",
+        "O que você **não** precisa comprar",
+        "Como funciona a sua primeira aula",
+        "Os quatro pilares do treino",
+        { "text": "Dúvidas que todo iniciante tem", "hi": true },
+        "Horários e como confirmar"
+      ]
+    },
+    {
+      "type": "answer",
+      "bg": "alt",
+      "question": [
+        { "text": "Preciso", "style": "white" },
+        { "text": "comprar", "style": "white" },
+        { "text": "kimono?", "style": "accent" }
+      ],
+      "word": "Não.",
+      "text": "A gente empresta na primeira aula. Você só compra o seu quando decidir que vai voltar — e aí a equipe te ajuda a escolher.",
+      "size": "h-lg"
+    },
+    {
+      "type": "checklist",
+      "bg": "",
+      "mode": "yes",
+      "heading": [
+        { "text": "Leve", "style": "white" },
+        { "text": "isso.", "style": "accent" }
+      ],
+      "items": [
+        "Camiseta e short **sem bolso e sem zíper** — bolso prende dedo, zíper corta pele",
+        "Roupa de baixo confortável, pra vestir sob o kimono emprestado",
+        "Garrafa de água cheia",
+        "Chinelo — no tatame é descalço, fora dele nunca",
+        "Unhas das mãos e dos pés cortadas",
+        "Uma toalha pequena"
+      ],
+      "after": "É isso. Cabe numa mochila pequena."
+    },
+    {
+      "type": "checklist",
+      "bg": "alt",
+      "mode": "no",
+      "heading": [
+        { "text": "Deixe", "style": "white" },
+        { "text": "em casa.", "style": "accent" }
+      ],
+      "items": [
+        "Kimono — a gente empresta",
+        "Corrente, anel, brinco, relógio, piercing",
+        "Perfume forte — o tatame é corpo a corpo",
+        "Medo de passar vergonha",
+        "Pressa de saber alguma coisa"
+      ],
+      "after": "Ninguém entra sabendo. Todo faixa-preta já foi o cara perdido no canto do tatame."
+    },
+    {
+      "type": "cards",
+      "bg": "light",
+      "heading": [
+        { "text": "Antes de", "style": "grey" },
+        { "text": "sair de casa", "style": "white" }
+      ],
+      "items": [
+        { "icon": "🕒", "title": "Chegue 10 minutos antes", "desc": "Dá tempo de trocar de roupa, conhecer o professor e entrar no tatame junto com a turma." },
+        { "icon": "🩹", "title": "Avise qualquer lesão", "desc": "Joelho, ombro, coluna, cirurgia recente. Fale na chegada que o professor adapta o treino." },
+        { "icon": "🍽️", "title": "Não treine de estômago cheio", "desc": "Coma leve umas duas horas antes. Jiu jitsu é corpo a corpo e pressão." },
+        { "icon": "🚿", "title": "Venha limpo", "desc": "Higiene aqui é respeito com quem treina com você. Vale a recíproca." }
+      ],
+      "tight": true
+    },
+    {
+      "type": "numbered",
+      "bg": "",
+      "heading": [
+        { "text": "Como vai ser", "style": "white" },
+        { "text": "sua aula", "style": "accent" }
+      ],
+      "items": [
+        "Você chega, se apresenta e pega o kimono emprestado",
+        "Aquecimento junto com a turma — no seu ritmo",
+        "O professor mostra um movimento e destrincha o porquê de cada detalhe",
+        "Você treina esse movimento com alguém experiente, escolhido pelo professor",
+        "Nada de luta livre no primeiro dia. Técnica guiada, sempre",
+        "No fim, um papo rápido sobre o seu próximo passo — sem pressão"
+      ],
+      "columns": 2,
+      "after": "Uma aula. Sem matrícula, sem taxa, sem cartão."
+    },
+    {
+      "type": "side",
+      "bg": "alt",
+      "heading": [
+        { "text": "Quatro", "style": "white" },
+        { "text": "pilares", "style": "accent" }
+      ],
+      "items": [
+        { "title": "Técnica", "text": "Sistemas modernos de guarda, passagem e finalização. Cada movimento drillado até virar reflexo." },
+        { "title": "Condicionamento", "text": "Força, mobilidade e gás — calibrados pra quem entrou hoje. Você sai cansado, não quebrado." },
+        { "title": "Mentalidade", "text": "Disciplina e calma sob pressão. É o pilar que os alunos sentem primeiro fora do tatame." },
+        { "title": "Comunidade", "text": "Você chega sem conhecer ninguém e sai com um grupo esperando você na próxima aula." }
+      ],
+      "size": "h-md"
+    },
+    {
+      "type": "statement",
+      "bg": "light",
+      "kicker": "A verdade",
+      "lines": [
+        { "text": "Ninguém", "style": "white" },
+        { "text": "chega", "style": "white" },
+        { "text": "pronto.", "style": "accent" }
+      ],
+      "sub": "Chega pra ficar. Tem gente aqui que começou aos 40 sem nunca ter feito esporte, e gente que compete no fim de semana. Mesmo tatame.",
+      "size": "h-lg"
+    },
+    {
+      "type": "chips",
+      "bg": "",
+      "heading": [
+        { "text": "O que todo mundo", "style": "white" },
+        { "text": "pergunta", "style": "accent" }
+      ],
+      "items": [
+        "Vou apanhar?",
+        { "text": "Não. Técnica guiada.", "hi": true },
+        "Tô fora de forma",
+        { "text": "O treino se ajusta a você", "hi": true },
+        "Tenho 45 anos",
+        { "text": "A turma vai de 16 a 60+", "hi": true },
+        "Mulher pode?",
+        { "text": "Treinam na mesma turma", "hi": true },
+        "E meu filho?",
+        { "text": "Juvenil Ter/Qui 17h", "hi": true },
+        "Preciso ser forte?",
+        { "text": "Alavanca vence força", "hi": true }
+      ]
+    },
+    {
+      "type": "quote",
+      "bg": "alt",
+      "heading": [
+        { "text": "Guarde", "style": "white" },
+        { "text": "isto", "style": "accent" }
+      ],
+      "quote": "O tatame ensina antes de tudo a ==controlar a si mesmo==. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo.",
+      "author": "Metodologia Imperial · pilar 03",
+      "after": "É o que sobra quando o treino acaba."
+    },
+    {
+      "type": "groups",
+      "bg": "light",
+      "heading": [
+        { "text": "Escolha", "style": "white" },
+        { "text": "seu horário", "style": "accent" }
+      ],
+      "groups": [
+        {
+          "title": "Adulto · com kimono (Gi)",
+          "items": [
+            { "title": "08h", "text": "Seg · Qua · Sex" },
+            { "title": "12h", "text": "Ter · Qui" },
+            { "title": "19:30h", "text": "Seg · Ter · Qua · Sex" }
+          ]
+        },
+        {
+          "title": "Adulto · sem kimono (No-Gi)",
+          "items": [
+            { "title": "12h", "text": "Seg · Qua · Sex" },
+            { "title": "19:30h", "text": "Qui" }
+          ]
+        },
+        {
+          "title": "Juvenil · Kids e Teens",
+          "items": [
+            { "title": "17h", "text": "Ter · Qui — tatame infantil" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "bg": "",
+      "heading": [
+        { "text": "Confirme", "style": "white" },
+        { "text": "seu dia", "style": "accent" }
+      ],
+      "blocks": [
+        { "type": "p", "size": "lg", "text": "Chama no WhatsApp com o horário que você escolheu. A equipe confirma e te espera na porta." },
+        { "type": "callout", "hi": true, "text": "**WhatsApp:** (71) 99240-3473\n**Instagram:** @imperialjiujitsu" },
+        { "type": "rule" },
+        { "type": "p", "text": "Se der imprevisto, avisa. Remarcar é normal — sumir sem falar nada é que não combina com a casa." }
+      ]
+    },
+    {
+      "type": "back",
+      "badge": "Imperial Jiu Jitsu",
+      "brand1": "Te vejo",
+      "brand2": "no tatame.",
+      "pill": "Salvador · Bahia · Brasil",
+      "text": "Camiseta, short sem bolso, água e chinelo. O resto é com a gente.",
+      "button": "(71) 99240-3473"
+    }
+  ]
+}

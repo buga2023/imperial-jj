@@ -4,3 +4,5 @@ _design_extract_v2/
 sql/
 imperial-jiu-jitsu/
 *.md
+ebook/png/
+ebook/*.html

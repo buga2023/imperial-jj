@@ -2702,6 +2702,19 @@
   }
 
 
+  .trial-status .guia-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-bright);
+    border-bottom: 1px solid currentColor;
+  }
+
   /* ============================================================
      FASE 1 — correções de responsividade (spec §2 e §7.3)
      ============================================================ */
@@ -3677,7 +3690,11 @@
           (abriu
             ? 'Abrimos o WhatsApp da academia para você confirmar.'
             : 'Toque abaixo para confirmar no WhatsApp:') +
-          '<br/><a href="' + url + '" target="_blank" rel="noopener">Confirmar no WhatsApp →</a>'
+          '<br/><a href="' + url + '" target="_blank" rel="noopener">Confirmar no WhatsApp →</a>' +
+          // O guia é a entrega imediata: a pessoa sai com algo na mão antes
+          // mesmo de pisar no tatame, e chega no treino sabendo o que levar.
+          '<br/><a class="guia-link" href="assets/guia-primeiro-treino.pdf" download>' +
+          '↓ Baixar o guia: o que levar pro primeiro treino (PDF)</a>'
       );
 
       form.reset();
@@ -4200,6 +4217,7 @@ TOM:
           window.open('https://wa.me/5571992403473?text=' + msg, '_blank');
           const firstName = f.data.name.split(/\s+/)[0];
           renderMessage('ai', 'Te direcionei pro WhatsApp da academia, ' + firstName + '. Continue por lá pra confirmar. Já te coloquei no roster da ' + DAY_FULL[f.data.day] + ' às ' + f.data.time + '. Boas mãos.');
+          renderMessage('ai', 'Antes de vir, baixa o guia do primeiro treino — tem a lista do que levar e como a aula funciona: ' + location.origin + '/assets/guia-primeiro-treino.pdf');
           bookingFlow = null;
           setQuickActive(null);
           chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
