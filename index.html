@@ -3127,6 +3127,415 @@
     .plan-kids { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; }
     .plan-kids-buy { align-items: flex-start; }
   }
+
+  /* ============================================================
+     FASE 4 — mobile (spec §5.4, 5.5, 5.7, 5.8, 5.11, 5.12, §7.4)
+     Meta: página de 23.618px para ≤ 12.000px em 390px.
+     ============================================================ */
+
+  /* --- pilares viram carrossel no celular (§5.4) --------------
+     Quatro cards empilhados custavam 3.611px. Em carrossel a seção
+     inteira cabe numa tela e meia, e o gesto é o mesmo do Instagram. */
+  @media (max-width: 759px) {
+    .method-grid {
+      display: flex;
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 14px;
+      border: 0;
+      padding-inline: var(--pad-x);
+      margin-inline: calc(-1 * var(--pad-x));
+      padding-bottom: 4px;
+    }
+    .method-grid::-webkit-scrollbar { display: none; }
+    .method-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      border: 1px solid var(--gray-200);
+    }
+    .method-card .card-photo { aspect-ratio: 4 / 5; max-height: 300px; }
+
+    .method-dots {
+      display: flex; justify-content: center; gap: 8px; margin-top: 18px;
+    }
+    .method-dots i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gray-200); transition: background 0.25s var(--ease-out);
+    }
+    .method-dots i.on { background: var(--red); }
+  }
+  @media (min-width: 760px) { .method-dots { display: none; } }
+
+  /* Tablet: 2x2 em vez de lista longa. */
+  @media (min-width: 760px) and (max-width: 959px) {
+    .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* --- Instagram em 2 colunas no celular (§5.5) ---------------
+     Seis cards de 560px eram 5.771px de rolagem. */
+  @media (max-width: 759px) {
+    .insta-group .insta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .insta-card { height: auto; aspect-ratio: 4 / 5; }
+    .insta-featured-video { height: 420px; }
+    .insta-groups { gap: 44px; }
+  }
+
+  /* --- horários: chips por dia (§5.7) -------------------------
+     Quinze cards de sessão empilhados eram 3.117px. Com chips, só o
+     dia escolhido aparece. */
+  .day-chips { display: none; }
+  @media (max-width: 859px) {
+    .day-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 22px;
+      padding-bottom: 4px;
+    }
+    .day-chips::-webkit-scrollbar { display: none; }
+    .day-chips button {
+      flex: 1 0 auto;
+      min-height: var(--touch, 44px);
+      padding: 10px 18px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: rgba(255,255,255,0.7);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+    .day-chips button[aria-selected="true"] {
+      background: var(--red); border-color: var(--red); color: var(--white);
+    }
+    .schedule-list .day[hidden] { display: none; }
+    .schedule-list .day { border-top: 0; padding-top: 0; }
+    .schedule-list .day:last-child { border-bottom: 0; }
+    .schedule-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .schedule-legend::-webkit-scrollbar { display: none; }
+    .schedule-legend .item { white-space: nowrap; }
+    .schedule-list .session .book {
+      width: 100%;
+      justify-content: space-between;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+  }
+
+  /* --- barra sticky (§5.8) ------------------------------------ */
+  .sticky-cta { display: none; }
+  @media (max-width: 759px) {
+    .sticky-cta {
+      position: fixed;
+      inset-inline: 0; bottom: 0;
+      z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px var(--pad-x) calc(10px + env(safe-area-inset-bottom));
+      background: rgba(26,26,28,0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+    .sticky-cta[hidden] { display: none !important; }
+    .sticky-next { min-width: 0; }
+    .sticky-next span {
+      display: block;
+      font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400);
+    }
+    .sticky-next b {
+      display: block; margin-top: 3px;
+      font-family: var(--font-display); font-weight: 600; font-size: 14px;
+      text-transform: uppercase; color: var(--white);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sticky-cta .btn { flex: none; padding: 12px 16px; font-size: 11px; white-space: nowrap; }
+
+    body.has-sticky { padding-bottom: 72px; }
+    body.has-sticky .chat-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    /* Dois CTAs iguais na mesma tela competem entre si. */
+    body.has-sticky .nav-cta { display: none; }
+  }
+
+  /* --- #aula: form antes dos perks no celular (§5.11) --------- */
+  #aulaUrgency {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red-bright);
+  }
+  @media (max-width: 859px) {
+    .trial-inner { display: flex; flex-direction: column; }
+    .trial-form { order: 1; }
+    .trial-left { order: 2; }
+    /* O título continua em cima; só os perks descem. */
+    .trial-left .perks { margin-top: 26px; }
+  }
+
+  /* --- footer compacto (§5.12) -------------------------------- */
+  @media (max-width: 759px) {
+    .footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+  }
+
+  /* O #aula virou flex column no mobile e o form voltou a não encolher:
+     item de flex também tem min-width auto. */
+  .trial-inner > * { min-width: 0; max-width: 100%; }
+
+  /* --- corte de altura no celular (§7.4) ---------------------
+     Doze seções empilhadas somavam 17.363px em 390px. O respiro de
+     desktop é grande demais quando cada seção é uma tela inteira. */
+  @media (max-width: 759px) {
+    :root { --section-pad-m: 52px; }
+    .section-pad { padding-top: var(--section-pad-m); padding-bottom: var(--section-pad-m); }
+    .section-head { gap: 18px; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(30px, 8vw, 40px); }
+    .section-head .lead { font-size: 14px; line-height: 1.6; }
+
+    .who-card { padding: 22px 20px; gap: 10px; }
+    .who-card p { font-size: 14px; }
+    .step { padding: 20px 20px 20px 26px; }
+    .step-num { font-size: 40px; }
+    .step h3 { font-size: 19px; }
+    .step p { font-size: 14px; }
+    .plan { padding: 24px 20px; gap: 8px; }
+    .plan ul { gap: 6px; }
+    .plan li { font-size: 13px; }
+    .faq-item summary { font-size: 15px; min-height: 52px; }
+    .faq-item .faq-a p { font-size: 14px; }
+    .location-info { padding: 30px 24px; gap: 24px; }
+    .insta-featured-video { height: 340px; }
+    .method-cta { padding: 20px 20px; margin-top: 26px; }
+
+    footer { padding-top: 40px; padding-bottom: 28px; }
+    .footer-grid { gap: 24px !important; }
+  }
+
+  /* Footer de 1.160px no celular era uma tela e meia de links. Em duas
+     colunas as listas ficam curtas e a marca não some. */
+  @media (max-width: 759px) {
+    footer { padding-top: 40px; padding-bottom: 24px; }
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 24px 18px !important;
+      margin-bottom: 30px;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand p { font-size: 13px; line-height: 1.6; }
+    .footer-brand .mark { width: 48px; height: 48px; }
+    .footer-grid h4 { margin-bottom: 10px; font-size: 11px; }
+    .footer-grid li { font-size: 13px; line-height: 1.5; }
+    .footer-grid ul { gap: 6px; }
+  }
+
+  /* ============================================================
+     FOTO NO ROSTER
+     ============================================================ */
+  .confirmed-list .avatar.has-foto { padding: 0; overflow: hidden; background: transparent; }
+  .confirmed-list .avatar.has-foto img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  .field-foto label small {
+    text-transform: none;
+    letter-spacing: 0;
+    color: rgba(255,255,255,0.35);
+  }
+  .foto-drop {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    min-height: 56px;
+    padding: 10px 14px;
+    border: 1px dashed rgba(255,255,255,0.18);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out);
+  }
+  .foto-drop:hover { border-color: var(--red); }
+  .foto-drop input[type="file"] {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    opacity: 0; cursor: pointer;
+  }
+  .foto-preview {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .foto-preview::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: rgba(255,255,255,0.35);
+  }
+  .foto-preview.on::after { content: none; }
+  .foto-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto-txt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .foto-hint {
+    margin: 8px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ============================================================
+     BLOCO DO GUIA — como conseguir o ebook e como é o 1º treino
+     ============================================================ */
+  .guia-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .guia-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  }
+  .guia-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .guia-media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--soft-bg);
+  }
+  .guia-media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    filter: grayscale(0.3) contrast(1.05);
+    transition: filter 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .guia-card:hover .guia-media img { filter: grayscale(0) contrast(1.05); transform: scale(1.04); }
+  .guia-media figcaption {
+    position: absolute; left: 0; bottom: 0;
+    padding: 8px 14px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+  }
+  .guia-body {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 24px 22px;
+    flex: 1;
+  }
+  .guia-body h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .guia-body p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--gray-500); }
+  .guia-link {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .guia-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    margin-top: 32px;
+    padding: 28px 24px;
+    background: var(--dark-bg);
+    color: var(--white);
+    border-left: 3px solid var(--red);
+  }
+  .guia-cta h3 {
+    margin: 10px 0 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .guia-cta p { margin: 0; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 52ch; }
+  .guia-cta .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--red-bright);
+  }
+  .guia-cta .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red-bright); }
+  .guia-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .guia-cover {
+    margin: 0;
+    max-width: 180px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  }
+  .guia-cover img { width: 100%; height: auto; display: block; }
+
+  @media (min-width: 760px) {
+    .guia-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .guia-cta { grid-template-columns: 180px minmax(0, 1fr); gap: 36px; padding: 36px 34px; }
+  }
+
+  /* O bloco do guia acrescentou ~1.400px no celular. Em carrossel os três
+     passos ocupam uma tela em vez de três, mesma solução dos pilares. */
+  @media (max-width: 759px) {
+    .guia-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 12px;
+      padding-inline: var(--pad-x);
+      margin-inline: calc(-1 * var(--pad-x));
+    }
+    .guia-grid::-webkit-scrollbar { display: none; }
+    .guia-card { flex: 0 0 84%; scroll-snap-align: start; }
+    .guia-media { aspect-ratio: 16 / 9; }
+    .guia-body { padding: 18px 18px; gap: 8px; }
+    .guia-body h3 { font-size: 18px; }
+    .guia-body p { font-size: 13px; }
+    .guia-cta { padding: 22px 20px; gap: 18px; }
+    .guia-cover { max-width: 120px; }
+  }
+
+  /* Últimos 400px: localização e hero ainda respiram como desktop. */
+  @media (max-width: 759px) {
+    .hero { padding-top: 90px; padding-bottom: 40px; }
+    .hero-inner { gap: 32px; }
+    .hero-logo { max-width: 210px; }
+    .location-grid { gap: 24px; }
+    .location-map { min-height: 240px; }
+    .insta-featured { gap: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -3438,6 +3847,61 @@
         <h3>Treina e conversa</h3>
         <p>Uma aula completa pelos quatro pilares. No fim, um papo sem pressão sobre o seu próximo passo.</p>
       </article>
+    </div>
+
+    <div class="guia-grid reveal-stagger">
+      <article class="guia-card">
+        <figure class="guia-media">
+          <img src="assets/metodo-01-tecnica.jpg" alt="Atletas Imperial em campeonato" loading="lazy" decoding="async" />
+          <figcaption>01</figcaption>
+        </figure>
+        <div class="guia-body">
+          <h3>Você reserva em 10 segundos</h3>
+          <p>Nome e WhatsApp no formulário. Assim que enviar, a equipe confirma seu horário pelo WhatsApp e o guia em PDF fica disponível na hora, na própria tela.</p>
+          <a class="guia-link" href="#aula" data-origem="guia">Reservar minha vaga <span class="arrow-r"></span></a>
+        </div>
+      </article>
+
+      <article class="guia-card">
+        <figure class="guia-media">
+          <img src="assets/metodo-04-comunidade.jpg" alt="Equipe Imperial reunida" loading="lazy" decoding="async" />
+          <figcaption>02</figcaption>
+        </figure>
+        <div class="guia-body">
+          <h3>Baixa o guia e monta a mochila</h3>
+          <p>São 15 páginas com a lista do que levar, o que deixar em casa, como a aula funciona e a grade completa. Camiseta, short sem bolso, água e chinelo — o kimono a gente empresta.</p>
+          <a class="guia-link" href="assets/guia-primeiro-treino.pdf" download data-guia>
+            Baixar o guia em PDF <span class="arrow-r"></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="guia-card">
+        <figure class="guia-media">
+          <img src="assets/metodo-03-mentalidade-foto.jpg" alt="Turma Imperial no tatame" loading="lazy" decoding="async" />
+          <figcaption>03</figcaption>
+        </figure>
+        <div class="guia-body">
+          <h3>Chega 10 minutos antes e treina</h3>
+          <p>Um faixa-preta te recebe na porta e te apresenta a turma. Aquecimento, um movimento destrinchado, treino com alguém experiente. Nada de luta livre no primeiro dia.</p>
+          <a class="guia-link" href="#duvidas">Ver as dúvidas mais comuns <span class="arrow-r"></span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="guia-cta reveal">
+      <figure class="guia-cover">
+        <img src="assets/guia-capa.png" alt="Capa do guia: O que levar pro tatame" loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Guia gratuito</div>
+        <h3>O que levar pro tatame</h3>
+        <p>15 páginas, direto no seu celular. Sai junto com a confirmação da sua aula grátis — mas se quiser dar uma olhada antes, é só baixar.</p>
+        <div class="guia-cta-actions">
+          <a class="btn btn-primary" href="#aula" data-origem="guia-cta">Quero minha aula grátis <span class="arrow"></span></a>
+          <a class="btn btn-secondary" href="assets/guia-primeiro-treino.pdf" download data-guia>Baixar o guia</a>
+        </div>
+      </div>
     </div>
 
     <div class="method-cta reveal">
@@ -3785,6 +4249,12 @@
 </footer>
 
 <!-- ================= CHATBOT ================= -->
+<!-- ================= STICKY CTA (mobile) ================= -->
+<div class="sticky-cta" id="stickyCta" hidden>
+  <div class="sticky-next"><span>Próximo treino</span><b id="stickyNext">—</b></div>
+  <a class="btn btn-primary" href="#aula" data-origem="sticky">Aula grátis →</a>
+</div>
+
 <button class="chat-fab" id="chatFab" aria-label="Abrir chat com IA">
   <span class="tooltip">Pergunte à IA</span>
   <span class="badge">AI</span>
@@ -4340,7 +4810,9 @@
       // A página de obrigado existe pra medir conversão num pageview limpo,
       // sem depender de evento JS, e pra montar público de remarketing.
       const q = new URLSearchParams({ turma: turma, origem: origem, wa: abriu ? '1' : '0' });
-      setTimeout(function () { location.href = 'obrigado.html?' + q.toString(); }, 900);
+      // Sem o .html: cleanUrls (serve e Vercel) redireciona /obrigado.html
+      // para /obrigado e DESCARTA a query — turma e origem se perderiam.
+      setTimeout(function () { location.href = 'obrigado?' + q.toString(); }, 900);
     });
   })();
 
@@ -5111,11 +5583,16 @@ TOM:
         (f.cta ? '<a href="#aula" data-origem="duvidas">Quero minha aula grátis &#8594;</a>' : '') +
         '</div></details>';
     }).join('');
+    // O atributo name do <details> fecha os irmãos sozinho no Chrome, mas
+    // não em todo WebKit. Sem esse fallback, no Safari/iOS a pessoa abre
+    // seis respostas e a seção vira uma parede de texto.
     list.addEventListener('toggle', function (e) {
       const d = e.target;
-      if (d.tagName === 'DETAILS' && d.open) {
-        track('faq_open', { pergunta: d.querySelector('summary').textContent });
-      }
+      if (d.tagName !== 'DETAILS' || !d.open) return;
+      list.querySelectorAll('details[open]').forEach(function (o) {
+        if (o !== d) o.open = false;
+      });
+      track('faq_open', { pergunta: d.querySelector('summary').textContent });
     }, true);
   })();
 
@@ -5353,20 +5830,107 @@ TOM:
   }
 
   // Leitura: SELECT direto via anon (RLS permite select público)
+
+  /* ============================================================
+     FOTO NO ROSTER + LISTA QUE ATUALIZA SOZINHA
+     ============================================================ */
+
+  // Reduz a foto no navegador antes de enviar. Uma selfie de celular tem
+  // 3-6MB; o roster mostra um círculo de 36px. 512px em JPEG q=0.82 resolve
+  // e não faz o visitante esperar upload de megabytes no 4G.
+  const FOTO_LADO = 512;
+  const FOTO_Q = 0.82;
+
+  function prepararFoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return resolve(null);
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+        return reject(new Error('Use uma imagem JPEG, PNG ou WebP.'));
+      }
+      // 12MB é o teto do arquivo original; depois do resize sobra pouco.
+      if (file.size > 12 * 1024 * 1024) {
+        return reject(new Error('Essa imagem é muito grande. Tenta uma menor.'));
+      }
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        // Corte quadrado central: o avatar é redondo, então o que importa
+        // é o meio da foto.
+        const lado = Math.min(img.width, img.height);
+        const sx = (img.width - lado) / 2;
+        const sy = (img.height - lado) / 2;
+        const c = document.createElement('canvas');
+        c.width = c.height = FOTO_LADO;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, sx, sy, lado, lado, 0, 0, FOTO_LADO, FOTO_LADO);
+        resolve(c.toDataURL('image/jpeg', FOTO_Q));
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('Não consegui ler essa imagem.'));
+      };
+      img.src = url;
+    });
+  }
+
+  // URL pública da foto no Storage. Bucket `rosto` é público para leitura.
+  function fotoUrl(path) {
+    if (!path || !SUPA_ON) return null;
+    return SUPA_URL.replace(/\/+$/, '') + '/storage/v1/object/public/rosto/' + path;
+  }
+
+  /* --- realtime: a lista se atualiza sem recarregar (§ pedido do dono) --- */
+  let rosterCanal = null;
+
+  function assinarRoster(day, time, type) {
+    const client = supa();
+    if (!client || !client.channel) return;
+    encerrarRoster();
+    const turma = TYPE_LABEL[type];
+    const data_treino = meetingDateFor(day);
+    rosterCanal = client
+      .channel('roster:' + data_treino + ':' + time + ':' + turma)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'presencas',
+          // Filtra no servidor: quem está vendo a Segunda 19:30 não recebe
+          // evento da Quinta 12h.
+          filter: 'data_treino=eq.' + data_treino,
+        },
+        function (payload) {
+          const r = payload && payload.new;
+          if (!r || r.horario !== time || r.turma !== turma) return;
+          if (!currentBooking) return;
+          renderRoster(currentBooking.day, currentBooking.time, currentBooking.type);
+        }
+      )
+      .subscribe();
+  }
+
+  function encerrarRoster() {
+    if (!rosterCanal) return;
+    try { supa().removeChannel(rosterCanal); } catch (_) {}
+    rosterCanal = null;
+  }
+
   async function getSupabaseRoster(day, time, type) {
     const client = supa();
     if (!client) return [];
     const turma = TYPE_LABEL[type];
     const { data, error } = await client
       .from('presencas')
-      .select('nome, confirmado_em')
+      .select('nome, confirmado_em, foto_path')
       .eq('turma', turma)
       .eq('horario', time)
       .eq('data_treino', meetingDateFor(day))
       .order('confirmado_em', { ascending: true });
     if (error) return [];
     return (data || []).map(function(r) {
-      return { name: r.nome, belt: '', t: new Date(r.confirmado_em).getTime() };
+      return { name: r.nome, belt: '', foto: r.foto_path || null, t: new Date(r.confirmado_em).getTime() };
     });
   }
 
@@ -5379,7 +5943,8 @@ TOM:
         nome: entry.name,
         turma: TYPE_LABEL[type],
         horario: time,
-        data_treino: meetingDateFor(day)
+        data_treino: meetingDateFor(day),
+        foto: entry.foto || undefined
       })
     });
     if (!r.ok) {
@@ -5397,7 +5962,7 @@ TOM:
   async function rosterFor(day, time, type) {
     const userEntries = await getSupabaseRoster(day, time, type);
     return userEntries.slice().reverse().map(function(u) {
-      return [u.name, u.belt || (type === 'juvenil' ? 'Juvenil' : 'Aluno'), true];
+      return [u.name, u.belt || (type === 'juvenil' ? 'Juvenil' : 'Aluno'), true, u.foto];
     });
   }
 
@@ -5417,6 +5982,28 @@ TOM:
   const bkMeta = document.getElementById('bookingMeta');
   let currentBooking = null;
 
+
+  // Preview imediato da foto escolhida: a pessoa vê o corte redondo antes
+  // de confirmar, em vez de descobrir depois que ficou torto.
+  function ligarCampoFoto() {
+    const input = document.getElementById('bkFoto');
+    const prev = document.getElementById('bkFotoPreview');
+    const txt = document.getElementById('bkFotoTxt');
+    if (!input || !prev) return;
+    input.addEventListener('change', function () {
+      const f = input.files && input.files[0];
+      if (!f) { prev.innerHTML = ''; prev.classList.remove('on'); if (txt) txt.textContent = 'Escolher foto'; return; }
+      prepararFoto(f).then(function (dataUrl) {
+        prev.innerHTML = '<img src="' + dataUrl + '" alt="" />';
+        prev.classList.add('on');
+        if (txt) txt.textContent = 'Trocar foto';
+      }).catch(function (err) {
+        prev.innerHTML = ''; prev.classList.remove('on');
+        if (txt) txt.textContent = err.message;
+      });
+    });
+  }
+
   function bookingFormTemplate(type) {
     const opts = beltOptions(type).map(function(b) {
       return '<option value="' + b + '">' + b + '</option>';
@@ -5432,6 +6019,15 @@ TOM:
       + '<option value="" disabled selected>Escolha sua faixa</option>'
       + opts
       + '</select></div>'
+      + '<div class="field field-foto">'
+      +   '<label for="bkFoto">Sua foto <small>(opcional)</small></label>'
+      +   '<div class="foto-drop" id="bkFotoDrop">'
+      +     '<span class="foto-preview" id="bkFotoPreview" aria-hidden="true"></span>'
+      +     '<span class="foto-txt" id="bkFotoTxt">Escolher foto</span>'
+      +     '<input type="file" id="bkFoto" accept="image/jpeg,image/png,image/webp" />'
+      +   '</div>'
+      +   '<p class="foto-hint">Aparece do seu lado na lista de confirmados. Dá pra confirmar sem foto.</p>'
+      + '</div>'
       + '<button type="submit" class="btn btn-primary submit">'
       + 'Adicionar no roster <span class="arrow"></span>'
       + '</button>'
@@ -5446,11 +6042,16 @@ TOM:
       bkRosterEl.innerHTML = '<li class="empty">Ninguém confirmou ainda.<b>Seja o primeiro do tatame.</b></li>';
     } else
     bkRosterEl.innerHTML = roster.map(function(r) {
-      const name = r[0], belt = r[1];
+      const name = r[0], belt = r[1], foto = r[3];
       const isNew = newName && name === newName;
       const initials = name.split(/\s+/).map(function(p){return p[0];}).join('').slice(0, 2).toUpperCase();
+      // Com foto o círculo mostra o rosto; sem foto, as iniciais.
+      const url = fotoUrl(foto);
+      const avatar = url
+        ? '<span class="avatar has-foto ' + type + '"><img src="' + escapeHtml(url) + '" alt="" loading="lazy" /></span>'
+        : '<span class="avatar ' + type + '">' + escapeHtml(initials) + '</span>';
       return '<li class="' + (isNew ? 'new' : '') + '">'
-        + '<span class="avatar ' + type + '">' + escapeHtml(initials) + '</span>'
+        + avatar
         + '<span class="name">' + escapeHtml(name) + '</span>'
         + '<span class="role">' + escapeHtml(belt) + '</span></li>';
     }).join('');
@@ -5466,16 +6067,23 @@ TOM:
 
   function openBooking(day, time, type) {
     currentBooking = { day: day, time: time, type: type };
+    // O horário escolhido aqui viaja com a pessoa até a mensagem do WhatsApp,
+    // mesmo que ela feche o modal e vá pelo formulário (spec §5.7).
+    setLead({ dia: day, hora: time, tipo: type, origem: "horarios" });
+    track("schedule_click", { dia: day, hora: time, tipo: type });
     bkModal.querySelector('.bk-day').textContent = day;
     bkModal.querySelector('.bk-time').textContent = time;
     bkModal.querySelector('.bk-type').textContent = TYPE_LABEL[type];
     bkMeta.textContent = DAY_FULL[day] + ' · ' + TYPE_DESC[type];
 
     renderRoster(day, time, type);
+    // A lista passa a se atualizar sozinha enquanto o modal estiver aberto.
+    assinarRoster(day, time, type);
 
     // Reset form to the input state (in case previous open ended in success)
     const form = document.getElementById('bookingForm');
     form.innerHTML = bookingFormTemplate(type);
+    ligarCampoFoto();
 
     bkModal.classList.add('open');
     bkModal.setAttribute('aria-hidden', 'false');
@@ -5486,6 +6094,8 @@ TOM:
     bkModal.classList.remove('open');
     bkModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    // Sem isso a assinatura fica aberta o resto da sessão.
+    encerrarRoster();
   }
 
   bkModal.querySelectorAll('[data-close]').forEach(function(el) {
@@ -5518,6 +6128,18 @@ TOM:
     const day = currentBooking.day, time = currentBooking.time, type = currentBooking.type;
     const form = document.getElementById('bookingForm');
     const btn = form.querySelector('button[type="submit"]');
+    const fotoEl = document.getElementById('bkFoto');
+
+    let fotoData = null;
+    if (fotoEl && fotoEl.files && fotoEl.files[0]) {
+      try {
+        fotoData = await prepararFoto(fotoEl.files[0]);
+      } catch (err) {
+        // Foto é opcional: erro nela não pode travar a confirmação.
+        const txt = document.getElementById('bkFotoTxt');
+        if (txt) txt.textContent = err.message + ' Segue sem foto.';
+      }
+    }
 
     // Trava de reentrada: sem isso duplo-clique/Enter grava duas vezes.
     bkSubmitting = true;
@@ -5525,7 +6147,7 @@ TOM:
 
     let gravou = false;
     try {
-      await addSupabaseRoster(day, time, type, { name: name, belt: belt });
+      await addSupabaseRoster(day, time, type, { name: name, belt: belt, foto: fotoData });
       gravou = true;
     } catch (err) {
       // Sem detalhe técnico no console do visitante.
@@ -5685,6 +6307,133 @@ TOM:
       }
     });
   });
+
+  /* ============================================================
+     FASE 4 — comportamento mobile (carrossel, chips, sticky)
+     ============================================================ */
+  const MOBILE_Q = window.matchMedia('(max-width: 759px)');
+  const CHIPS_Q = window.matchMedia('(max-width: 859px)');
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* --- pontinhos do carrossel de pilares (§5.4) --- */
+  (function methodDots() {
+    const grid = document.querySelector('.method-grid');
+    if (!grid) return;
+    const cards = grid.querySelectorAll('.method-card');
+    if (!cards.length) return;
+
+    const dots = document.createElement('div');
+    dots.className = 'method-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = Array.from(cards).map(function (_, i) {
+      return '<i class="' + (i === 0 ? 'on' : '') + '"></i>';
+    }).join('');
+    grid.insertAdjacentElement('afterend', dots);
+
+    let raf = null;
+    grid.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        // Índice pelo card mais próximo da borda esquerda do scroller.
+        const left = grid.scrollLeft;
+        let best = 0, bestD = Infinity;
+        cards.forEach(function (c, i) {
+          const d = Math.abs(c.offsetLeft - grid.offsetLeft - left);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        dots.querySelectorAll('i').forEach(function (d, i) {
+          d.classList.toggle('on', i === best);
+        });
+      });
+    }, { passive: true });
+  })();
+
+  /* --- chips de dia nos horários (§5.7) --- */
+  (function dayChips() {
+    const list = document.getElementById('scheduleList');
+    if (!list) return;
+    const days = Array.from(list.querySelectorAll('.day'));
+    if (!days.length) return;
+
+    const nomes = days.map(function (d) {
+      return d.querySelector('.day-name').firstChild.textContent.trim();
+    });
+
+    const bar = document.createElement('div');
+    bar.className = 'day-chips';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Escolha o dia');
+    bar.innerHTML = nomes.map(function (n) {
+      return '<button type="button" role="tab" aria-selected="false">' + n + '</button>';
+    }).join('');
+    list.insertAdjacentElement('beforebegin', bar);
+    const botoes = Array.from(bar.querySelectorAll('button'));
+
+    function selecionar(i) {
+      botoes.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === i)); });
+      days.forEach(function (d, j) { d.hidden = j !== i; });
+    }
+    function limpar() {
+      botoes.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      days.forEach(function (d) { d.hidden = false; });
+    }
+
+    // Abre no dia de hoje; fim de semana cai na segunda.
+    const hoje = new Date().getDay();
+    const inicial = hoje >= 1 && hoje <= 5 ? hoje - 1 : 0;
+
+    botoes.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        selecionar(i);
+        track('schedule_day', { dia: nomes[i] });
+      });
+    });
+
+    function aplicar() {
+      if (CHIPS_Q.matches) selecionar(inicial);
+      else limpar();
+    }
+    aplicar();
+    CHIPS_Q.addEventListener('change', aplicar);
+  })();
+
+  /* --- barra sticky (§5.8) --- */
+  (function stickyCta() {
+    const bar = document.getElementById('stickyCta');
+    if (!bar) return;
+    const hero = document.getElementById('top');
+    const aula = document.getElementById('aula');
+    const painel = document.getElementById('chatPanel');
+
+    let passouHero = false, aulaVisivel = false;
+    function atualizar() {
+      const chatAberto = painel && painel.classList.contains('open');
+      const mostrar = MOBILE_Q.matches && passouHero && !aulaVisivel && !chatAberto;
+      bar.hidden = !mostrar;
+      document.body.classList.toggle('has-sticky', mostrar);
+    }
+
+    if ('IntersectionObserver' in window) {
+      if (hero) new IntersectionObserver(function (es) {
+        passouHero = !es[0].isIntersecting;
+        atualizar();
+      }, { threshold: 0 }).observe(hero);
+
+      if (aula) new IntersectionObserver(function (es) {
+        aulaVisivel = es[0].isIntersecting;
+        atualizar();
+      }, { threshold: 0.15 }).observe(aula);
+    }
+
+    MOBILE_Q.addEventListener('change', atualizar);
+    if (painel) new MutationObserver(atualizar).observe(painel, { attributes: true, attributeFilter: ['class'] });
+
+    bar.addEventListener('click', function (e) {
+      if (e.target.closest('.btn')) track('sticky_cta_click', {});
+    });
+    atualizar();
+  })();
 </script>
 
 </body>

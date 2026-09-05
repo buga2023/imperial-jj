@@ -8,3 +8,4 @@ _design_extract
 assets/_backup/
 test-results/
 playwright-report/
+.work/
