@@ -1,0 +1,15 @@
+{
+  "name": "imperial-jj",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site da Imperial Jiu Jitsu — HTML estático servido pela Vercel.",
+  "scripts": {
+    "dev": "serve -l 5173 --no-clipboard .",
+    "test": "playwright test --reporter=list",
+    "test:update": "playwright test visual --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "serve": "^14.2.4"
+  }
+}

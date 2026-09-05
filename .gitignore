@@ -1,7 +1,10 @@
-.vercel
-.env
-.env.local
 node_modules
-_design_extract
 .DS_Store
 Thumbs.db
+.env
+.env.local
+.ENV
+_design_extract
+assets/_backup/
+test-results/
+playwright-report/
