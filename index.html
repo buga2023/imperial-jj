@@ -189,7 +189,7 @@
     display: grid; place-items: center;
     overflow: hidden;
   }
-  .nav-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1.18); }
+  .nav-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1); }
   .nav-brand .wordmark {
     font-family: var(--font-display);
     font-weight: 700;
@@ -407,7 +407,7 @@
     display: grid; place-items: center;
     box-shadow: 0 30px 80px -20px rgba(165,28,32,0.45), inset 0 0 0 1px rgba(255,255,255,0.04);
   }
-  .hero-logo image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1.18); }
+  .hero-logo image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1); }
 
   /* Circular text around logo */
   .hero-logo .circle-text {
@@ -1429,7 +1429,7 @@
     overflow: hidden;
     margin-bottom: 24px;
   }
-  .footer-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1.18); }
+  .footer-brand .mark image-slot { width: 100%; height: 100%; --shape-radius: 50%; transform: scale(1); }
   .footer-brand .wordmark {
     font-family: var(--font-display);
     font-weight: 700;
@@ -1559,12 +1559,12 @@
   .chat-fab .fab-mark {
     width: 100%; height: 100%;
     border-radius: 50%;
-    object-fit: cover;
-    transform: scale(1.16);
+    object-fit: contain;
+    transform: scale(1);
     display: block;
     transition: transform 0.35s var(--ease-out);
   }
-  .chat-fab:hover .fab-mark { transform: scale(1.24); }
+  .chat-fab:hover .fab-mark { transform: scale(1.06); }
   .chat-fab .badge {
     position: absolute;
     top: -4px;
@@ -1654,7 +1654,7 @@
   .chat-head .avatar image-slot {
     width: 100%; height: 100%;
     --shape-radius: 50%;
-    transform: scale(1.18);
+    transform: scale(1);
   }
   .chat-head .info { flex: 1; min-width: 0; }
   .chat-head .name {
@@ -2217,7 +2217,10 @@
     display: none;
   }
   .method-photo .slot.active { display: block; }
-  .method-photo img {
+  .method-photo img,
+  .method-photo video {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -2225,9 +2228,30 @@
   }
   /* Ponto focal por pilar, igual ao dos cards de fora. */
   .method-photo .slot[data-slot="01"] img { object-position: 50% 72%; }
-  .method-photo .slot[data-slot="02"] img { object-position: 50% 40%; }
-  .method-photo .slot[data-slot="03"] img { object-position: 50% 45%; }
-  .method-photo .slot[data-slot="04"] img { object-position: 50% 42%; }
+  .method-photo .slot[data-slot="02"] video { object-position: 50% 35%; }
+  .method-photo .slot[data-slot="03"] video { object-position: 50% 35%; }
+  /* Foto de grupo: preenche o painel inteiro, ancorada na metade de cima
+     (onde está o time) para não decepar cabeças. */
+  .method-photo .slot[data-slot="04"] img { object-position: 50% 38%; }
+
+  /* Setas de navegação: passa de pilar em pilar sem sair do modal. */
+  .method-photo .slot-nav {
+    position: absolute; top: 50%; z-index: 4;
+    transform: translateY(-50%);
+    width: 44px; height: 44px; padding: 0;
+    display: grid; place-items: center;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    color: #fff; font-size: 20px; line-height: 1;
+    cursor: pointer;
+    transition: background 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  }
+  .method-photo .slot-nav:hover { background: var(--red); border-color: var(--red); }
+  .method-photo .slot-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .method-photo .slot-nav.prev { left: 14px; }
+  .method-photo .slot-nav.next { right: 14px; }
   /* Tatami pattern fallback layer behind empty slots */
   .method-photo::before {
     content: '';
@@ -2793,6 +2817,316 @@
     .nav-brand small { display: none; }
     .nav-cta { padding: 10px 14px; font-size: 11px; }
   }
+
+  /* ============================================================
+     FASE 3 — seções novas do funil (spec §5.2, 5.3, 5.6, 5.9, 5.10)
+     Mobile-first: a regra base é celular, min-width sobe daqui.
+     ============================================================ */
+
+  /* --- micro-prova do hero (§5.1) --- */
+  .hero-proof {
+    margin: 26px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    max-width: 34ch;
+  }
+
+  /* --- 02 · barra de prova (§5.2) --- */
+  .proof {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .proof-grid {
+    display: grid;
+    /* Nunca 1 coluna: dois números lado a lado leem melhor que uma pilha. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .proof-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1;
+    color: var(--white);
+  }
+  .proof-item span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  @media (min-width: 760px) {
+    .proof-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  /* --- 03 · pra quem é (§5.3) --- */
+  .who { background: var(--white); color: var(--charcoal); }
+  .who-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .who-card {
+    position: relative;
+    padding: 28px 26px;
+    background: var(--soft-bg);
+    border: 1px solid var(--gray-200);
+    border-left: 3px solid var(--red);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+  }
+  .who-card:hover { background: var(--white); border-color: var(--red); }
+  .who-card .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+  }
+  .who-card .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+  }
+  .who-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .who-card:hover h3 { color: var(--red); }
+  .who-card p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--gray-500); }
+  .who-card .more {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  @media (min-width: 960px) {
+    .who-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  /* --- 06 · primeira aula (§5.6) --- */
+  .steps { background: var(--soft-bg); color: var(--charcoal); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .step {
+    position: relative;
+    padding: 26px 24px 26px 30px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+  }
+  .step::before {
+    /* Linha que costura os passos no mobile — vira etapa, não lista solta. */
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--red);
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 76px);
+    line-height: 1;
+    color: var(--gray-200);
+  }
+  .step h3 {
+    margin: 6px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .step p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--gray-500); }
+  @media (min-width: 960px) {
+    .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .step::before { width: 100%; height: 2px; bottom: auto; }
+  }
+
+  /* --- 08 · dúvidas (§5.9) --- */
+  .faq { background: var(--white); color: var(--charcoal); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 12px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1;
+    color: var(--red);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .faq-item[open] summary::after { content: '\2212'; }
+  .faq-item .faq-a { padding: 0 0 20px; }
+  .faq-item .faq-a p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--gray-500); max-width: 62ch; }
+  .faq-item .faq-a a {
+    display: inline-flex; align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    border-bottom: 1px solid currentColor;
+  }
+  .faq-side { display: flex; flex-direction: column; gap: 16px; }
+  .faq-side .students-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+  }
+  @media (min-width: 960px) {
+    .faq-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 60px; }
+  }
+
+  /* --- 09 · planos (§5.10) --- */
+  .plans { background: var(--dark-bg); color: var(--white); }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px 26px;
+    background: var(--panel-surface, #26262a);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  .plan.is-featured {
+    border-color: var(--red);
+    /* No mobile o destaque vem primeiro; sem translate, que quebra a pilha. */
+    order: -1;
+  }
+  .plan .badge {
+    align-self: flex-start;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: var(--gold, #b8892b);
+  }
+  .plan.is-featured .badge { background: var(--red); color: var(--white); }
+  .plan h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .plan .price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1;
+  }
+  .plan .price small {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    color: var(--gray-400);
+  }
+  .plan .price.consult {
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.1;
+    color: var(--gray-400);
+  }
+  .plan .note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .plan ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .plan li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.72);
+  }
+  .plan li::before {
+    content: '';
+    position: absolute; left: 0; top: 8px;
+    width: 6px; height: 6px; background: var(--red);
+  }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  .plan-kids-wrap { margin-top: 16px; }
+  .plan-kids {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    border-left: 3px solid var(--gold, #b8892b);
+  }
+  .plan-kids-buy { display: flex; flex-direction: column; gap: 10px; }
+  .plans-foot {
+    margin: 28px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--gray-400);
+  }
+  @media (min-width: 960px) {
+    .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .plan.is-featured { order: 0; transform: translateY(-8px); }
+    .plan-kids { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; }
+    .plan-kids-buy { align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
@@ -2802,7 +3136,7 @@
   <div class="container nav-inner">
     <a href="#" class="nav-brand">
       <div class="mark">
-        <image-slot id="logo-nav" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+        <image-slot id="logo-nav" src="assets/logo.png" placeholder="logo" shape="circle" fit="contain"></image-slot>
       </div>
       <div class="wordmark">
         Imperial
@@ -2810,11 +3144,12 @@
       </div>
     </a>
     <div class="nav-links">
-      <a href="#metodologia">Metodologia</a>
+      <a href="#pra-quem">Pra quem é</a>
+      <a href="#metodologia">Método</a>
+      <a href="#alunos">Alunos</a>
       <a href="#horarios">Horários</a>
-      <a href="#localizacao">Onde Estamos</a>
-      <a href="#instagram">Instagram</a>
-      <a href="#aula" class="nav-cta">Aula Grátis</a>
+      <a href="#planos">Planos</a>
+      <a href="#aula" class="nav-cta" data-origem="nav">Aula Grátis</a>
     </div>
   </div>
 </nav>
@@ -2841,19 +3176,20 @@
         sem compromisso. Só você e o tatame.
       </p>
       <div class="hero-ctas">
-        <a href="#aula" class="btn btn-primary">
+        <a href="#aula" class="btn btn-primary" data-origem="hero">
           Quero minha aula grátis <span class="arrow"></span>
         </a>
-        <a href="#metodologia" class="btn btn-secondary">
+        <a href="#primeira-aula" class="btn btn-secondary">
           Como é a primeira aula
         </a>
       </div>
+      <p class="hero-proof" id="heroProof"></p>
     </div>
     <div class="hero-logo" aria-label="Logo Imperial Jiu Jitsu">
       <div class="ring outer"></div>
       <div class="ring inner"></div>
       <div class="slot-wrap">
-        <image-slot id="logo-hero" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+        <image-slot id="logo-hero" src="assets/logo.png" placeholder="logo" shape="circle" fit="contain"></image-slot>
       </div>
     </div>
   </div>
@@ -2863,7 +3199,53 @@
   </div>
 </section>
 
-<!-- ================= METODOLOGIA ================= -->
+<!-- ================= 02 PROVA ================= -->
+<section id="prova" class="proof" aria-label="Números da Imperial">
+  <div class="container proof-grid" id="proofGrid"></div>
+</section>
+<!-- ================= 03 PRA QUEM É ================= -->
+<section class="who section-pad" id="pra-quem" data-screen-label="03 Pra quem e">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">02 — Pra quem é</div>
+        <h2>Isso é pra <span class="accent">você.</span></h2>
+      </div>
+      <p class="lead">
+        Três portas de entrada. Escolhe a sua e a gente cuida do resto.
+      </p>
+    </div>
+
+    <div class="who-grid reveal-stagger">
+      <article class="who-card" data-turma="Iniciante">
+        <div class="eyebrow"><span class="dot"></span>Nunca treinei</div>
+        <h3>Começa do zero, sem plateia.</h3>
+        <p>Kimono emprestado, faixa-preta do seu lado e ritmo que respeita quem chegou hoje. Ninguém vai te jogar na roda no primeiro dia.</p>
+        <a class="more" href="#aula" data-origem="pra-quem" data-turma="Iniciante">
+          <span>Quero minha aula grátis</span><span class="arrow-r"></span>
+        </a>
+      </article>
+
+      <article class="who-card" data-turma="Adulto">
+        <div class="eyebrow"><span class="dot"></span>Já treinei</div>
+        <h3>Volta pro tatame no seu nível.</h3>
+        <p>Gi e No-Gi todo dia, turma que compete e treino que te puxa pra cima — sem repetir o básico que você já sabe.</p>
+        <a class="more" href="#aula" data-origem="pra-quem" data-turma="Adulto">
+          <span>Quero minha aula grátis</span><span class="arrow-r"></span>
+        </a>
+      </article>
+
+      <article class="who-card" data-turma="Kids">
+        <div class="eyebrow"><span class="dot"></span>Kids &amp; Teens · 5 a 15 anos</div>
+        <h3>Disciplina que a criança entende.</h3>
+        <p>Ter/Qui às 17h. Respeito, foco e confiança num ambiente seguro, com pais assistindo se quiserem.</p>
+        <a class="more" href="#aula" data-origem="pra-quem" data-turma="Kids">
+          <span>Quero minha aula grátis</span><span class="arrow-r"></span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="method section-pad" id="metodologia" data-screen-label="02 Metodologia">
   <div class="container">
     <div class="section-head reveal">
@@ -2940,12 +3322,130 @@
 
     <div class="method-cta reveal">
       <p>Os quatro pilares em um treino só. <b>A primeira aula é grátis.</b></p>
-      <a href="#aula" class="btn btn-primary">Quero experimentar <span class="arrow"></span></a>
+      <a href="#aula" class="btn btn-primary" data-origem="metodologia">Quero minha aula grátis <span class="arrow"></span></a>
     </div>
   </div>
 </section>
+<section class="insta section-pad" id="alunos" data-screen-label="05 Alunos">
+  <span id="instagram" aria-hidden="true"></span>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">04 — Prova de tatame</div>
+        <h2>Você já viu por lá.<br/>Agora vê <span class="accent">de perto.</span></h2>
+      </div>
+      <p class="lead">
+        Treino, campeonato, graduação e a rotina real da equipe — direto do
+        nosso perfil. Tudo o que você vê aqui acontece toda semana,
+        no mesmo tatame onde vai ser sua aula grátis.
+      </p>
+    </div>
 
-<!-- ================= HORÁRIOS ================= -->
+    <div class="insta-featured reveal">
+      <div class="insta-featured-video">
+        <iframe src="https://www.instagram.com/reel/DaA2DAzR9ZH/embed/" loading="lazy" scrolling="no" allowtransparency="true" allowfullscreen frameborder="0" title="Reel em destaque da Imperial Jiu Jitsu"></iframe>
+      </div>
+      <div class="insta-featured-copy">
+        <div class="eyebrow"><span class="dot"></span>Em destaque</div>
+        <h3>Isso é <span class="accent">Imperial.</span></h3>
+        <p>
+          Dá o play e vê como é o nosso tatame por dentro — treino de verdade,
+          equipe junto e o padrão que a gente cobra em cada aula.
+        </p>
+        <a href="https://www.instagram.com/reel/DaA2DAzR9ZH/" target="_blank" rel="noopener" class="btn btn-secondary">
+          Ver no Instagram <span class="arrow"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="insta-groups reveal-stagger">
+
+      <!-- ADULTO -->
+      <div class="insta-group" data-group="adulto">
+        <div class="insta-group-head">
+          <span class="tag">Turma adulta</span>
+          <h3>Treino de <span class="accent">verdade</span></h3>
+          <p>Gi e No-Gi, do primeiro dia à faixa preta.</p>
+        </div>
+        <div class="insta-grid">
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DQp5O_vESOc/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Treino adulto na Imperial Jiu Jitsu"></iframe></div>
+        <div class="insta-card"><iframe src="https://www.instagram.com/reel/DcyWylxRSRx/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Treino adulto na Imperial Jiu Jitsu"></iframe></div>
+        </div>
+      </div>
+
+      <!-- INFANTIL / JUVENIL -->
+      <div class="insta-group" data-group="infantil">
+        <div class="insta-group-head">
+          <span class="tag">Infantil &amp; Juvenil</span>
+          <h3>Kids e teens <span class="accent">no tatame</span></h3>
+          <p>Disciplina, respeito e confiança — do jeito que criança entende.</p>
+        </div>
+        <div class="insta-grid">
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DHdmbl9gepQ/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma infantil da Imperial Jiu Jitsu"></iframe></div>
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DHlg4PPAmsm/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma juvenil da Imperial Jiu Jitsu"></iframe></div>
+        </div>
+      </div>
+
+      <!-- CAMPEONATO -->
+      <div class="insta-group" data-group="campeonato">
+        <div class="insta-group-head">
+          <span class="tag">Campeonato</span>
+          <h3>Pódio <span class="accent">Imperial</span></h3>
+          <p>Quem treina aqui compete — e volta com medalha.</p>
+        </div>
+        <div class="insta-grid">
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DGawgfNJNxi/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
+        <div class="insta-card"><iframe src="https://www.instagram.com/reel/DcgSimOR50-/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insta-foot reveal">
+      <a href="#aula" class="btn btn-primary" data-origem="alunos">
+        Quero minha aula grátis <span class="arrow"></span>
+      </a>
+      <a href="https://www.instagram.com/imperialjiujitsu/" target="_blank" rel="noopener" class="btn btn-secondary">
+        Seguir @imperialjiujitsu
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ================= 06 PRIMEIRA AULA ================= -->
+<section class="steps section-pad" id="primeira-aula" data-screen-label="06 Primeira aula">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">05 — Sem surpresa</div>
+        <h2>Sua primeira aula, <span class="accent">passo a passo.</span></h2>
+      </div>
+      <p class="lead">Você não precisa saber nada. Só aparecer.</p>
+    </div>
+
+    <div class="steps-grid reveal-stagger">
+      <article class="step">
+        <div class="step-num" aria-hidden="true">01</div>
+        <h3>Reserva em 10 segundos</h3>
+        <p>Nome e WhatsApp aqui embaixo. A gente confirma seu horário na hora, pelo WhatsApp.</p>
+      </article>
+      <article class="step">
+        <div class="step-num" aria-hidden="true">02</div>
+        <h3>Chega 10 minutos antes</h3>
+        <p>Kimono emprestado se você não tiver. Um faixa-preta te recebe na porta e te apresenta a turma.</p>
+      </article>
+      <article class="step">
+        <div class="step-num" aria-hidden="true">03</div>
+        <h3>Treina e conversa</h3>
+        <p>Uma aula completa pelos quatro pilares. No fim, um papo sem pressão sobre o seu próximo passo.</p>
+      </article>
+    </div>
+
+    <div class="method-cta reveal">
+      <p>Leva só o que cabe numa mochila. <b>A gente manda o guia junto.</b></p>
+      <a href="#aula" class="btn btn-primary" data-origem="primeira-aula">Quero minha aula grátis <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
 <section class="schedule section-pad" id="horarios" data-screen-label="03 Horarios">
   <div class="container">
     <div class="section-head on-dark reveal">
@@ -3052,8 +3552,63 @@
     </div>
   </div>
 </section>
+<!-- ================= 08 DÚVIDAS ================= -->
+<section class="faq section-pad" id="duvidas" data-screen-label="08 Duvidas">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">07 — Antes de decidir</div>
+        <h2>O que todo mundo <span class="accent">pergunta.</span></h2>
+      </div>
+      <p class="lead">Respostas curtas. Se ficar dúvida, o chat responde na hora.</p>
+    </div>
 
-<!-- ================= LOCALIZAÇÃO ================= -->
+    <div class="faq-grid">
+      <div class="faq-list reveal" id="faqList"></div>
+
+      <aside class="faq-side reveal">
+        <div class="students-card">
+          <div class="eyebrow"><span class="dot"></span>Atendimento 24h via IA</div>
+          <h3>Dúvidas? Tire no chat.</h3>
+          <p class="copy">A IA Imperial responde na hora, marca sua aula grátis e chama um humano no WhatsApp quando você preferir.</p>
+          <a href="#" class="btn btn-secondary" data-open-chat>
+            Tirar minha dúvida <span class="arrow"></span>
+          </a>
+        </div>
+
+        <div class="students-card" id="nextTrainCard">
+          <div class="eyebrow"><span class="dot"></span>Próximo treino disponível</div>
+          <div class="num" id="nextTrainNum">19<span class="accent">:</span>30</div>
+          <div class="copy" id="nextTrainCopy">Hoje · Gi · Tatame principal</div>
+          <a href="#aula" class="btn btn-primary" id="nextTrainCta" data-origem="duvidas">
+            Quero minha aula grátis <span class="arrow"></span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<!-- ================= 09 PLANOS ================= -->
+<section class="plans section-pad" id="planos" data-screen-label="09 Planos">
+  <div class="container">
+    <div class="section-head on-dark reveal">
+      <div>
+        <div class="index">08 — Investimento</div>
+        <h2>Escolhe o ritmo.<br/><span class="accent">Testa antes.</span></h2>
+      </div>
+      <p class="lead">
+        A primeira aula é grátis. Os planos são pra depois que você já sabe que quer voltar.
+      </p>
+    </div>
+
+    <div class="plans-grid reveal-stagger" id="plansGrid"></div>
+    <div class="plan-kids-wrap reveal" id="planKids"></div>
+
+    <p class="plans-foot">
+      Sem taxa de matrícula · Cancelamento simples · Kids tem plano próprio — pergunta no chat
+    </p>
+  </div>
+</section>
 <section class="location section-pad" id="localizacao" data-screen-label="04 Localizacao">
   <div class="container">
     <div class="section-head reveal">
@@ -3093,7 +3648,7 @@
           <span class="val">Seg–Sex · 08h às 21h<br/>Sábado · sob agendamento</span>
         </div>
 
-        <a href="https://www.google.com/maps/place/Imperial+Jiu-jitsu/data=!4m2!3m1!1s0x0:0xf20d25bf8def1326?sa=X&ved=1t:2428&ictx=111" target="_blank" rel="noopener" class="btn btn-primary" style="align-self: flex-start;">
+        <a href="https://www.google.com/maps/place/Imperial+Jiu-jitsu/data=!4m2!3m1!1s0x0:0xf20d25bf8def1326?sa=X&ved=1t:2428&ictx=111" target="_blank" rel="noopener" class="btn btn-secondary" style="align-self: flex-start;">
           Como chegar <span class="arrow"></span>
         </a>
       </div>
@@ -3110,118 +3665,6 @@
     </div>
   </div>
 </section>
-
-<!-- ================= INSTAGRAM ================= -->
-<section class="insta section-pad" id="instagram" data-screen-label="05 Instagram">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <div class="index">04 — Prova de tatame</div>
-        <h2>Você já viu por lá.<br/>Agora vê <span class="accent">de perto.</span></h2>
-      </div>
-      <p class="lead">
-        Treino, campeonato, graduação e a rotina real da equipe — direto do
-        nosso perfil. Tudo o que você vê aqui acontece toda semana,
-        no mesmo tatame onde vai ser sua aula grátis.
-      </p>
-    </div>
-
-    <div class="insta-featured reveal">
-      <div class="insta-featured-video">
-        <iframe src="https://www.instagram.com/reel/DaA2DAzR9ZH/embed/" loading="lazy" scrolling="no" allowtransparency="true" allowfullscreen frameborder="0" title="Reel em destaque da Imperial Jiu Jitsu"></iframe>
-      </div>
-      <div class="insta-featured-copy">
-        <div class="eyebrow"><span class="dot"></span>Em destaque</div>
-        <h3>Isso é <span class="accent">Imperial.</span></h3>
-        <p>
-          Dá o play e vê como é o nosso tatame por dentro — treino de verdade,
-          equipe junto e o padrão que a gente cobra em cada aula.
-        </p>
-        <a href="https://www.instagram.com/reel/DaA2DAzR9ZH/" target="_blank" rel="noopener" class="btn btn-primary">
-          Ver no Instagram <span class="arrow"></span>
-        </a>
-      </div>
-    </div>
-
-    <div class="insta-groups reveal-stagger">
-
-      <!-- ADULTO -->
-      <div class="insta-group" data-group="adulto">
-        <div class="insta-group-head">
-          <span class="tag">Turma adulta</span>
-          <h3>Treino de <span class="accent">verdade</span></h3>
-          <p>Gi e No-Gi, do primeiro dia à faixa preta.</p>
-        </div>
-        <div class="insta-grid">
-        <div class="insta-card"><iframe src="https://www.instagram.com/p/DQp5O_vESOc/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Treino adulto na Imperial Jiu Jitsu"></iframe></div>
-        <div class="insta-card"><iframe src="https://www.instagram.com/reel/DcyWylxRSRx/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Treino adulto na Imperial Jiu Jitsu"></iframe></div>
-        </div>
-      </div>
-
-      <!-- INFANTIL / JUVENIL -->
-      <div class="insta-group" data-group="infantil">
-        <div class="insta-group-head">
-          <span class="tag">Infantil &amp; Juvenil</span>
-          <h3>Kids e teens <span class="accent">no tatame</span></h3>
-          <p>Disciplina, respeito e confiança — do jeito que criança entende.</p>
-        </div>
-        <div class="insta-grid">
-        <div class="insta-card"><iframe src="https://www.instagram.com/p/DHdmbl9gepQ/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma infantil da Imperial Jiu Jitsu"></iframe></div>
-        <div class="insta-card"><iframe src="https://www.instagram.com/p/DHlg4PPAmsm/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma juvenil da Imperial Jiu Jitsu"></iframe></div>
-        </div>
-      </div>
-
-      <!-- CAMPEONATO -->
-      <div class="insta-group" data-group="campeonato">
-        <div class="insta-group-head">
-          <span class="tag">Campeonato</span>
-          <h3>Pódio <span class="accent">Imperial</span></h3>
-          <p>Quem treina aqui compete — e volta com medalha.</p>
-        </div>
-        <div class="insta-grid">
-        <div class="insta-card"><iframe src="https://www.instagram.com/p/DGawgfNJNxi/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
-        <div class="insta-card"><iframe src="https://www.instagram.com/reel/DcgSimOR50-/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="insta-foot reveal">
-      <a href="https://www.instagram.com/imperialjiujitsu/" target="_blank" rel="noopener" class="btn btn-primary">
-        Seguir @imperialjiujitsu <span class="arrow"></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ALUNOS ================= -->
-<section class="students section-pad" data-screen-label="06 Alunos">
-  <div class="container students-inner">
-    <div class="reveal">
-      <div class="eyebrow on-dark" style="margin-bottom: 24px;"><span class="dot"></span>Atendimento 24h via IA</div>
-      <h2>Dúvidas?<br/>Tire <span class="accent">no chat.</span></h2>
-      <p>
-        "Nunca treinei", "não tenho kimono", "estou fora de forma", "quanto custa?".
-        Pergunte sem cerimônia — a IA Imperial responde na hora, marca sua aula
-        grátis e chama um humano no WhatsApp quando você preferir.
-      </p>
-      <a href="#" class="btn btn-primary" data-open-chat>
-        Tirar minha dúvida agora <span class="arrow"></span>
-      </a>
-    </div>
-
-    <div class="students-card reveal" id="nextTrainCard">
-      <div class="eyebrow"><span class="dot"></span>Próximo treino disponível</div>
-      <div class="num" id="nextTrainNum">19<span class="accent">:</span>30</div>
-      <div class="copy" id="nextTrainCopy">Hoje · Gi · Tatame principal</div>
-      <a href="#" class="btn btn-primary" id="nextTrainCta" data-open-chat-session>
-        Reservar minha vaga <span class="arrow"></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= AULA EXPERIMENTAL ================= -->
 <section class="trial section-pad" id="aula" data-screen-label="07 Aula Experimental">
   <div class="container trial-inner">
     <div class="trial-left reveal">
@@ -3277,13 +3720,25 @@
   </div>
 </section>
 
+<!-- ================= METODOLOGIA ================= -->
+
+<!-- ================= HORÁRIOS ================= -->
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+
+<!-- ================= INSTAGRAM ================= -->
+
+<!-- ================= ALUNOS ================= -->
+
+<!-- ================= AULA EXPERIMENTAL ================= -->
+
 <!-- ================= FOOTER ================= -->
 <footer data-screen-label="08 Footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="mark">
-          <image-slot id="logo-footer" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+          <image-slot id="logo-footer" src="assets/logo.png" placeholder="logo" shape="circle" fit="contain"></image-slot>
         </div>
         <div class="wordmark">Imperial Jiu Jitsu</div>
         <div class="tag">Salvador · Bahia · Brasil</div>
@@ -3293,9 +3748,11 @@
       <div class="footer-col">
         <h4>Navegar</h4>
         <ul>
-          <li><a href="#metodologia">Metodologia</a></li>
+          <li><a href="#pra-quem">Pra quem é</a></li>
+          <li><a href="#metodologia">Método</a></li>
+          <li><a href="#alunos">Alunos</a></li>
           <li><a href="#horarios">Horários</a></li>
-          <li><a href="#localizacao">Onde Estamos</a></li>
+          <li><a href="#planos">Planos</a></li>
           <li><a href="#aula">Aula Grátis</a></li>
         </ul>
       </div>
@@ -3337,7 +3794,7 @@
 <aside class="chat-panel" id="chatPanel" aria-hidden="true">
   <header class="chat-head">
     <div class="avatar">
-      <image-slot id="logo-chat" src="assets/logo.png" placeholder="logo" shape="circle" fit="cover"></image-slot>
+      <image-slot id="logo-chat" src="assets/logo.png" placeholder="logo" shape="circle" fit="contain"></image-slot>
     </div>
     <div class="info">
       <div class="name">Imperial <span class="ai-badge">AI</span></div>
@@ -3387,7 +3844,9 @@
       <div class="slot" data-slot="03">
         <video muted loop playsinline preload="none" poster="assets/metodo-03-mentalidade-hq.jpg" aria-label="Vídeo do atleta Imperial medalhista"><source src="assets/metodo-03-mentalidade.mp4" type="video/mp4" /></video>
       </div>
-      <div class="slot fit-contain" data-slot="04" style="--bg:url('assets/metodo-04-comunidade.jpg')"><img src="assets/metodo-04-comunidade.jpg" alt="Comunidade Imperial reunida na praia" decoding="async" /></div>
+      <div class="slot" data-slot="04"><img src="assets/metodo-04-comunidade.jpg" alt="Comunidade Imperial reunida na praia" decoding="async" /></div>
+      <button class="slot-nav prev" type="button" data-method-step="-1" aria-label="Pilar anterior">‹</button>
+      <button class="slot-nav next" type="button" data-method-step="1" aria-label="Próximo pilar">›</button>
     </div>
 
     <div class="method-detail">
@@ -3402,7 +3861,7 @@
       <ul class="bullets" id="methodBullets"></ul>
 
       <div class="actions">
-        <a href="#aula" class="btn btn-primary" data-mclose>
+        <a href="#aula" class="btn btn-primary" data-mclose data-origem="metodologia-modal">
           Agendar aula grátis <span class="arrow"></span>
         </a>
         <a href="#horarios" class="btn btn-ghost-dark" data-mclose style="color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.2);background:transparent;">
@@ -3461,6 +3920,170 @@
 
 <!-- ================= MAIN SCRIPT ================= -->
 <script>
+
+
+  /* ============================================================
+     DADOS EDITÁVEIS — tudo que o dono da academia precisa confirmar
+     mora aqui em cima. Trocar valor não exige mexer em markup.
+     ============================================================ */
+
+  // [[dono confirma]] — números da barra de prova.
+  const PROOF_NUMBERS = [
+    { value: '8',      label: 'anos de tatame' },
+    { value: '+120',   label: 'alunos ativos' },
+    { value: '34',     label: 'medalhas em 2025' },
+    { value: '+1.500', label: 'na família Imperial no Instagram' },
+  ];
+
+  // [[dono confirma]] — a linha de micro-prova do hero.
+  const HERO_PROOF = '+120 alunos · faixa-preta no tatame · 1ª aula grátis';
+
+  // [[dono confirma]] — preços. price: null mostra "Consultar no WhatsApp"
+  // e o CTA vira link de WhatsApp, em vez de inventar valor.
+  const PLANS = [
+    {
+      name: 'Mensal', badge: null, price: 180, note: 'sem fidelidade',
+      items: ['Gi + No-Gi', 'Todos os horários', 'Kimono emprestado no 1º mês'],
+    },
+    {
+      name: 'Trimestral', badge: 'Mais escolhido', featured: true, price: null,
+      note: 'cobrado a cada 3 meses',
+      items: ['Tudo do Mensal', '1 camisa da equipe', 'Prioridade em campeonato'],
+    },
+    {
+      name: 'Anual', badge: 'Melhor valor', price: null,
+      note: 'equivale a 2 meses grátis',
+      items: ['Tudo do Trimestral', 'Kimono da equipe', 'Graduação inclusa'],
+    },
+  ];
+
+  // [[dono confirma]] — plano infantil. Pai e mãe decidem por preço e
+  // horário, então os dois ficam visíveis sem precisar de clique.
+  const PLAN_KIDS = {
+    name: 'Kids & Teens · 5 a 15 anos',
+    badge: 'Ter · Qui · 17h',
+    price: null,
+    note: 'irmãos com desconto',
+    items: ['Turma separada por idade', 'Professor dedicado', 'Pais assistem', 'Graduação infantil'],
+  };
+
+  // As mesmas 6 perguntas alimentam a seção #duvidas e os atalhos do chat.
+  const FAQ_ITEMS = [
+    {
+      q: 'Nunca treinei. Vou apanhar?',
+      a: 'Não. A primeira aula é técnica guiada, sem luta livre. Você aprende um movimento e treina com alguém experiente escolhido pelo professor.',
+      cta: true,
+    },
+    {
+      q: 'Não tenho kimono.',
+      a: 'A gente empresta na primeira aula. Vem com uma camiseta, um short sem bolso e uma garrafa de água.',
+    },
+    {
+      q: 'Tô fora de forma.',
+      a: 'O treino se ajusta a você. Tem aluno que começou aos 40 sem nunca ter feito esporte. Ninguém fica pra trás.',
+    },
+    {
+      q: 'Quanto custa?',
+      a: 'Os planos estão logo abaixo. A primeira aula é grátis e sem compromisso — você decide depois de sentir o tatame.',
+      cta: true,
+    },
+    {
+      q: 'Tem idade mínima ou máxima?',
+      a: 'Kids a partir de 5 anos (Ter/Qui 17h). Adulto não tem limite — a turma vai de 16 a 60+.',
+    },
+    {
+      q: 'Tive lesão / tenho limitação.',
+      a: 'Fala com o professor na chegada. Ele adapta o treino e você faz só o que for seguro pra você.',
+    },
+  ];
+  /* ============================================================
+     ESTADO DE LEAD + TRACKING (spec §6 e §8)
+     ============================================================ */
+  // IDs vazios: os snippets de pixel/GA4 só são injetados quando existirem.
+  // Sem ID, track() ainda empurra tudo pro dataLayer — nada se perde.
+  const META_PIXEL_ID = '';
+  const GA4_ID = '';
+  const GADS_CONVERSION = '';
+
+  function track(event, params) {
+    params = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: event }, params, { ts: Date.now() }));
+    if (window.fbq) {
+      // lead_submit é a conversão-mãe: vai como evento padrão, não custom.
+      if (event === 'lead_submit') fbq('track', 'Lead', { content_category: params.turma || '' });
+      else fbq('trackCustom', event, params);
+    }
+    if (window.gtag) {
+      if (event === 'lead_submit') gtag('event', 'generate_lead', { origem: params.origem || '' });
+      else gtag('event', event, params);
+    }
+  }
+
+  // sessionStorage: sobrevive ao reload, morre ao fechar a aba. É o que a
+  // pessoa escolheu nesta visita, não um perfil que a gente guarda.
+  const LEAD_KEY = 'imperial_lead';
+  const lead = { turma: null, dia: null, hora: null, tipo: null, plano: null, origem: null, utm: null };
+
+  function loadLead() {
+    try {
+      const raw = sessionStorage.getItem(LEAD_KEY);
+      if (raw) Object.assign(lead, JSON.parse(raw));
+    } catch (_) {}
+    const q = new URLSearchParams(location.search);
+    const utm = {};
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      if (q.get(k)) utm[k] = q.get(k);
+    });
+    if (Object.keys(utm).length) lead.utm = Object.assign({}, lead.utm, utm);
+  }
+
+  function setLead(patch) {
+    Object.assign(lead, patch || {});
+    try { sessionStorage.setItem(LEAD_KEY, JSON.stringify(lead)); } catch (_) {}
+    syncLeadUI();
+    track('lead_intent', patch || {});
+  }
+
+  function syncLeadUI() {
+    const sel = document.getElementById('turma');
+    if (sel && lead.turma) {
+      const has = Array.from(sel.options).some(function (o) { return o.value === lead.turma; });
+      if (has) sel.value = lead.turma;
+    }
+  }
+
+  // Um listener delegado cobre todo CTA da página, inclusive o que a Fase 3
+  // ainda vai criar — nada de re-registrar handler por seção.
+  document.addEventListener('click', function (e) {
+    const el = e.target.closest('[data-origem]');
+    if (!el) return;
+    const patch = { origem: el.dataset.origem };
+    if (el.dataset.turma) patch.turma = el.dataset.turma;
+    if (el.dataset.plano) patch.plano = el.dataset.plano;
+    setLead(patch);
+    track('cta_click', patch);
+  });
+
+  // view_section: uma vez por seção, quando 50% dela entra na tela.
+  (function viewSections() {
+    if (!('IntersectionObserver' in window)) return;
+    const vistas = new Set();
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        const id = en.target.id;
+        if (en.isIntersecting && id && !vistas.has(id)) {
+          vistas.add(id);
+          track('view_section', { section: id });
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+  })();
+
+  loadLead();
+  syncLeadUI();
+
   /* --------- Navbar scroll --------- */
   const nav = document.getElementById('nav');
   function onScroll() {
@@ -3641,11 +4264,20 @@
     }
 
     function linkWhats(nome, whats, turma) {
-      const msg =
-        'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.' + '\n' + '\n' +
+      // As hashtags no fim viram etiqueta no WhatsApp Business: a equipe sabe
+      // de onde a pessoa veio sem precisar perguntar.
+      const l = (typeof lead === 'object' && lead) || {};
+      const tags = ['#site'];
+      if (l.origem) tags.push('#' + String(l.origem).replace(/[^a-z0-9-]/gi, ''));
+      if (l.utm && l.utm.utm_source) tags.push('#' + String(l.utm.utm_source).replace(/[^a-z0-9-]/gi, ''));
+
+      let msg = 'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.' + '\n' + '\n' +
         '*Nome:* ' + nome + '\n' +
         '*WhatsApp:* ' + whats + '\n' +
         '*Turma:* ' + turma;
+      if (l.dia && l.hora) msg += '\n' + '*Horário:* ' + l.dia + ' às ' + l.hora;
+      if (l.plano) msg += '\n' + '*Plano de interesse:* ' + l.plano;
+      msg += '\n' + '\n' + tags.join(' ');
       return 'https://wa.me/' + WHATS_ACADEMIA + '?text=' + encodeURIComponent(msg);
     }
 
@@ -3656,6 +4288,7 @@
       const nome = document.getElementById('nome').value.trim();
       const whats = inputWhats.value.trim();
       const turma = document.getElementById('turma').value;
+      if (typeof setLead === 'function') setLead({ turma: turma });
       const url = linkWhats(nome, whats, turma);
 
       btn.disabled = true;
@@ -3678,21 +4311,24 @@
         }
       } catch (_) { /* rede fora: segue pro WhatsApp mesmo assim */ }
 
-      // abre o WhatsApp; se o popup for bloqueado, mostra o link clicável
+      const origem = (typeof lead === 'object' && lead && lead.origem) || 'aula';
+      if (typeof track === 'function') {
+        track('lead_submit', { turma: turma, origem: origem });
+        track('whatsapp_open', { turma: turma });
+      }
+
+      // abre o WhatsApp; se o popup for bloqueado, a página de obrigado mostra
+      // o mesmo link em destaque.
       const win = window.open(url, '_blank');
       const abriu = !!win;
 
       setStatus(
         'success',
-        (salvo
-          ? '<b>Vaga registrada!</b> '
-          : '<b>Pedido pronto!</b> ') +
+        (salvo ? '<b>Vaga registrada!</b> ' : '<b>Pedido pronto!</b> ') +
           (abriu
             ? 'Abrimos o WhatsApp da academia para você confirmar.'
             : 'Toque abaixo para confirmar no WhatsApp:') +
           '<br/><a href="' + url + '" target="_blank" rel="noopener">Confirmar no WhatsApp →</a>' +
-          // O guia é a entrega imediata: a pessoa sai com algo na mão antes
-          // mesmo de pisar no tatame, e chega no treino sabendo o que levar.
           '<br/><a class="guia-link" href="assets/guia-primeiro-treino.pdf" download>' +
           '↓ Baixar o guia: o que levar pro primeiro treino (PDF)</a>'
       );
@@ -3700,6 +4336,11 @@
       form.reset();
       btn.disabled = false;
       btn.innerHTML = btnHTML;
+
+      // A página de obrigado existe pra medir conversão num pageview limpo,
+      // sem depender de evento JS, e pra montar público de remarketing.
+      const q = new URLSearchParams({ turma: turma, origem: origem, wa: abriu ? '1' : '0' });
+      setTimeout(function () { location.href = 'obrigado.html?' + q.toString(); }, 900);
     });
   })();
 
@@ -4442,6 +5083,107 @@ TOM:
     });
   });
 
+
+  /* ============================================================
+     RENDER DAS SEÇÕES NOVAS (prova, FAQ, planos)
+     ============================================================ */
+  const WHATS_NUM = '5571992403473';
+
+  (function renderProof() {
+    const grid = document.getElementById('proofGrid');
+    if (!grid) return;
+    grid.innerHTML = PROOF_NUMBERS.map(function (n) {
+      return '<div class="proof-item"><strong>' + escapeHtml(n.value) + '</strong>' +
+             '<span>' + escapeHtml(n.label) + '</span></div>';
+    }).join('');
+    const hero = document.getElementById('heroProof');
+    if (hero) hero.textContent = HERO_PROOF;
+  })();
+
+  (function renderFaq() {
+    const list = document.getElementById('faqList');
+    if (!list) return;
+    // <details name> abre um por vez sem uma linha de JS.
+    list.innerHTML = FAQ_ITEMS.map(function (f) {
+      return '<details class="faq-item" name="faq">' +
+        '<summary>' + escapeHtml(f.q) + '</summary>' +
+        '<div class="faq-a"><p>' + escapeHtml(f.a) + '</p>' +
+        (f.cta ? '<a href="#aula" data-origem="duvidas">Quero minha aula grátis &#8594;</a>' : '') +
+        '</div></details>';
+    }).join('');
+    list.addEventListener('toggle', function (e) {
+      const d = e.target;
+      if (d.tagName === 'DETAILS' && d.open) {
+        track('faq_open', { pergunta: d.querySelector('summary').textContent });
+      }
+    }, true);
+  })();
+
+  (function renderPlans() {
+    const grid = document.getElementById('plansGrid');
+    if (!grid) return;
+
+    function priceHtml(p) {
+      if (p.price === null || p.price === undefined) {
+        return '<div class="price consult">Consultar<br/>no WhatsApp</div>';
+      }
+      return '<div class="price">R$ ' + p.price + '<small>/mês</small></div>';
+    }
+
+    function ctaHtml(p, origem, label) {
+      // Sem preço confirmado, o CTA vira consulta no WhatsApp em vez de
+      // empurrar a pessoa pro formulário sem saber quanto custa.
+      if (p.price === null || p.price === undefined) {
+        const msg = 'Oi! Quero saber o valor do plano ' + p.name + '.';
+        return '<a class="btn btn-secondary" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=' +
+          WHATS_NUM + '&text=' + encodeURIComponent(msg) + '">Consultar no WhatsApp</a>';
+      }
+      return '<a class="btn btn-primary" href="#aula" data-origem="' + origem +
+        '" data-plano="' + escapeHtml(p.name) + '">' + (label || 'Experimentar grátis antes') +
+        ' <span class="arrow"></span></a>';
+    }
+
+    grid.innerHTML = PLANS.map(function (p) {
+      return '<article class="plan ' + (p.featured ? 'is-featured' : '') + '">' +
+        (p.badge ? '<span class="badge">' + escapeHtml(p.badge) + '</span>' : '') +
+        '<h3>' + escapeHtml(p.name) + '</h3>' +
+        priceHtml(p) +
+        '<p class="note">' + escapeHtml(p.note || '') + '</p>' +
+        '<ul>' + (p.items || []).map(function (i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('') + '</ul>' +
+        ctaHtml(p, 'planos') +
+        '</article>';
+    }).join('');
+
+    const kidsWrap = document.getElementById('planKids');
+    if (kidsWrap) {
+      const k = PLAN_KIDS;
+      kidsWrap.innerHTML = '<article class="plan plan-kids" data-turma="Kids">' +
+        '<div class="plan-kids-info">' +
+          '<span class="badge">' + escapeHtml(k.badge) + '</span>' +
+          '<h3>' + escapeHtml(k.name) + '</h3>' +
+          '<ul>' + k.items.map(function (i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('') + '</ul>' +
+        '</div>' +
+        '<div class="plan-kids-buy">' + priceHtml(k) +
+          '<p class="note">' + escapeHtml(k.note || '') + '</p>' +
+          ctaHtml(k, 'planos', 'Aula grátis pro meu filho') +
+        '</div></article>';
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { track('plan_view', {}); io.disconnect(); }
+        });
+      }, { threshold: 0.4 });
+      io.observe(grid);
+    }
+    const sec = document.getElementById('planos');
+    if (sec) sec.addEventListener('click', function (e) {
+      const c = e.target.closest('.plan');
+      if (c) track('plan_click', { plano: (c.querySelector('h3') || {}).textContent || '' });
+    });
+  })();
+
   /* --------- Method modal --------- */
   const METHODS = {
     '01': {
@@ -4544,6 +5286,16 @@ TOM:
     p.addEventListener('click', function(e) {
       e.stopPropagation();
       showMethod(p.dataset.methodNav);
+    });
+  });
+  // Setas na foto: avança/volta em ciclo entre os quatro pilares.
+  methodModal.querySelectorAll('[data-method-step]').forEach(function(b) {
+    b.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const keys = ['01','02','03','04'];
+      const cur = keys.indexOf(methodNum.textContent.trim());
+      const step = parseInt(b.dataset.methodStep, 10);
+      showMethod(keys[((cur < 0 ? 0 : cur) + step + 4) % 4]);
     });
   });
   document.addEventListener('keydown', function(e) {

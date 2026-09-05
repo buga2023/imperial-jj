@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Página de conversão: não deve aparecer em busca. -->
+<meta name="robots" content="noindex" />
+<title>Vaga reservada · Imperial Jiu Jitsu</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #000; --charcoal: #2c2c2e; --dark-bg: #1a1a1c; --panel-surface: #26262a;
+    --red: #a51c20; --red-bright: #c1212a;
+    --white: #fff; --soft-bg: #ececec;
+    --gray-200: #e2e2e4; --gray-400: #9a9aa0; --gray-500: #6b6b70;
+    --font-display: 'Oswald', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --max-w: 1280px; --pad-x: clamp(20px, 5vw, 80px);
+    --ease-out: cubic-bezier(.16,1,.3,1);
+    --touch: 44px;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--dark-bg);
+    color: var(--white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+
+  .nav {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 0;
+  }
+  .nav-inner { display: flex; align-items: center; gap: 14px; }
+  .nav .mark { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; }
+  .nav .wordmark {
+    font-family: var(--font-display); font-weight: 700; font-size: 18px;
+    text-transform: uppercase; letter-spacing: 0.04em; line-height: 1;
+  }
+  .nav .wordmark small {
+    display: block; margin-top: 4px;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.26em;
+    color: var(--gray-400); font-weight: 400;
+  }
+
+  main { padding: clamp(56px, 10vw, 110px) 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--red-bright);
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); }
+  h1 {
+    margin: 20px 0 0;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(40px, 9vw, 92px); line-height: 0.95;
+    text-transform: uppercase; letter-spacing: -0.01em;
+  }
+  h1 .accent { color: var(--red-bright); }
+  .sub {
+    margin: 24px 0 0; max-width: 54ch;
+    font-size: clamp(15px, 2vw, 18px); line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: var(--touch); padding: 15px 26px;
+    font-family: var(--font-display); font-weight: 600; font-size: 13px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    border: 1px solid transparent; cursor: pointer;
+    transition: background 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:hover { background: var(--red-bright); }
+  .btn-secondary { border-color: rgba(255,255,255,0.22); color: var(--white); }
+  .btn-secondary:hover { border-color: var(--white); }
+
+  .blocks {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+    margin-top: clamp(48px, 8vw, 80px);
+  }
+  .block {
+    padding: 26px 24px;
+    background: var(--panel-surface);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--red);
+  }
+  .block h2 {
+    margin: 0 0 14px;
+    font-family: var(--font-display); font-weight: 700; font-size: 20px;
+    text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .block ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .block li {
+    position: relative; padding-left: 20px;
+    font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72);
+  }
+  .block li::before {
+    content: ''; position: absolute; left: 0; top: 9px;
+    width: 6px; height: 6px; background: var(--red-bright);
+  }
+  .block a.inline {
+    display: inline-flex; align-items: center; min-height: var(--touch);
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--red-bright); border-bottom: 1px solid currentColor;
+  }
+  @media (min-width: 760px) {
+    .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 28px 0;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400);
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="mark"><img src="assets/logo.png" alt="Imperial Jiu Jitsu" /></div>
+    <div class="wordmark">Imperial<small>Jiu Jitsu · BSSA</small></div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="eyebrow"><span class="dot"></span>Vaga reservada</div>
+    <h1>Te chamamos<br/>no <span class="accent">WhatsApp.</span></h1>
+    <p class="sub" id="sub">
+      Em minutos a equipe Imperial confirma seu horário. Se o WhatsApp não abriu sozinho, toca no botão.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="waBtn" href="https://wa.me/5571992403473" target="_blank" rel="noopener">
+        Abrir WhatsApp
+      </a>
+      <a class="btn btn-secondary" href="assets/guia-primeiro-treino.pdf" download>
+        Baixar o guia (PDF)
+      </a>
+    </div>
+
+    <div class="blocks">
+      <section class="block">
+        <h2>O que levar</h2>
+        <ul>
+          <li>Camiseta e short sem bolso e sem zíper</li>
+          <li>Garrafa de água</li>
+          <li>Chinelo — no tatame é descalço, fora dele nunca</li>
+        </ul>
+        <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.55)">
+          Kimono a gente empresta. O guia acima tem a lista completa.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2>Enquanto isso</h2>
+        <ul>
+          <li><a class="inline" href="https://www.instagram.com/imperialjiujitsu/" target="_blank" rel="noopener">Seguir @imperialjiujitsu</a></li>
+          <li><a class="inline" href="index.html#primeira-aula">Ver como é a primeira aula</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">Imperial Jiu Jitsu · Salvador, Bahia · Brasil</div>
+</footer>
+
+<script>
+  // IDs vazios: sem eles, track() ainda alimenta o dataLayer.
+  const META_PIXEL_ID = '';
+  const GA4_ID = '';
+  const GADS_CONVERSION = '';
+
+  function track(event, params) {
+    params = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: event }, params, { ts: Date.now() }));
+    if (window.fbq) fbq('track', 'Lead', params);
+    if (window.gtag && GADS_CONVERSION) gtag('event', 'conversion', { send_to: GADS_CONVERSION });
+  }
+
+  (function () {
+    const q = new URLSearchParams(location.search);
+    const turma = q.get('turma') || '';
+    const origem = q.get('origem') || '';
+    const abriu = q.get('wa') === '1';
+
+    // Reconstrói a mensagem a partir do lead da sessão + query string, pra
+    // quem teve o popup bloqueado não ter que digitar nada.
+    let l = {};
+    try { l = JSON.parse(sessionStorage.getItem('imperial_lead') || '{}'); } catch (_) {}
+
+    const tags = ['#site'];
+    if (origem) tags.push('#' + origem.replace(/[^a-z0-9-]/gi, ''));
+    if (l.utm && l.utm.utm_source) tags.push('#' + String(l.utm.utm_source).replace(/[^a-z0-9-]/gi, ''));
+
+    let msg = 'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.';
+    if (turma) msg += '\n' + '*Turma:* ' + turma;
+    if (l.dia && l.hora) msg += '\n' + '*Horário:* ' + l.dia + ' às ' + l.hora;
+    if (l.plano) msg += '\n' + '*Plano de interesse:* ' + l.plano;
+    msg += '\n' + '\n' + tags.join(' ');
+
+    document.getElementById('waBtn').href =
+      'https://wa.me/5571992403473?text=' + encodeURIComponent(msg);
+
+    if (!abriu) {
+      document.getElementById('sub').textContent =
+        'Seu navegador bloqueou a janela do WhatsApp. Toca no botão abaixo — a mensagem já vai pronta.';
+    }
+
+    track('lead_complete', { turma: turma, origem: origem });
+  })();
+</script>
+
+</body>
+</html>

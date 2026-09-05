@@ -1,0 +1,310 @@
+
+  /* ============================================================
+     FASE 3 — seções novas do funil (spec §5.2, 5.3, 5.6, 5.9, 5.10)
+     Mobile-first: a regra base é celular, min-width sobe daqui.
+     ============================================================ */
+
+  /* --- micro-prova do hero (§5.1) --- */
+  .hero-proof {
+    margin: 26px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    max-width: 34ch;
+  }
+
+  /* --- 02 · barra de prova (§5.2) --- */
+  .proof {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .proof-grid {
+    display: grid;
+    /* Nunca 1 coluna: dois números lado a lado leem melhor que uma pilha. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .proof-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1;
+    color: var(--white);
+  }
+  .proof-item span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  @media (min-width: 760px) {
+    .proof-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  /* --- 03 · pra quem é (§5.3) --- */
+  .who { background: var(--white); color: var(--charcoal); }
+  .who-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .who-card {
+    position: relative;
+    padding: 28px 26px;
+    background: var(--soft-bg);
+    border: 1px solid var(--gray-200);
+    border-left: 3px solid var(--red);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+  }
+  .who-card:hover { background: var(--white); border-color: var(--red); }
+  .who-card .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+  }
+  .who-card .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+  }
+  .who-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .who-card:hover h3 { color: var(--red); }
+  .who-card p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--gray-500); }
+  .who-card .more {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  @media (min-width: 960px) {
+    .who-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  /* --- 06 · primeira aula (§5.6) --- */
+  .steps { background: var(--soft-bg); color: var(--charcoal); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .step {
+    position: relative;
+    padding: 26px 24px 26px 30px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+  }
+  .step::before {
+    /* Linha que costura os passos no mobile — vira etapa, não lista solta. */
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--red);
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 76px);
+    line-height: 1;
+    color: var(--gray-200);
+  }
+  .step h3 {
+    margin: 6px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .step p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--gray-500); }
+  @media (min-width: 960px) {
+    .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .step::before { width: 100%; height: 2px; bottom: auto; }
+  }
+
+  /* --- 08 · dúvidas (§5.9) --- */
+  .faq { background: var(--white); color: var(--charcoal); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 12px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1;
+    color: var(--red);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .faq-item[open] summary::after { content: '\2212'; }
+  .faq-item .faq-a { padding: 0 0 20px; }
+  .faq-item .faq-a p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--gray-500); max-width: 62ch; }
+  .faq-item .faq-a a {
+    display: inline-flex; align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    border-bottom: 1px solid currentColor;
+  }
+  .faq-side { display: flex; flex-direction: column; gap: 16px; }
+  .faq-side .students-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+  }
+  @media (min-width: 960px) {
+    .faq-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 60px; }
+  }
+
+  /* --- 09 · planos (§5.10) --- */
+  .plans { background: var(--dark-bg); color: var(--white); }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px 26px;
+    background: var(--panel-surface, #26262a);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  .plan.is-featured {
+    border-color: var(--red);
+    /* No mobile o destaque vem primeiro; sem translate, que quebra a pilha. */
+    order: -1;
+  }
+  .plan .badge {
+    align-self: flex-start;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: var(--gold, #b8892b);
+  }
+  .plan.is-featured .badge { background: var(--red); color: var(--white); }
+  .plan h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .plan .price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1;
+  }
+  .plan .price small {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    color: var(--gray-400);
+  }
+  .plan .price.consult {
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.1;
+    color: var(--gray-400);
+  }
+  .plan .note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .plan ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .plan li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.72);
+  }
+  .plan li::before {
+    content: '';
+    position: absolute; left: 0; top: 8px;
+    width: 6px; height: 6px; background: var(--red);
+  }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  .plan-kids-wrap { margin-top: 16px; }
+  .plan-kids {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    border-left: 3px solid var(--gold, #b8892b);
+  }
+  .plan-kids-buy { display: flex; flex-direction: column; gap: 10px; }
+  .plans-foot {
+    margin: 28px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--gray-400);
+  }
+  @media (min-width: 960px) {
+    .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .plan.is-featured { order: 0; transform: translateY(-8px); }
+    .plan-kids { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; }
+    .plan-kids-buy { align-items: flex-start; }
+  }
