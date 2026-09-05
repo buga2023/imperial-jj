@@ -1,0 +1,6 @@
+# Fora do deploy: nada aqui é servido ao visitante.
+assets/_backup/
+_design_extract_v2/
+sql/
+imperial-jiu-jitsu/
+*.md

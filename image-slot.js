@@ -62,6 +62,10 @@
   // page. Reads via fetch() so viewing works anywhere the HTML and sidecar
   // are served together; writes go through window.omelette.writeFile, which
   // the host allowlists to *.state.json basenames only.
+  // URLs que falharam ao carregar (arquivo ausente, 404). Um src de autor
+  // apontando para um arquivo que ainda não existe volta ao estado vazio em
+  // vez de mostrar o ícone de imagem quebrada do navegador.
+  const failed = new Set();
   const subs = new Set();
   let slots = {};
   // ids explicitly cleared before the sidecar fetch resolved — otherwise
@@ -603,7 +607,16 @@
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
       const srcAttr = this.getAttribute('src') || '';
       this._userUrl = (stored && stored.u) || null;
-      const url = this._userUrl || srcAttr;
+      let url = this._userUrl || srcAttr;
+      if (url && failed.has(url)) url = '';
+      if (!this._errBound) {
+        this._errBound = true;
+        this._img.addEventListener('error', () => {
+          const u = this._img.getAttribute('src');
+          if (u) failed.add(u);
+          this._render();
+        });
+      }
       // Don't clobber an in-flight reframe with a store-triggered re-render.
       if (!this.hasAttribute('data-reframe')) {
         this._view = {

@@ -16,6 +16,8 @@
   :root {
     --site-bg: #ffffff;
     --soft-bg: #ececec;
+    --panel-surface: #26262a;
+    --panel-surface-2: #303036;
     --dark-bg: #1a1a1c;
     --charcoal: #2c2c2e;
     --gray-700: #3a3a3c;
@@ -519,6 +521,8 @@
 
   .method-card {
     padding: 40px 32px 44px;
+    display: flex;
+    flex-direction: column;
     border-right: 1px solid var(--gray-200);
     border-bottom: 1px solid var(--gray-200);
     position: relative;
@@ -527,6 +531,83 @@
     overflow: hidden;
     cursor: pointer;
   }
+  .method-card { padding-top: 0; }
+  /* Sem foto ainda: o card volta ao layout original em vez de mostrar
+     uma faixa vazia com legenda de placeholder. */
+  .method-card .card-photo {
+    position: relative;
+    margin: 0 -32px 28px;
+    /* Os videos sao verticais (9:16). Proporcao retrato com teto de altura
+       evita o corte em faixa fina e mantem os 4 cards alinhados. */
+    aspect-ratio: 4 / 5;
+    max-height: 380px;
+    background:
+      linear-gradient(135deg, rgba(165,28,32,0.10) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent 0 23px, rgba(0,0,0,0.03) 23px 24px),
+      repeating-linear-gradient(90deg, transparent 0 23px, rgba(0,0,0,0.03) 23px 24px);
+    overflow: hidden;
+  }
+  .method-card .card-photo image-slot {
+    width: 100%; height: 100%; --shape-radius: 0;
+    filter: grayscale(0.35) contrast(1.05);
+    transition: filter 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .method-card:hover .card-photo image-slot { filter: grayscale(0) contrast(1.05); transform: scale(1.04); }
+  .method-card .card-photo img,
+  .method-card .card-photo video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(0.35) contrast(1.05);
+    transition: filter 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .method-card:hover .card-photo img,
+  .method-card:hover .card-photo video { filter: grayscale(0) contrast(1.05); transform: scale(1.04); }
+  .method-card .card-photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.35), transparent 55%);
+    pointer-events: none;
+  }
+  @media (max-width: 960px) { .method-card .card-photo { max-height: 340px; } }
+
+  /* Enquadramento por card. As fotos vêm em proporções diferentes das dos
+     vídeos (9:16), então cada uma ganha o ponto focal certo dentro do corte. */
+  .method-card[data-method="01"] .card-photo img { object-position: 50% 72%; }
+  .method-card[data-method="04"] .card-photo img { object-position: 50% 42%; }
+  .method-card .card-photo video { object-position: 50% 35%; }
+
+  @media (max-width: 560px) {
+    .method-card .card-photo { aspect-ratio: 3 / 4; max-height: 420px; }
+  }
+
+  /* Botão de som: o vídeo roda sempre mudo (exigência de autoplay dos
+     navegadores); o clique aqui é o gesto do usuário que libera o áudio. */
+  .card-photo .sound-toggle,
+  .method-photo .slot .sound-toggle {
+    position: absolute; right: 12px; bottom: 12px; z-index: 3;
+    width: 38px; height: 38px; padding: 0;
+    display: grid; place-items: center;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    color: #fff; cursor: pointer;
+    transition: background 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  }
+  .card-photo .sound-toggle:hover,
+  .method-photo .slot .sound-toggle:hover { background: rgba(165,28,32,0.85); transform: scale(1.08); }
+  .card-photo .sound-toggle:focus-visible,
+  .method-photo .slot .sound-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .card-photo .sound-toggle svg,
+  .method-photo .slot .sound-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+  .card-photo .sound-toggle .icon-on,
+  .method-photo .slot .sound-toggle .icon-on { display: none; }
+  .card-photo .sound-toggle[aria-pressed="true"] .icon-on,
+  .method-photo .slot .sound-toggle[aria-pressed="true"] .icon-on { display: block; }
+  .card-photo .sound-toggle[aria-pressed="true"] .icon-off,
+  .method-photo .slot .sound-toggle[aria-pressed="true"] .icon-off { display: none; }
+
   .method-card::before {
     content: '';
     position: absolute;
@@ -540,7 +621,7 @@
   .method-card:hover { background: var(--soft-bg); }
   .method-card:hover::before { transform: scaleY(1); }
   .method-card .more {
-    margin-top: 28px;
+    margin-top: auto;
     padding-top: 18px;
     border-top: 1px solid var(--gray-200);
     display: flex;
@@ -572,7 +653,7 @@
     font-size: 11px;
     color: var(--gray-400);
     letter-spacing: 0.2em;
-    margin-bottom: 90px;
+    margin-bottom: 18px;
   }
   .method-card h3 {
     margin: 0 0 18px;
@@ -588,6 +669,35 @@
     color: var(--gray-500);
     font-size: 14px;
     line-height: 1.6;
+  }
+
+  .method-cta {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-left: 3px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .method-cta p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--gray-500);
+  }
+  .method-cta p b {
+    color: var(--charcoal);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 620px) {
+    .method-cta { flex-direction: column; align-items: stretch; text-align: left; }
+    .method-cta .btn { justify-content: center; }
   }
 
   /* ============ SCHEDULE ============ */
@@ -822,8 +932,17 @@
     text-transform: uppercase;
   }
 
+  /* Abaixo de 860px a grade de 5 dias nao cabe sem espremer as celulas —
+     forcamos o layout em lista, que ja tem os mesmos cliques de reserva. */
+  @media (max-width: 860px) {
+    .schedule-grid, .schedule-grid.hidden { display: none; }
+    .schedule-list, .schedule-list.active { display: block; }
+    .schedule-list .session { grid-template-columns: 72px 1fr; grid-auto-rows: auto; gap: 4px 16px; }
+    .schedule-list .session .tag { grid-column: 2; }
+    .schedule-list .session .book { grid-column: 1 / -1; opacity: 1; padding-top: 6px; }
+    .schedule-list .day-name { font-size: 26px; }
+  }
   @media (max-width: 760px) {
-    .schedule-grid { grid-template-columns: 80px repeat(5, 1fr); font-size: 12px; }
     .schedule-grid .cell { padding: 16px 8px; min-height: 80px; }
     .schedule-grid .cell.session .label { font-size: 13px; }
     .schedule-grid .cell.session .tag { font-size: 9px; padding: 3px 6px; }
@@ -934,6 +1053,104 @@
   }
 
   /* ============ STUDENTS BOOKING ============ */
+  /* ============ INSTAGRAM ============ */
+  .insta { background: var(--white); }
+  .insta-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 400px) 1fr;
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 72px;
+    padding-bottom: 72px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .insta-featured-video {
+    position: relative;
+    height: 720px;
+    background: var(--soft-bg);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+  }
+  .insta-featured-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .insta-featured-copy h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.04;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 18px 0 20px;
+  }
+  .insta-featured-copy h3 .accent { color: var(--red); }
+  .insta-featured-copy p {
+    color: var(--gray-500);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 46ch;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 880px) {
+    .insta-featured { grid-template-columns: 1fr; gap: 32px; }
+    .insta-featured-video { height: 640px; }
+  }
+
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 980px) { .insta-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .insta-grid { grid-template-columns: 1fr; } }
+  .insta-card {
+    position: relative;
+    height: 560px;
+    overflow: hidden;
+    background: var(--soft-bg);
+    border: 1px solid var(--gray-200);
+    transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  }
+  .insta-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .insta-card iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .insta-foot { margin-top: 48px; display: flex; justify-content: center; }
+
+  /* Instagram separado por sessão: adulto, infantil/juvenil e campeonato. */
+  .insta-groups { display: flex; flex-direction: column; gap: 72px; }
+  .insta-group-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .insta-group-head .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .insta-group-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--charcoal);
+  }
+  .insta-group-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gray-500);
+  }
+  .insta-group .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 620px) {
+    .insta-groups { gap: 56px; }
+    .insta-group .insta-grid { grid-template-columns: 1fr; }
+    .insta-group-head h3 { font-size: 22px; }
+  }
+
   .students {
     background: var(--dark-bg);
     color: var(--white);
@@ -1142,6 +1359,31 @@
     appearance: none;
     border-radius: 0;
   }
+  .field { position: relative; }
+  .field.has-error input, .field.has-error select { border-color: var(--red) !important; }
+  .field-error {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--red-bright);
+  }
+  .field-error:empty { display: none; }
+  .trial-status {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 14px 16px;
+    border-left: 3px solid var(--gray-300);
+    background: var(--soft-bg);
+    display: none;
+  }
+  .trial-status.loading, .trial-status.success, .trial-status.error { display: block; }
+  .trial-status.success { border-left-color: var(--red); }
+  .trial-status.error { border-left-color: var(--red-bright); }
+  .trial-status a { color: var(--red-bright); font-weight: 600; text-decoration: underline; }
+
   .field select { background-image: linear-gradient(45deg, transparent 50%, var(--charcoal) 50%), linear-gradient(135deg, var(--charcoal) 50%, transparent 50%); background-position: calc(100% - 14px) center, calc(100% - 8px) center; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 28px; cursor: pointer; }
   .field input:focus, .field select:focus {
     outline: none;
@@ -1312,7 +1554,17 @@
     70% { box-shadow: 0 18px 40px -10px rgba(165,28,32,0.6), 0 0 0 18px rgba(165,28,32,0); }
     100% { box-shadow: 0 18px 40px -10px rgba(165,28,32,0.6), 0 0 0 0 rgba(165,28,32,0); }
   }
-  .chat-fab svg { width: 26px; height: 26px; }
+  .chat-fab { padding: 0; overflow: visible; background: var(--black); border: 2px solid var(--red); }
+  .chat-fab:hover { background: var(--black); border-color: var(--white); }
+  .chat-fab .fab-mark {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: scale(1.16);
+    display: block;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .chat-fab:hover .fab-mark { transform: scale(1.24); }
   .chat-fab .badge {
     position: absolute;
     top: -4px;
@@ -1546,7 +1798,7 @@
     word-wrap: break-word;
   }
   .chat-msg.ai .bubble {
-    background: rgba(255,255,255,0.04);
+    background: var(--panel-surface);
     border: 1px solid rgba(255,255,255,0.06);
     border-left: 2px solid var(--red);
     color: rgba(255,255,255,0.95);
@@ -1719,7 +1971,7 @@
   }
   .chat-chips button {
     padding: 8px 12px;
-    background: rgba(255,255,255,0.04);
+    background: var(--panel-surface);
     border: 1px solid rgba(255,255,255,0.12);
     color: rgba(255,255,255,0.85);
     font-family: var(--font-display);
@@ -1738,7 +1990,7 @@
 
   /* Confirm card */
   .chat-confirm {
-    background: rgba(255,255,255,0.04);
+    background: var(--soft-bg);
     border: 1px solid rgba(255,255,255,0.08);
     border-left: 2px solid var(--red);
     padding: 16px;
@@ -1846,7 +2098,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255,255,255,0.04);
+    background: var(--panel-surface);
     border: 1px solid rgba(255,255,255,0.08);
     transition: border-color 0.2s;
   }
@@ -1899,8 +2151,6 @@
     .chat-fab { right: 16px; bottom: 16px; }
   }
 
-  /* Move tweaks panel to bottom-left to avoid chat */
-  .tweaks-panel { right: auto; left: 24px; }
 
   /* ============ METHOD MODAL ============ */
   .method-modal {
@@ -1967,11 +2217,17 @@
     display: none;
   }
   .method-photo .slot.active { display: block; }
-  .method-photo image-slot {
+  .method-photo img {
     width: 100%;
     height: 100%;
-    --shape-radius: 0;
+    object-fit: cover;
+    display: block;
   }
+  /* Ponto focal por pilar, igual ao dos cards de fora. */
+  .method-photo .slot[data-slot="01"] img { object-position: 50% 72%; }
+  .method-photo .slot[data-slot="02"] img { object-position: 50% 40%; }
+  .method-photo .slot[data-slot="03"] img { object-position: 50% 45%; }
+  .method-photo .slot[data-slot="04"] img { object-position: 50% 42%; }
   /* Tatami pattern fallback layer behind empty slots */
   .method-photo::before {
     content: '';
@@ -2312,6 +2568,38 @@
     100% { background: transparent; transform: translateX(0); }
   }
 
+  .confirmed-list.is-empty li.empty {
+    display: block;
+    opacity: 1;
+    animation: none;
+    padding: 22px 20px;
+    border: 1px dashed rgba(255,255,255,0.14);
+    border-left: 2px solid var(--red);
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.55);
+  }
+  .confirmed-list.is-empty li.empty b {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--white);
+  }
+
+  /* No celular o modal vira folha de tela cheia e o formulário sobe:
+     a ação vem antes da lista social. */
+  @media (max-width: 720px) {
+    .booking-modal { padding: 0; align-items: stretch; }
+    .booking-card { max-width: none; max-height: 100%; height: 100%; border: none; border-top: 3px solid var(--red); }
+    .booking-body { display: flex; flex-direction: column; }
+    .booking-form { order: 1; }
+    .booking-confirmed { order: 2; border-bottom: none; border-top: 1px solid rgba(255,255,255,0.08); }
+  }
+
   .booking-success {
     display: flex; flex-direction: column;
     align-items: flex-start; gap: 16px;
@@ -2413,72 +2701,84 @@
     line-height: 1.6;
   }
 
-  /* ============ TWEAKS PANEL ============ */
-  .tweaks-panel {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    background: var(--dark-bg);
-    color: var(--white);
-    border: 1px solid rgba(255,255,255,0.12);
-    padding: 18px 20px;
-    z-index: 200;
-    min-width: 260px;
-    display: none;
-    box-shadow: 0 30px 70px -20px rgba(0,0,0,0.5);
+
+  /* ============================================================
+     FASE 1 — correções de responsividade (spec §2 e §7.3)
+     ============================================================ */
+
+  /* §7.3 · regras globais */
+  html, body { overflow-x: clip; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  [hidden] { display: none !important; }
+
+  /* R1 · modal fechado não pode ocupar layout. Os <video> dentro dele
+     renderizavam com 928px mesmo fechado, criando scroll horizontal na
+     página inteira (scrollWidth 928 em viewport de 390 e 820). */
+  .method-modal:not(.open),
+  .booking-modal:not(.open) {
+    display: none !important;
   }
-  .tweaks-panel.visible { display: block; }
-  .tweaks-panel .tweaks-head {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+  .method-modal video,
+  .method-modal img,
+  .booking-modal video,
+  .booking-modal img {
+    max-width: 100%;
+    height: auto;
   }
-  .tweaks-panel .tweaks-title {
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--white);
+  .method-photo .slot video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .tweaks-panel .tweaks-close {
-    color: rgba(255,255,255,0.6);
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 1;
+
+  /* R2 · o grid do #aula tinha coluna que não encolhia: item de grid tem
+     min-width auto, então o conteúdo empurrava para 427px num container
+     de 369px. minmax(0,1fr) deixa encolher. */
+  .trial-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  @media (max-width: 860px) {
+    .trial-inner { grid-template-columns: minmax(0, 1fr); }
   }
-  .tweaks-panel .tweak-row {
-    display: flex; flex-direction: column;
-    gap: 8px;
+  .trial-left, .trial-form { min-width: 0; }
+
+  /* R3 · decorativo do hero não pode vazar de outras seções */
+  .hero { overflow: clip; }
+  .hero-watermark { max-width: 100vw; pointer-events: none; }
+
+  /* R7 · alvo de toque mínimo de 44px em tudo que é clicável */
+  .nav-brand,
+  .nav-links a,
+  .nav-cta,
+  .location-info .val a,
+  .insta-foot a,
+  .method-detail .nav-pill {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
-  .tweaks-panel .tweak-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .method-detail .nav-pill { justify-content: center; }
+  .sound-toggle,
+  .method-close,
+  .booking-close {
+    min-width: 44px;
+    min-height: 44px;
   }
-  .tweaks-panel .tweak-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  .schedule-list .session .book {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
-  .tweaks-panel .tweak-btn {
-    padding: 10px 12px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.6);
-    font-family: var(--font-display);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    transition: all 0.2s;
+
+  /* O ícone do FAB estourava o botão (70px num pai de 64px). */
+  .chat-fab img, .chat-fab image-slot, .chat-fab svg {
+    max-width: 100%;
+    max-height: 100%;
   }
-  .tweaks-panel .tweak-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
-  .tweaks-panel .tweak-btn.active {
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--white);
+
+  /* R6 · nav não pode quebrar em duas linhas no celular */
+  .nav-cta { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .nav-brand small { display: none; }
+    .nav-cta { padding: 10px 14px; font-size: 11px; }
   }
 </style>
 </head>
@@ -2500,6 +2800,7 @@
       <a href="#metodologia">Metodologia</a>
       <a href="#horarios">Horários</a>
       <a href="#localizacao">Onde Estamos</a>
+      <a href="#instagram">Instagram</a>
       <a href="#aula" class="nav-cta">Aula Grátis</a>
     </div>
   </div>
@@ -2522,15 +2823,16 @@
         <span class="line"><span><em class="accent" style="font-style:normal">Transforme</em> a Vida.</span></span>
       </h1>
       <p class="hero-sub">
-        Jiu Jitsu de alto nível em Salvador. Técnica, condicionamento e mentalidade
-        no mesmo tatame — para quem nunca treinou e para quem vive da arte suave.
+        Você viu a gente no Instagram. Agora vem sentir na pele.
+        Sua primeira aula na Imperial é grátis — sem kimono, sem experiência,
+        sem compromisso. Só você e o tatame.
       </p>
       <div class="hero-ctas">
         <a href="#aula" class="btn btn-primary">
-          Agende sua aula grátis <span class="arrow"></span>
+          Quero minha aula grátis <span class="arrow"></span>
         </a>
         <a href="#metodologia" class="btn btn-secondary">
-          Conheça a metodologia
+          Como é a primeira aula
         </a>
       </div>
     </div>
@@ -2553,21 +2855,25 @@
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <div class="index">01 — Metodologia</div>
-        <h2>Quatro <span class="accent">Pilares.</span><br/>Um padrão de elite.</h2>
+        <div class="index">01 — A experiência</div>
+        <h2>Quatro <span class="accent">Pilares.</span><br/>Uma aula pra sentir todos.</h2>
       </div>
       <p class="lead">
-        Não treinamos por treinar. Cada aula é estruturada
-        para evoluir técnica, físico, cabeça e cultura — juntos.
+        Aqui ninguém treina por treinar. Em uma única aula você passa pelos
+        quatro pilares que sustentam o aluno Imperial — e sai sabendo
+        exatamente onde está pisando.
       </p>
     </div>
 
     <div class="method-grid reveal-stagger">
 
       <article class="method-card" data-method="01">
+        <div class="card-photo">
+          <img src="assets/metodo-01-tecnica.jpg" alt="Treino técnico na Imperial" loading="lazy" decoding="async" />
+        </div>
         <div class="num">01</div>
         <h3>Técnica</h3>
-        <p>Sistemas modernos de guarda, passagem e finalização. Cada movimento testado, drillado, refinado. Faixa preta forma faixa preta.</p>
+        <p>Na primeira aula você já sai com um movimento que funciona. Nada de decorar posição solta: faixa-preta te mostra o porquê de cada detalhe.</p>
         <div class="more">
           <span>Ver detalhes</span>
           <span class="arrow-r"></span>
@@ -2575,9 +2881,14 @@
       </article>
 
       <article class="method-card" data-method="02">
+        <div class="card-photo has-video">
+          <video muted loop autoplay playsinline preload="metadata" poster="assets/metodo-02-condicionamento-hq.jpg" aria-label="Vídeo do treino de condicionamento">
+            <source src="assets/metodo-02-condicionamento.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div class="num">02</div>
         <h3>Condicionamento</h3>
-        <p>Força, mobilidade e gás. Preparação física específica para jiu jitsu — quem está condicionado dita o ritmo da luta.</p>
+        <p>Você vai suar, mas no seu ritmo. O treino se ajusta a quem chegou hoje e a quem compete no fim de semana — ninguém fica pra trás nem de fora.</p>
         <div class="more">
           <span>Ver detalhes</span>
           <span class="arrow-r"></span>
@@ -2585,9 +2896,14 @@
       </article>
 
       <article class="method-card" data-method="03">
+        <div class="card-photo has-video">
+          <video muted loop autoplay playsinline preload="metadata" poster="assets/metodo-03-mentalidade-hq.jpg" aria-label="Vídeo do treino da equipe">
+            <source src="assets/metodo-03-mentalidade.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div class="num">03</div>
         <h3>Mentalidade</h3>
-        <p>O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo.</p>
+        <p>O que você leva pra fora do tatame: cabeça calma sob pressão, disciplina que vira rotina e a confiança de quem sabe se virar.</p>
         <div class="more">
           <span>Ver detalhes</span>
           <span class="arrow-r"></span>
@@ -2595,15 +2911,23 @@
       </article>
 
       <article class="method-card" data-method="04">
+        <div class="card-photo">
+          <img src="assets/metodo-04-comunidade.jpg" alt="Comunidade Imperial no tatame" loading="lazy" decoding="async" />
+        </div>
         <div class="num">04</div>
         <h3>Comunidade</h3>
-        <p>Família, não academia. Crianças, iniciantes e competidores no mesmo tatame, respeitando o jogo e construindo um time forte.</p>
+        <p>Você não vai treinar sozinho num canto. Chegou, já tem alguém puxando você pra roda — é o pilar que faz o aluno voltar na segunda aula.</p>
         <div class="more">
           <span>Ver detalhes</span>
           <span class="arrow-r"></span>
         </div>
       </article>
 
+    </div>
+
+    <div class="method-cta reveal">
+      <p>Os quatro pilares em um treino só. <b>A primeira aula é grátis.</b></p>
+      <a href="#aula" class="btn btn-primary">Quero experimentar <span class="arrow"></span></a>
     </div>
   </div>
 </section>
@@ -2613,12 +2937,13 @@
   <div class="container">
     <div class="section-head on-dark reveal">
       <div>
-        <div class="index">02 — Horários</div>
-        <h2>Treine na sua <span class="accent">hora.</span></h2>
+        <div class="index">02 — Escolha seu horário</div>
+        <h2>Tem uma hora que <span class="accent">cabe em você.</span></h2>
       </div>
       <p class="lead">
-        Quatro janelas por dia: manhã, almoço, tarde para juvenil e
-        a sessão da noite. Escolha seu horário e apareça.
+        Manhã, almoço, tarde para o juvenil e a sessão da noite.
+        Clique no horário que encaixa na sua rotina e confirme sua presença —
+        leva 20 segundos e a vaga já fica no seu nome.
       </p>
     </div>
 
@@ -2720,12 +3045,13 @@
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <div class="index">03 — Localização</div>
-        <h2>Onde a gente <span class="accent">treina.</span></h2>
+        <div class="index">03 — Onde te esperamos</div>
+        <h2>Fácil de chegar. <span class="accent">Difícil de sair.</span></h2>
       </div>
       <p class="lead">
-        Tatame premium no coração de Salvador. Estacionamento próximo,
-        fácil acesso e ar-condicionado pra encarar o calor da Bahia.
+        Tatame premium no coração de Salvador, estacionamento próximo e
+        ar-condicionado pro calor da Bahia. Chegue 10 minutos antes na sua
+        primeira aula que a gente te recebe na porta.
       </p>
     </div>
 
@@ -2772,19 +3098,102 @@
   </div>
 </section>
 
+<!-- ================= INSTAGRAM ================= -->
+<section class="insta section-pad" id="instagram" data-screen-label="05 Instagram">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="index">04 — Prova de tatame</div>
+        <h2>Você já viu por lá.<br/>Agora vê <span class="accent">de perto.</span></h2>
+      </div>
+      <p class="lead">
+        Treino, campeonato, graduação e a rotina real da equipe — direto do
+        nosso perfil. Tudo o que você vê aqui acontece toda semana,
+        no mesmo tatame onde vai ser sua aula grátis.
+      </p>
+    </div>
+
+    <div class="insta-featured reveal">
+      <div class="insta-featured-video">
+        <iframe src="https://www.instagram.com/reel/DaA2DAzR9ZH/embed/" loading="lazy" scrolling="no" allowtransparency="true" allowfullscreen frameborder="0" title="Reel em destaque da Imperial Jiu Jitsu"></iframe>
+      </div>
+      <div class="insta-featured-copy">
+        <div class="eyebrow"><span class="dot"></span>Em destaque</div>
+        <h3>Isso é <span class="accent">Imperial.</span></h3>
+        <p>
+          Dá o play e vê como é o nosso tatame por dentro — treino de verdade,
+          equipe junto e o padrão que a gente cobra em cada aula.
+        </p>
+        <a href="https://www.instagram.com/reel/DaA2DAzR9ZH/" target="_blank" rel="noopener" class="btn btn-primary">
+          Ver no Instagram <span class="arrow"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="insta-groups reveal-stagger">
+
+      <!-- ADULTO -->
+      <div class="insta-group" data-group="adulto">
+        <div class="insta-group-head">
+          <span class="tag">Turma adulta</span>
+          <h3>Treino de <span class="accent">verdade</span></h3>
+          <p>Gi e No-Gi, do primeiro dia à faixa preta.</p>
+        </div>
+        <div class="insta-grid">
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DQp5O_vESOc/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Treino adulto na Imperial Jiu Jitsu"></iframe></div>
+        <div class="insta-card"><iframe src="https://www.instagram.com/reel/DcyWylxRSRx/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Treino adulto na Imperial Jiu Jitsu"></iframe></div>
+        </div>
+      </div>
+
+      <!-- INFANTIL / JUVENIL -->
+      <div class="insta-group" data-group="infantil">
+        <div class="insta-group-head">
+          <span class="tag">Infantil &amp; Juvenil</span>
+          <h3>Kids e teens <span class="accent">no tatame</span></h3>
+          <p>Disciplina, respeito e confiança — do jeito que criança entende.</p>
+        </div>
+        <div class="insta-grid">
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DHdmbl9gepQ/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma infantil da Imperial Jiu Jitsu"></iframe></div>
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DHlg4PPAmsm/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma juvenil da Imperial Jiu Jitsu"></iframe></div>
+        </div>
+      </div>
+
+      <!-- CAMPEONATO -->
+      <div class="insta-group" data-group="campeonato">
+        <div class="insta-group-head">
+          <span class="tag">Campeonato</span>
+          <h3>Pódio <span class="accent">Imperial</span></h3>
+          <p>Quem treina aqui compete — e volta com medalha.</p>
+        </div>
+        <div class="insta-grid">
+        <div class="insta-card"><iframe src="https://www.instagram.com/p/DGawgfNJNxi/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
+        <div class="insta-card"><iframe src="https://www.instagram.com/reel/DcgSimOR50-/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insta-foot reveal">
+      <a href="https://www.instagram.com/imperialjiujitsu/" target="_blank" rel="noopener" class="btn btn-primary">
+        Seguir @imperialjiujitsu <span class="arrow"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ALUNOS ================= -->
-<section class="students section-pad" data-screen-label="05 Alunos">
+<section class="students section-pad" data-screen-label="06 Alunos">
   <div class="container students-inner">
     <div class="reveal">
       <div class="eyebrow on-dark" style="margin-bottom: 24px;"><span class="dot"></span>Atendimento 24h via IA</div>
       <h2>Dúvidas?<br/>Tire <span class="accent">no chat.</span></h2>
       <p>
-        A IA Imperial responde sobre horários, faixas, metodologia e valores na hora.
-        E faz mais que isso: agenda treino, marca aula grátis e te direciona pro WhatsApp
-        quando você quiser falar com humano.
+        "Nunca treinei", "não tenho kimono", "estou fora de forma", "quanto custa?".
+        Pergunte sem cerimônia — a IA Imperial responde na hora, marca sua aula
+        grátis e chama um humano no WhatsApp quando você preferir.
       </p>
       <a href="#" class="btn btn-primary" data-open-chat>
-        Tire suas dúvidas <span class="arrow"></span>
+        Tirar minha dúvida agora <span class="arrow"></span>
       </a>
     </div>
 
@@ -2800,20 +3209,21 @@
 </section>
 
 <!-- ================= AULA EXPERIMENTAL ================= -->
-<section class="trial section-pad" id="aula" data-screen-label="06 Aula Experimental">
+<section class="trial section-pad" id="aula" data-screen-label="07 Aula Experimental">
   <div class="container trial-inner">
     <div class="trial-left reveal">
       <div class="label">Aula experimental</div>
       <h2>Comece <span class="accent">Hoje.</span></h2>
       <p class="sub">
-        Sua primeira aula é por nossa conta. Sem compromisso, sem matrícula —
-        só você, o tatame e a chance de testar antes de decidir.
+        Chega de assistir pelo celular. Sua primeira aula é por nossa conta:
+        sem matrícula, sem taxa, sem promessa de ficar. Você testa os quatro
+        pilares num treino e decide depois.
       </p>
       <div class="perks">
-        <div class="perk">Sem mensalidade na primeira aula</div>
-        <div class="perk">Kimono emprestado se precisar</div>
-        <div class="perk">Faixa-preta no comando da aula</div>
-        <div class="perk">Avaliação pessoal pós-treino</div>
+        <div class="perk">100% grátis — sem cartão, sem matrícula</div>
+        <div class="perk">Kimono emprestado se você não tiver</div>
+        <div class="perk">Faixa-preta conduzindo do início ao fim</div>
+        <div class="perk">Conversa pós-treino sobre seu próximo passo</div>
       </div>
     </div>
 
@@ -2846,6 +3256,7 @@
       <button type="submit" class="btn btn-primary submit">
         Quero minha aula grátis <span class="arrow"></span>
       </button>
+      <div class="trial-status" id="trialStatus" role="status" aria-live="polite"></div>
       <p class="legal">
         Ao enviar você será direcionado ao WhatsApp da academia com sua mensagem pré-preenchida.
       </p>
@@ -2854,7 +3265,7 @@
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer data-screen-label="07 Footer">
+<footer data-screen-label="08 Footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -2907,9 +3318,7 @@
 <button class="chat-fab" id="chatFab" aria-label="Abrir chat com IA">
   <span class="tooltip">Pergunte à IA</span>
   <span class="badge">AI</span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-  </svg>
+  <img src="assets/logo.png" alt="" class="fab-mark" />
 </button>
 
 <aside class="chat-panel" id="chatPanel" aria-hidden="true">
@@ -2958,10 +3367,14 @@
     <div class="method-photo">
       <span class="tag" id="methodTag">Pilar 01</span>
       <div class="badge-num" id="methodBadgeNum">01</div>
-      <div class="slot active" data-slot="01"><image-slot id="method-photo-01" placeholder="foto do treino técnico" shape="rect"></image-slot></div>
-      <div class="slot" data-slot="02"><image-slot id="method-photo-02" placeholder="foto do condicionamento" shape="rect"></image-slot></div>
-      <div class="slot" data-slot="03"><image-slot id="method-photo-03" placeholder="foto da equipe focada" shape="rect"></image-slot></div>
-      <div class="slot" data-slot="04"><image-slot id="method-photo-04" placeholder="foto da família Imperial" shape="rect"></image-slot></div>
+      <div class="slot active" data-slot="01"><img src="assets/metodo-01-tecnica.jpg" alt="Treino técnico na Imperial" decoding="async" /></div>
+      <div class="slot" data-slot="02">
+        <video muted loop playsinline preload="none" poster="assets/metodo-02-condicionamento-hq.jpg" aria-label="Vídeo dos atletas Imperial campeões"><source src="assets/metodo-02-condicionamento.mp4" type="video/mp4" /></video>
+      </div>
+      <div class="slot" data-slot="03">
+        <video muted loop playsinline preload="none" poster="assets/metodo-03-mentalidade-hq.jpg" aria-label="Vídeo do atleta Imperial medalhista"><source src="assets/metodo-03-mentalidade.mp4" type="video/mp4" /></video>
+      </div>
+      <div class="slot fit-contain" data-slot="04" style="--bg:url('assets/metodo-04-comunidade.jpg')"><img src="assets/metodo-04-comunidade.jpg" alt="Comunidade Imperial reunida na praia" decoding="async" /></div>
     </div>
 
     <div class="method-detail">
@@ -3031,26 +3444,7 @@
 </div>
 
 <!-- ================= TWEAKS ================= -->
-<div class="tweaks-panel" id="tweaksPanel">
-  <div class="tweaks-head">
-    <span class="tweaks-title">Tweaks</span>
-    <span class="tweaks-close" id="tweaksClose">×</span>
-  </div>
-  <div class="tweak-row">
-    <span class="tweak-label">Layout dos horários</span>
-    <div class="tweak-options">
-      <button class="tweak-btn active" data-layout="grid">Grade</button>
-      <button class="tweak-btn" data-layout="list">Lista</button>
-    </div>
-  </div>
-</div>
 
-<!-- ================= TWEAK DEFAULTS ================= -->
-<script>
-  window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-    "scheduleLayout": "grid"
-  }/*EDITMODE-END*/;
-</script>
 
 <!-- ================= MAIN SCRIPT ================= -->
 <script>
@@ -3075,59 +3469,222 @@
   document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
 
   /* --------- Schedule layout toggle --------- */
-  function setScheduleLayout(layout) {
+  /* --------- Layout dos horários --------- */
+  // Desktop usa a grade; abaixo de 860px o CSS força a lista (a grade de
+  // 5 dias não cabe). Sem painel de tweaks em produção.
+  (function setScheduleLayout() {
     const grid = document.getElementById('scheduleGrid');
     const list = document.getElementById('scheduleList');
-    if (layout === 'list') {
-      grid.classList.add('hidden');
-      list.classList.add('active');
-    } else {
-      grid.classList.remove('hidden');
-      list.classList.remove('active');
+    if (grid) grid.classList.remove('hidden');
+    if (list) list.classList.remove('active');
+  })();
+
+  /* --------- Vídeos dos pilares: loop contínuo + áudio sob demanda --------- */
+  // O vídeo roda sempre (mudo, que é o único jeito de o autoplay passar nos
+  // navegadores) enquanto está visível. O botão de som é o gesto do usuário
+  // que libera o áudio; só um card toca com som por vez.
+  (function () {
+    const vids = Array.from(document.querySelectorAll(".card-photo video, .method-photo video"));
+    if (!vids.length) return;
+    const inlineVids = vids.filter((v) => v.closest(".card-photo"));
+
+    const ICON_OFF = '<svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3 3 3 1.2-1.2-3-3 3-3L19.5 6l-3 3-3-3-1.2 1.2 3 3-3 3 1.2 1.2 3-3z"/></svg>';
+    const ICON_ON = '<svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5-.6a4.5 4.5 0 0 1 0 7.2l1.2 1.6a6.5 6.5 0 0 0 0-10.4l-1.2 1.6zm2.4-3.2a8.5 8.5 0 0 1 0 13.6l1.2 1.6a10.5 10.5 0 0 0 0-16.8l-1.2 1.6z"/></svg>';
+
+    function soloAudio(target) {
+      vids.forEach((v) => {
+        if (v === target) return;
+        v.muted = true;
+        const b = v.parentElement.querySelector(".sound-toggle");
+        if (b) b.setAttribute("aria-pressed", "false");
+      });
     }
-    // update tweak buttons
-    document.querySelectorAll('.tweak-btn[data-layout]').forEach(b => {
-      b.classList.toggle('active', b.dataset.layout === layout);
+
+    vids.forEach((v) => {
+      v.muted = true;
+      if (v.closest(".card-photo")) v.play().catch(() => {});
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sound-toggle";
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Ativar som do vídeo");
+      btn.innerHTML = ICON_OFF + ICON_ON;
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const turnOn = v.muted;
+        if (turnOn) soloAudio(v);
+        v.muted = !turnOn;
+        v.volume = 1;
+        btn.setAttribute("aria-pressed", String(turnOn));
+        btn.setAttribute("aria-label", turnOn ? "Desativar som do vídeo" : "Ativar som do vídeo");
+        v.play().catch(() => {});
+      });
+      v.parentElement.appendChild(btn);
     });
-  }
-  setScheduleLayout(window.TWEAK_DEFAULTS.scheduleLayout || 'grid');
 
-  document.querySelectorAll('.tweak-btn[data-layout]').forEach(b => {
-    b.addEventListener('click', () => {
-      const layout = b.dataset.layout;
-      setScheduleLayout(layout);
-      // persist
-      window.parent.postMessage({
-        type: '__edit_mode_set_keys',
-        edits: { scheduleLayout: layout }
-      }, '*');
+    // O modal controla os próprios vídeos: só o pilar aberto toca, e ao
+    // fechar tudo para (senão fica áudio tocando atrás do site).
+    window.pillarVideos = {
+      show: function (key) {
+        vids.forEach((v) => {
+          const slot = v.closest(".method-photo .slot");
+          if (!slot) return;
+          if (slot.dataset.slot === key) {
+            if (v.preload === "none") v.preload = "auto";
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+            v.currentTime = 0;
+            v.muted = true;
+            const b = slot.querySelector(".sound-toggle");
+            if (b) b.setAttribute("aria-pressed", "false");
+          }
+        });
+      },
+      stop: function () { this.show(null); }
+    };
+
+    if (!("IntersectionObserver" in window)) return;
+    // Fora da tela o vídeo pausa (economiza bateria e evita áudio invisível).
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+          if (!v.muted) {
+            v.muted = true;
+            const b = v.parentElement.querySelector(".sound-toggle");
+            if (b) b.setAttribute("aria-pressed", "false");
+          }
+        }
+      });
+    }, { threshold: 0.25 });
+    inlineVids.forEach((v) => io.observe(v));
+  })();
+
+  /* --------- Aula experimental: valida → grava → WhatsApp --------- */
+  (function () {
+    const form = document.getElementById('trialForm');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnHTML = btn.innerHTML;
+    const status = document.getElementById('trialStatus');
+    const WHATS_ACADEMIA = '5571992403473';
+
+    const digits = (v) => (v || '').replace(/\D/g, '');
+
+    // máscara (00) 00000-0000
+    const inputWhats = document.getElementById('whatsapp');
+    inputWhats.addEventListener('input', () => {
+      const d = digits(inputWhats.value).slice(0, 11);
+      let out = d;
+      if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+      if (d.length > 7) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+      inputWhats.value = out;
+      setErro(inputWhats, '');
     });
-  });
 
-  /* --------- Form → WhatsApp --------- */
-  document.getElementById('trialForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nome = document.getElementById('nome').value.trim();
-    const whats = document.getElementById('whatsapp').value.trim();
-    const turma = document.getElementById('turma').value;
-    const msg = `Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.%0A%0A*Nome:* ${encodeURIComponent(nome)}%0A*WhatsApp:* ${encodeURIComponent(whats)}%0A*Turma:* ${encodeURIComponent(turma)}`;
-    window.open(`https://wa.me/5571992403473?text=${msg}`, '_blank');
-  });
+    function setErro(el, msg) {
+      const field = el.closest('.field');
+      if (!field) return;
+      field.classList.toggle('has-error', !!msg);
+      let tip = field.querySelector('.field-error');
+      if (!tip) {
+        tip = document.createElement('span');
+        tip.className = 'field-error';
+        field.appendChild(tip);
+      }
+      tip.textContent = msg || '';
+    }
 
-  /* --------- Tweaks panel protocol --------- */
-  const panel = document.getElementById('tweaksPanel');
-  const closeBtn = document.getElementById('tweaksClose');
+    function setStatus(kind, msg) {
+      status.className = 'trial-status' + (kind ? ' ' + kind : '');
+      status.innerHTML = msg || '';
+    }
 
-  window.addEventListener('message', (e) => {
-    if (!e.data || !e.data.type) return;
-    if (e.data.type === '__activate_edit_mode') panel.classList.add('visible');
-    if (e.data.type === '__deactivate_edit_mode') panel.classList.remove('visible');
-  });
-  closeBtn.addEventListener('click', () => {
-    panel.classList.remove('visible');
-    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
-  });
-  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    function valida() {
+      const nome = document.getElementById('nome');
+      const turma = document.getElementById('turma');
+      let ok = true;
+
+      if (nome.value.trim().length < 2) { setErro(nome, 'Diga como podemos te chamar.'); ok = false; }
+      else setErro(nome, '');
+
+      const d = digits(inputWhats.value);
+      if (d.length < 10 || d.length > 11) { setErro(inputWhats, 'WhatsApp com DDD, ex: (71) 99240-3473.'); ok = false; }
+      else setErro(inputWhats, '');
+
+      if (!turma.value) { setErro(turma, 'Escolha a turma.'); ok = false; }
+      else setErro(turma, '');
+
+      if (!ok) {
+        const first = form.querySelector('.field.has-error input, .field.has-error select');
+        if (first) first.focus();
+      }
+      return ok;
+    }
+
+    function linkWhats(nome, whats, turma) {
+      const msg =
+        'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.' + '\n' + '\n' +
+        '*Nome:* ' + nome + '\n' +
+        '*WhatsApp:* ' + whats + '\n' +
+        '*Turma:* ' + turma;
+      return 'https://wa.me/' + WHATS_ACADEMIA + '?text=' + encodeURIComponent(msg);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valida()) return;
+
+      const nome = document.getElementById('nome').value.trim();
+      const whats = inputWhats.value.trim();
+      const turma = document.getElementById('turma').value;
+      const url = linkWhats(nome, whats, turma);
+
+      btn.disabled = true;
+      btn.innerHTML = 'Enviando...';
+      setStatus('loading', 'Reservando sua vaga...');
+
+      let salvo = false;
+      try {
+        const r = await fetch('/api/aula-experimental', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome: nome, whatsapp: whats, turma: turma }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok && data.ok) salvo = true;
+        else if (r.status === 400) {
+          setStatus('error', data.error || 'Confira os dados e tente de novo.');
+          btn.disabled = false; btn.innerHTML = btnHTML;
+          return;
+        }
+      } catch (_) { /* rede fora: segue pro WhatsApp mesmo assim */ }
+
+      // abre o WhatsApp; se o popup for bloqueado, mostra o link clicável
+      const win = window.open(url, '_blank');
+      const abriu = !!win;
+
+      setStatus(
+        'success',
+        (salvo
+          ? '<b>Vaga registrada!</b> '
+          : '<b>Pedido pronto!</b> ') +
+          (abriu
+            ? 'Abrimos o WhatsApp da academia para você confirmar.'
+            : 'Toque abaixo para confirmar no WhatsApp:') +
+          '<br/><a href="' + url + '" target="_blank" rel="noopener">Confirmar no WhatsApp →</a>'
+      );
+
+      form.reset();
+      btn.disabled = false;
+      btn.innerHTML = btnHTML;
+    });
+  })();
 
   /* --------- Chatbot --------- */
   // Calls the serverless /api/chat proxy (Groq under the hood).
@@ -3162,19 +3719,123 @@
   // skip the API entirely. Each match must be unambiguous; when in doubt,
   // let the model answer.
   function intentShortcut(text) {
-    const t = text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const t = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     if (!t) return null;
+    // Preço nunca curto-circuita: é a pergunta nº1 de quem vem do Instagram
+    // e merece a resposta curada (FAQ), não um atalho de palavra-chave.
+    if (/(preco|valor|quanto custa|custa|mensalidade|plano|matricula|taxa)/.test(t)) return null;
+    // Atalho só vale pra mensagem curta e de intenção única. Numa frase longa
+    // ("vi voces no instagram, quanto custa?") o casamento por palavra-chave
+    // responderia a coisa errada.
+    if (t.split(/\s+/).length > 6) return null;
+    // "como funciona a aula gratis" é pedido de explicação, não de agendamento:
+    // deixa passar pra FAQ, que explica e só então manda clicar no botão.
+    if (/\b(como|o que|quanto|qual|quais|por que|funciona)\b/.test(t)) return null;
+
     if (/^(oi|ola|salve|opa|eai|e ai|bom dia|boa tarde|boa noite|hey|hi|hello)[\s.!?]*$/.test(t)) {
       return 'Salve! Manda sua dúvida aí — sobre treinos, horários, aula grátis, o que precisar.';
     }
-    if (/\b(agendar?|marcar?|aula gratis|aula experimental|primeira aula|quero treinar|quero comecar)\b/.test(t)) {
+    if (/\b(agendar|agendamento|marcar|quero treinar|quero comecar|quero fazer)\b/.test(t)) {
       return 'Pra agendar sua aula experimental grátis, clica no botão "Aula Grátis" aqui em cima do chat. É 1 minutinho.';
     }
-    if (/\b(whatsapp|whats|zap|telefone|contato|numero do whats)\b/.test(t)) {
+    if (/\b(whatsapp|whats|zap|telefone|contato)\b/.test(t)) {
       return 'WhatsApp da academia: (71) 99240-3473. Pode chamar a qualquer hora.';
     }
     if (/\b(insta|instagram)\b/.test(t)) {
-      return 'No Instagram: @imperialjiujitsu.';
+      return 'No Instagram: @imperialjiujitsu — treino, campeonato e a rotina da equipe.';
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------------
+  // Base de respostas curadas. As perguntas sugeridas no chat (e as
+  // variações mais comuns de quem chega pelo Instagram) são respondidas
+  // aqui, sem depender do modelo — se a GROQ_API_KEY cair ou não estiver
+  // configurada, o lead continua sendo atendido em vez de ver "deu ruim
+  // na conexão" logo na primeira pergunta.
+  //
+  // Regra de ouro: só entra aqui o que o site afirma. Preço, endereço de
+  // rua, duração da aula e idade mínima NÃO estão publicados — essas caem
+  // no WhatsApp em vez de virar informação inventada.
+  const WHATS = '(71) 99240-3473';
+  const FAQ = [
+    {
+      k: 'kimono',
+      re: /\b(kimono|quimono|roupa|uniforme|levar|levo|vestir|calcado|chinelo|preciso (comprar|ter|de))\b/,
+      a: 'Não precisa comprar nada pra começar. Na aula experimental a gente empresta kimono. Leva só roupa pra treinar por baixo (shorts e camiseta), uma garrafa de água e chinelo pra andar fora do tatame. Treino de No-Gi é sem kimono mesmo — shorts e rashguard resolvem.'
+    },
+    {
+      k: 'criancas',
+      re: /\b(crianca|criancas|filho|filha|kids|infantil|juvenil|adolescente|teen|menor de idade|meu moleque)\b/,
+      a: 'Tem sim: a turma Juvenil (kids e teens) treina Terça e Quinta às 17h, no tatame infantil. É a mesma metodologia dos adultos adaptada pra idade — disciplina, respeito e confiança antes de qualquer técnica. A primeira aula da criança também é grátis. Pra confirmar a faixa etária certinha do seu filho, chama no WhatsApp ' + WHATS + '.'
+    },
+    {
+      k: 'gi-nogi',
+      re: /\b(gi e no.?gi|no.?gi|diferenca entre gi|com kimono e sem|gi ou no.?gi|sem kimono)\b/,
+      a: 'Gi é com kimono: você usa a gola, a manga e a calça pra controlar e finalizar, o jogo fica mais técnico e mais lento. No-Gi é sem kimono, com rashguard e shorts: sem pegada no tecido tudo fica mais rápido e escorregadio, e a pegada vai no corpo. Aqui a gente treina os dois — o ideal é experimentar cada um antes de escolher seu favorito.'
+    },
+    {
+      k: 'preco',
+      re: /\b(preco|precos|valor|valores|quanto custa|custa|mensalidade|plano|planos|matricula|taxa|pagamento|caro|barato)\b/,
+      a: 'Valores de plano e matrícula eu prefiro não chutar — quem passa isso certinho é a recepção, no WhatsApp ' + WHATS + '. O que eu garanto: a aula experimental é 100% grátis, sem cartão e sem compromisso. Muita gente prefere sentir o tatame antes de falar de preço.'
+    },
+    {
+      k: 'aula-experimental',
+      re: /\b(aula (experimental|gratis|gratuita|teste)|experimental|primeira aula|aula free|testar|conhecer a academia|agendar|marcar|quero treinar|quero comecar)\b/,
+      a: 'Sua primeira aula é grátis e sem compromisso: não tem matrícula, taxa nem cartão. Se você não tiver kimono a gente empresta, e quem conduz é faixa-preta do início ao fim. No final rola uma conversa rápida sobre seu próximo passo, sem pressão nenhuma. Pra marcar, clica no botão "AULA GRÁTIS" aqui em cima do chat.'
+    },
+    {
+      k: 'iniciante-horario',
+      re: /\b(nunca treinei|iniciante|comecando|primeira vez|novato|melhor horario|que horario|qual horario|horario pra quem|horarios)\b/,
+      a: 'Pra quem nunca treinou, o 19:30h costuma ser o melhor: é a turma mais cheia, então tem sempre alguém do seu nível pra treinar junto. Roda Gi na Seg, Ter, Qua e Sex, e No-Gi na Qui. Se sua noite é corrida, o 12h também recebe iniciante numa boa. Em qualquer um deles o professor te separa com quem tem paciência de ensinar.'
+    },
+    {
+      k: 'condicionamento',
+      re: /\b(fora de forma|sedentario|gordo|acima do peso|sem condicionamento|velho|idade|nao aguento|lesao|joelho|coluna|ombro|machucado|cirurgia)\b/,
+      a: 'Ninguém chega pronto — chega pra ficar. A intensidade é calibrada pra quem entrou hoje, e a ideia é você sair cansado, não quebrado. Tem gente de todas as idades e níveis no mesmo tatame. Se você tem lesão ou restrição médica, avisa antes que o professor adapta o treino: manda no WhatsApp ' + WHATS + ' que a gente já se organiza.'
+    },
+    {
+      k: 'mulheres',
+      re: /\b(mulher|mulheres|feminino|garota|menina|elas treinam|minha esposa|namorada)\b/,
+      a: 'Treinam sim, na mesma turma. A Imperial tem mulheres do iniciante ao time de competição — dá pra ver na foto da equipe aqui do site. Quem chega nova é acolhida pelo grupo, não deixada num canto: isso é literalmente um dos nossos quatro pilares.'
+    },
+    {
+      k: 'competicao',
+      re: /\b(compet\w*|campeonato|torneio|podio|medalha)\b/,
+      a: 'Tem equipe de competição estruturada, e a galera volta com medalha — dá uma olhada na seção "Pódio Imperial" aqui do site. Mas competir é escolha sua: a maioria treina pela técnica, pelo condicionamento e pela cabeça, sem nunca pisar num campeonato.'
+    },
+    {
+      k: 'faixa',
+      re: /\b(faixa|graduacao|graduar|azul|roxa|marrom|preta|evoluir|quanto tempo pra)\b/,
+      a: 'A graduação segue um currículo estruturado por faixa: cada movimento é destrinchado, drillado e refinado até virar reflexo, e a faixa vem quando o jogo acompanha. Não tem prazo fixo — depende de frequência e evolução. Quem conduz o treino aqui é faixa-preta.'
+    },
+    {
+      k: 'endereco',
+      re: /\b(onde (fica|e|voces|estao)|endereco|localizacao|como chego|chegar|bairro|rua|estacionamento|mapa|perto de)\b/,
+      a: 'A academia fica em Salvador, Bahia. O ponto exato está no Google Maps — tem o botão "Ver no Google Maps" na seção "Onde te esperamos" aqui do site, com o mapa embutido. Tem estacionamento próximo e o tatame é climatizado. Se quiser a referência do bairro na mão, chama no WhatsApp ' + WHATS + '.'
+    },
+    {
+      k: 'funcionamento',
+      re: /\b(funcionamento|aberto|abre|fecha|sabado|domingo|fim de semana|feriado|que horas abre)\b/,
+      a: 'A academia funciona de Segunda a Sexta, das 08h às 21h. Sábado é sob agendamento. As turmas rodam em quatro janelas: 08h, 12h, 17h (juvenil) e 19:30h.'
+    },
+    {
+      k: 'contato',
+      re: /\b(whatsapp|whats|zap|telefone|contato|instagram|insta|fal(ar|o|am)\b|atendente|humano|numero)\b/,
+      a: 'WhatsApp da academia: ' + WHATS + ' — pode chamar a qualquer hora, tem gente de verdade do outro lado. No Instagram a gente é @imperialjiujitsu: treino, campeonato e a rotina da equipe.'
+    },
+    {
+      k: 'metodologia',
+      re: /\b(metodologia|metodo|4 pilares|quatro pilares|como e o treino|como sao as aulas|estrutura da aula|como funciona o treino)\b/,
+      a: 'O treino é montado sobre quatro pilares: Técnica (sistemas modernos de guarda, passagem e finalização), Condicionamento (força funcional, mobilidade e gás), Mentalidade (disciplina e calma sob pressão) e Comunidade (todo mundo no mesmo tatame). Numa única aula você passa por todos eles — inclusive na experimental.'
+    }
+  ];
+
+  function faqAnswer(text) {
+    const t = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    if (!t) return null;
+    for (const item of FAQ) {
+      if (item.re.test(t)) return item.a;
     }
     return null;
   }
@@ -3360,6 +4021,9 @@ TOM:
   }
 
   /* ===== Booking flow ===== */
+  function resetPlaceholder() {
+    chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
+  }
   function removeFlowControls() {
     const c = document.getElementById('chatFlowControls'); if (c) c.remove();
     const ch = document.querySelector('.chat-chips:last-of-type'); // active chips
@@ -3524,7 +4188,7 @@ TOM:
           // INSERT no Supabase (fire-and-forget, UX otimista)
           addSupabaseRoster(f.data.day, f.data.time, f.data.type, {
             name: f.data.name, belt: f.data.belt
-          }).catch(function(err) { console.error('[chat-trial] supabase:', err); });
+          }).catch(function() { /* segue pro WhatsApp; o registro é o próprio contato */ });
           const msg = 'Olá! Quero agendar minha aula experimental no Imperial Jiu Jitsu.%0A%0A'
             + '*Nome:* ' + encodeURIComponent(f.data.name) + '%0A'
             + '*WhatsApp:* ' + encodeURIComponent(f.data.phone) + '%0A'
@@ -3548,7 +4212,7 @@ TOM:
         removeFlowControls();
         const slots = CHAT_SCHEDULE[choice];
         const labels = slots.map(function(s){ return s.t + '  ·  ' + TYPE_LABEL[s.k]; });
-        renderMessage('ai', DAY_FULL[choice] + ' demorou. Qual horário?');
+        renderMessage('ai', DAY_FULL[choice] + ', fechado. Qual horário?');
         renderChips(labels, function(_, idx) {
           const slot = slots[idx];
           f.data.time = slot.t;
@@ -3574,28 +4238,52 @@ TOM:
           ['Nome', f.data.name],
           ['Faixa', formatBelt(f.data.belt, f.data.type)]
         ], function() {
-          // INSERT no Supabase (fire-and-forget, UX otimista)
-          addSupabaseRoster(f.data.day, f.data.time, f.data.type, {
-            name: f.data.name, belt: f.data.belt
-          }).catch(function(err) { console.error('[chat-session] supabase:', err); });
-          const firstName = f.data.name.split(/\s+/)[0];
-          renderMessage('ai', 'Presença confirmada, ' + firstName + '. Você está no roster da ' + DAY_FULL[f.data.day] + ' às ' + f.data.time + '. Boas mãos no tatame.');
+          // Só diz "confirmado" depois que o INSERT voltou OK. Se falhar,
+          // manda pro WhatsApp em vez de dar sucesso falso e perder o lead.
+          const d = f.data;
+          const firstName = d.name.split(/\s+/)[0];
           bookingFlow = null;
           setQuickActive(null);
           chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
-        }, { btnLabel: 'Adicionar no roster →', doneLabel: '✓ Você está no roster' });
+          addSupabaseRoster(d.day, d.time, d.type, { name: d.name, belt: d.belt })
+            .then(function() {
+              renderMessage('ai', 'Presença confirmada, ' + firstName + '. Você está no roster da ' + DAY_FULL[d.day] + ' às ' + d.time + '. Boas mãos no tatame.');
+            })
+            .catch(function() {
+              console.warn('[chat] não foi possível confirmar a presença agora.');
+              const msg = 'Oi! Quero confirmar presença no treino de ' + DAY_FULL[d.day] + ' às ' + d.time + ' (' + TYPE_LABEL[d.type] + '). Meu nome: ' + d.name + '.';
+              const wa = 'https://api.whatsapp.com/send?phone=5571992403473&text=' + encodeURIComponent(msg);
+              renderMessage('ai', firstName + ', não consegui registrar sua presença automaticamente — sua vaga ainda NÃO está garantida. Confirma no WhatsApp que a gente registra na hora: ' + wa);
+            });
+        }, { btnLabel: 'Adicionar no roster →', doneLabel: '→ Enviando confirmação' });
       }
     }
+  }
+
+  // Mesmo formato aceito por /api/presenca: 2-80 chars, sem dígitos nem < > { }.
+  var NOME_RE = /^[A-Za-zÀ-ÿ' .-]{2,80}$/;
+  function validaNome(v) {
+    const n = (v || '').trim().replace(/\s+/g, ' ');
+    return NOME_RE.test(n) ? n : null;
   }
 
   function handleFlowText(text) {
     if (!bookingFlow) return false;
     const f = bookingFlow;
+    const handles =
+      (f.mode === 'trial' && (f.step === 'name' || f.step === 'phone')) ||
+      (f.mode === 'session' && f.step === 'name');
+    if (!handles) return false;
     renderMessage('user', text);
 
     if (f.mode === 'trial') {
       if (f.step === 'name') {
-        f.data.name = text;
+        const nomeOk = validaNome(text);
+        if (!nomeOk) {
+          renderMessage('ai', 'Preciso do seu nome de verdade pra registrar — só letras, entre 2 e 80 caracteres.');
+          return true;
+        }
+        f.data.name = nomeOk;
         f.step = 'phone';
         removeFlowControls();
         chatText.placeholder = 'Digite seu WhatsApp com DDD...';
@@ -3615,7 +4303,12 @@ TOM:
       }
     } else if (f.mode === 'session') {
       if (f.step === 'name') {
-        f.data.name = text;
+        const nomeOk = validaNome(text);
+        if (!nomeOk) {
+          renderMessage('ai', 'Preciso do seu nome de verdade pra registrar — só letras, entre 2 e 80 caracteres.');
+          return true;
+        }
+        f.data.name = nomeOk;
         f.step = 'belt';
         removeFlowControls();
         chatText.placeholder = 'Escolha sua faixa acima...';
@@ -3647,6 +4340,15 @@ TOM:
       return;
     }
 
+    // Base curada: responde as perguntas frequentes sem depender do modelo.
+    const faq = faqAnswer(text);
+    if (faq) {
+      renderMessage('ai', faq);
+      chatHistory.push({ role: 'ai', content: faq });
+      chatText.focus();
+      return;
+    }
+
     isLoading = true;
     chatSend.disabled = true;
     const typingNode = renderMessage('ai', '', { typing: true });
@@ -3666,8 +4368,8 @@ TOM:
       chatHistory.push({ role: 'ai', content: cleaned });
     } catch (err) {
       typingNode.remove();
-      renderMessage('ai', 'Deu ruím aqui na conexão. Chama no WhatsApp (71) 99240-3473 que a gente te responde direto.');
-      console.error(err);
+      renderMessage('ai', 'Não consegui puxar essa resposta agora. Chama no WhatsApp (71) 99240-3473 que a gente te responde direto — ou pergunta sobre aula grátis, horários, kimono, turma infantil ou Gi/No-Gi que eu respondo na hora.');
+      console.warn('[chat] resposta indisponível no momento.');
     } finally {
       isLoading = false;
       chatSend.disabled = false;
@@ -3727,7 +4429,7 @@ TOM:
     '01': {
       tag: 'Pilar 01',
       titleHtml: 'Técnica que <span class="accent">vence</span>.',
-      lead: 'Sistemas modernos de jiu jitsu testados em alto nível: passagem, retenção de guarda e finalizações de alta porcentagem. Cada movimento é destrinchado, drillado e refinado até virar reflexo.',
+      lead: 'Você não vai copiar posição no escuro. Cada movimento é destrinchado, drillado e refinado até virar reflexo — sistemas modernos de passagem, retenção de guarda e finalização, testados em alto nível. Na aula grátis você já leva o primeiro pra casa.',
       bullets: [
         'Currículo estruturado por faixa',
         'Drills focados em timing e retenção',
@@ -3738,7 +4440,7 @@ TOM:
     '02': {
       tag: 'Pilar 02',
       titleHtml: 'Gás de <span class="accent">luta</span>.',
-      lead: 'Preparação física específica para jiu jitsu. Força funcional, mobilidade e cardio que aguentam 10 minutos de luta sem desmontar. Quem está condicionado dita o ritmo.',
+      lead: 'Preparação física feita pro jiu jitsu, não pra academia: força funcional, mobilidade e gás pra aguentar 10 minutos de luta sem desmontar. Se você está começando do zero, o professor calibra a intensidade — você sai cansado, não quebrado.',
       bullets: [
         'Força funcional grappling-specific',
         'Mobilidade de quadril e ombros',
@@ -3749,7 +4451,7 @@ TOM:
     '03': {
       tag: 'Pilar 03',
       titleHtml: 'Cabeça <span class="accent">forte</span>.',
-      lead: 'O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo. Cabeça forte é vantagem em qualquer luta.',
+      lead: 'O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo. É o pilar que os alunos dizem sentir primeiro fora daqui — no trabalho, em casa, no trânsito.',
       bullets: [
         'Disciplina diária e ritual de treino',
         'Foco e leitura sob pressão',
@@ -3760,7 +4462,7 @@ TOM:
     '04': {
       tag: 'Pilar 04',
       titleHtml: 'Família <span class="accent">Imperial</span>.',
-      lead: 'Família, não academia. Crianças, iniciantes e competidores no mesmo tatame, respeitando o jogo e construindo um time forte. Aluno Imperial não treina sozinho — treina com a tribo.',
+      lead: 'Família, não academia. Crianças, iniciantes e competidores no mesmo tatame, respeitando o jogo e construindo um time forte. Você chega sem conhecer ninguém e sai com um grupo esperando você na próxima aula.',
       bullets: [
         'Crianças, adultos e competidores juntos',
         'Eventos sociais e seminários',
@@ -3794,6 +4496,7 @@ TOM:
     methodModal.querySelectorAll('.method-photo .slot').forEach(function(s) {
       s.classList.toggle('active', s.dataset.slot === key);
     });
+    if (window.pillarVideos) window.pillarVideos.show(key);
     // toggle nav pills
     methodModal.querySelectorAll('[data-method-nav]').forEach(function(p) {
       p.classList.toggle('active', p.dataset.methodNav === key);
@@ -3807,6 +4510,7 @@ TOM:
     document.body.style.overflow = 'hidden';
   }
   function closeMethod() {
+    if (window.pillarVideos) window.pillarVideos.stop();
     methodModal.classList.remove('open');
     methodModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -3836,20 +4540,6 @@ TOM:
   });
 
   /* --------- Booking modal --------- */
-  const ROSTER_ADULT = [
-    ['Lucas C.', 'Faixa azul'], ['Pedro M.', 'Faixa preta'], ['Marcelo R.', 'Faixa roxa'],
-    ['Bruno A.', 'Faixa marrom'], ['Tiago O.', 'Faixa azul'], ['Diego F.', 'Faixa azul'],
-    ['Mateus L.', 'Faixa branca'], ['Felipe G.', 'Faixa roxa'], ['Vini D.', 'Faixa azul'],
-    ['Gustavo H.', 'Faixa marrom'], ['Camila V.', 'Faixa preta'], ['Rafa T.', 'Faixa azul'],
-    ['Ana B.', 'Faixa branca'], ['Igor S.', 'Faixa roxa'], ['Caio J.', 'Faixa azul'],
-    ['André P.', 'Faixa preta'], ['Larissa M.', 'Faixa azul'], ['Bianca N.', 'Faixa roxa']
-  ];
-  const ROSTER_KIDS = [
-    ['Bento A.', 'Cinza/Branca'], ['Maitê F.', 'Amarela/Branca'], ['Davi L.', 'Laranja'],
-    ['Heloísa M.', 'Cinza'], ['Arthur B.', 'Amarela'], ['Cecília R.', 'Laranja/Branca'],
-    ['Théo V.', 'Branca'], ['Lara P.', 'Cinza/Preta'], ['Miguel D.', 'Amarela'],
-    ['Sophia C.', 'Laranja']
-  ];
   const ADULT_BELTS = ['Branca', 'Azul', 'Roxa', 'Marrom', 'Preta'];
   const KIDS_BELTS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde'];
 
@@ -3860,12 +4550,22 @@ TOM:
     return type === 'juvenil' ? belt : 'Faixa ' + belt.toLowerCase();
   }
   /* ---------- Supabase roster (substitui localStorage) ---------- */
+  // ── Configuração do Supabase (leitura do roster) ──────────────────────
+  // Troque estes dois valores pelos do SEU projeto: Supabase → Project
+  // Settings → API. A chave `anon` é pública por design (RLS é quem
+  // protege) — pode ficar aqui. A `service_role` NUNCA entra neste arquivo:
+  // ela vive só como env var no servidor, usada por /api/presenca.
+  //
+  // Enquanto estiver em branco, o site funciona normalmente: a lista de
+  // confirmados aparece vazia e a confirmação cai no WhatsApp.
   const SUPA_URL = 'https://hemventterwovmirfohx.supabase.co';
   const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlbXZlbnR0ZXJ3b3ZtaXJmb2h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMzgyODUsImV4cCI6MjA5NDYxNDI4NX0.9kuTMBliJi4Fy3rdemXbAZRq4qkQAF7N9clU8Nh-XpU';
+  const SUPA_ON = Boolean(SUPA_URL && SUPA_ANON);
   let _supa = null;
   function supa() {
+    if (!SUPA_ON) return null;
     if (_supa) return _supa;
-    if (!window.supabase) { console.warn('[supabase] SDK não carregada'); return null; }
+    if (!window.supabase) return null;
     _supa = window.supabase.createClient(SUPA_URL, SUPA_ANON);
     return _supa;
   }
@@ -3894,7 +4594,7 @@ TOM:
       .eq('horario', time)
       .eq('data_treino', meetingDateFor(day))
       .order('confirmado_em', { ascending: true });
-    if (error) { console.warn('[supabase] roster fetch:', error.message); return []; }
+    if (error) return [];
     return (data || []).map(function(r) {
       return { name: r.nome, belt: '', t: new Date(r.confirmado_em).getTime() };
     });
@@ -3913,38 +4613,22 @@ TOM:
       })
     });
     if (!r.ok) {
-      const detail = await r.text().catch(function(){return '';});
-      throw new Error('Insert failed: ' + detail.slice(0, 200));
+      // O corpo pode citar env vars / stack do backend — nunca vai pro cliente.
+      const e = new Error('presenca_insert_failed');
+      e.status = r.status;
+      throw e;
     }
     return r.json();
   }
 
-  function hashStr(s) {
-    let h = 0;
-    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-    return Math.abs(h);
-  }
+  // O roster mostra SÓ quem confirmou de verdade. Nada de nomes de exemplo
+  // preenchendo a lista: uma lista vazia é informação honesta, uma lista
+  // com alunos inventados é prova social falsa.
   async function rosterFor(day, time, type) {
-    const pool = type === 'juvenil' ? ROSTER_KIDS : ROSTER_ADULT;
-    const key = day + '-' + time + '-' + type;
-    let seed = hashStr(key);
-    const total = 3 + (seed % 4);
-    const picks = [];
-    const usedIdx = new Set();
-    for (let i = 0; i < total; i++) {
-      seed = (seed * 1664525 + 1013904223) | 0;
-      let idx = Math.abs(seed) % pool.length;
-      while (usedIdx.has(idx)) idx = (idx + 1) % pool.length;
-      usedIdx.add(idx);
-      picks.push(pool[idx]);
-    }
-    // Prepend entradas REAIS do Supabase (mais recente primeiro)
     const userEntries = await getSupabaseRoster(day, time, type);
-    const userPicks = userEntries.slice().reverse().map(function(u) {
-      // Sem belt persistido no Supabase — só nome
-      return [u.name, type === 'juvenil' ? 'Juvenil' : 'Faixa branca', true];
+    return userEntries.slice().reverse().map(function(u) {
+      return [u.name, u.belt || (type === 'juvenil' ? 'Juvenil' : 'Aluno'), true];
     });
-    return userPicks.concat(picks);
   }
 
   const TYPE_LABEL = { gi: 'Gi', nogi: 'No-Gi', juvenil: 'Juvenil' };
@@ -3987,14 +4671,18 @@ TOM:
   async function renderRoster(day, time, type, newName) {
     const roster = await rosterFor(day, time, type);
     bkCountEl.textContent = roster.length;
+    bkRosterEl.classList.toggle('is-empty', roster.length === 0);
+    if (!roster.length) {
+      bkRosterEl.innerHTML = '<li class="empty">Ninguém confirmou ainda.<b>Seja o primeiro do tatame.</b></li>';
+    } else
     bkRosterEl.innerHTML = roster.map(function(r) {
       const name = r[0], belt = r[1];
       const isNew = newName && name === newName;
       const initials = name.split(/\s+/).map(function(p){return p[0];}).join('').slice(0, 2).toUpperCase();
       return '<li class="' + (isNew ? 'new' : '') + '">'
-        + '<span class="avatar ' + type + '">' + initials + '</span>'
-        + '<span class="name">' + name + '</span>'
-        + '<span class="role">' + belt + '</span></li>';
+        + '<span class="avatar ' + type + '">' + escapeHtml(initials) + '</span>'
+        + '<span class="name">' + escapeHtml(name) + '</span>'
+        + '<span class="role">' + escapeHtml(belt) + '</span></li>';
     }).join('');
     const capacity = type === 'juvenil' ? 16 : 24;
     const remaining = Math.max(0, capacity - roster.length);
@@ -4037,36 +4725,68 @@ TOM:
     if (e.key === 'Escape' && bkModal.classList.contains('open')) closeBooking();
   });
 
-  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+
+  let bkSubmitting = false;
+
+  document.getElementById('bookingForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (!currentBooking) return;
+    if (!currentBooking || bkSubmitting) return;
     const nameEl = document.getElementById('bkNome');
     const beltEl = document.getElementById('bkBelt');
     if (!nameEl || !beltEl) return;
-    const name = nameEl.value.trim();
+
+    const name = validaNome(nameEl.value);
     const belt = beltEl.value;
-    if (!name || !belt) return;
+    if (!name) {
+      nameEl.setCustomValidity('Use só letras — entre 2 e 80 caracteres.');
+      nameEl.reportValidity();
+      return;
+    }
+    nameEl.setCustomValidity('');
+    if (!belt) return;
 
     const day = currentBooking.day, time = currentBooking.time, type = currentBooking.type;
-
-    // INSERT no Supabase via /api/presenca, depois re-render
-    addSupabaseRoster(day, time, type, { name: name, belt: belt })
-      .then(function() { return renderRoster(day, time, type, name); })
-      .catch(function(err) {
-        console.error('[booking] supabase insert:', err);
-        renderRoster(day, time, type, name);
-      });
-
-    // Swap form for success state
     const form = document.getElementById('bookingForm');
+    const btn = form.querySelector('button[type="submit"]');
+
+    // Trava de reentrada: sem isso duplo-clique/Enter grava duas vezes.
+    bkSubmitting = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Confirmando...'; }
+
+    let gravou = false;
+    try {
+      await addSupabaseRoster(day, time, type, { name: name, belt: belt });
+      gravou = true;
+    } catch (err) {
+      // Sem detalhe técnico no console do visitante.
+      console.warn('[booking] não foi possível confirmar a presença agora.');
+    }
+
+    try { await renderRoster(day, time, type, gravou ? name : undefined); } catch (_) {}
+
     const firstName = name.split(/\s+/)[0];
-    form.innerHTML = '<div class="booking-success">'
-      + '<div class="check">✓</div>'
-      + '<h4>Presença confirmada</h4>'
-      + '<p>Você está no roster da ' + DAY_FULL[day] + ' · ' + time + ' · ' + TYPE_LABEL[type] + '. Boas mãos, ' + firstName + '. Te espero no tatame.</p>'
-      + '<button type="button" class="btn btn-primary" id="bkSuccessClose">Fechar <span class="arrow"></span></button>'
-      + '</div>';
-    document.getElementById('bkSuccessClose').addEventListener('click', closeBooking);
+    if (gravou) {
+      form.innerHTML = '<div class="booking-success">'
+        + '<div class="check">✓</div>'
+        + '<h4>Presença confirmada</h4>'
+        + '<p>Você está no roster da ' + escapeHtml(DAY_FULL[day]) + ' · ' + escapeHtml(time) + ' · ' + escapeHtml(TYPE_LABEL[type]) + '. Boas mãos, ' + escapeHtml(firstName) + '. Te espero no tatame.</p>'
+        + '<button type="button" class="btn btn-primary" id="bkSuccessClose">Fechar <span class="arrow"></span></button>'
+        + '</div>';
+    } else {
+      // Estado real: não gravou. Manda pro WhatsApp em vez de mentir.
+      const msg = 'Oi! Quero confirmar presença no treino de ' + DAY_FULL[day] + ' às ' + time + ' (' + TYPE_LABEL[type] + '). Meu nome: ' + name + ' (' + belt + ').';
+      const wa = 'https://api.whatsapp.com/send?phone=5571992403473&text=' + encodeURIComponent(msg);
+      form.innerHTML = '<div class="booking-success is-fallback">'
+        + '<div class="check">!</div>'
+        + '<h4>Não consegui confirmar automaticamente</h4>'
+        + '<p>Sua vaga <b>ainda não está garantida</b>. Manda a confirmação no WhatsApp que a gente registra na hora — a mensagem já vai pronta.</p>'
+        + '<a class="btn btn-primary" href="' + wa + '" target="_blank" rel="noopener">Confirmar no WhatsApp <span class="arrow"></span></a>'
+        + '<button type="button" class="btn btn-secondary" id="bkSuccessClose">Fechar</button>'
+        + '</div>';
+    }
+    const closeBtn = document.getElementById('bkSuccessClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeBooking);
+    bkSubmitting = false;
   });
 
   /* Attach click handlers to grid cells */
