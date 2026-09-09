@@ -3106,6 +3106,51 @@
   }
   .plan .btn { margin-top: auto; justify-content: center; }
 
+  .plans-base {
+    margin-bottom: 26px;
+    padding: 26px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-left: 3px solid var(--red);
+  }
+  .plans-base h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .plans-base ul {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 10px;
+  }
+  .plans-base li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.86);
+  }
+  .plans-base li::before {
+    content: '';
+    position: absolute; left: 0; top: 8px;
+    width: 6px; height: 6px; background: var(--red);
+  }
+  .plans-step {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .plan-extras-label {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.55);
+  }
   .plan-kids-wrap { margin-top: 16px; }
   .plan-kids {
     display: grid;
@@ -3122,6 +3167,8 @@
     color: var(--gray-400);
   }
   @media (min-width: 960px) {
+    .plans-base { padding: 30px 34px; }
+    .plans-base ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
     .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .plan.is-featured { order: 0; transform: translateY(-8px); }
     .plan-kids { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; }
@@ -3536,6 +3583,598 @@
     .location-map { min-height: 240px; }
     .insta-featured { gap: 22px; }
   }
+
+  /* ============================================================
+     FASE 5 — fluxo vertical (trafego vindo do Instagram)
+     Regra: o celular e o layout principal, nao a excecao. Cada bloco
+     ocupa a largura toda, empilha na vertical e termina numa acao.
+     ============================================================ */
+
+  /* --- 5.0 · ritmo vertical -------------------------------------
+     No feed a pessoa rola rapido. Respiro grande entre secoes (pra
+     separar as ideias) e respiro pequeno dentro delas (pra nao
+     estourar a altura da pagina). */
+  @media (max-width: 759px) {
+    .section-pad { padding-top: 72px; padding-bottom: 72px; }
+    .section-head { margin-bottom: 40px; padding-bottom: 20px; gap: 18px; }
+    .section-head h2 { font-size: clamp(34px, 10.5vw, 48px); line-height: 0.94; }
+    .section-head .lead { max-width: none; font-size: 16px; line-height: 1.65; }
+    .section-head .index { margin-bottom: 12px; }
+
+    /* Corpo de texto legivel de braco estendido. 15px some no sol. */
+    body { font-size: 17px; }
+
+    /* Todo CTA principal vira barra cheia — alvo de polegar. */
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    .hero-ctas { display: grid; gap: 12px; width: 100%; }
+  }
+
+  /* --- 5.1 · hero com video de fundo ----------------------------
+     Quem clica no link do Instagram espera continuar vendo video.
+     O video entra atras da copy; o poster segura o primeiro frame
+     enquanto carrega e cobre quem tem economia de dados ligada. */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+    z-index: 0;
+    /* Menos lavagem que o overlay antigo: a imagem aparece. */
+    filter: grayscale(0.2) contrast(1.05) brightness(0.72);
+    pointer-events: none;
+  }
+  /* O veu do hero fica so onde o texto pisa, nao na tela inteira. */
+  .hero:has(.hero-video)::before {
+    background:
+      linear-gradient(180deg, rgba(15,15,17,0.72) 0%, rgba(15,15,17,0.26) 42%, rgba(15,15,17,0.90) 100%),
+      radial-gradient(ellipse 60% 50% at 50% 30%, rgba(165,28,32,0.16), transparent 70%);
+  }
+  .hero::before, .hero::after, .hero-watermark { z-index: 1; }
+  .hero-inner, .hero-scroll { z-index: 3; }
+  /* Com video atras, a marca dagua so suja a imagem. */
+  .hero:has(.hero-video) .hero-watermark { display: none; }
+
+  @media (max-width: 759px) {
+    /* Tela cheia de verdade, inclusive com a barra do navegador. */
+    .hero { min-height: 100svh; padding: 108px 0 40px; align-items: flex-end; }
+    .hero-inner { gap: 32px; }
+    .hero h1 { font-size: clamp(46px, 13vw, 68px); }
+    .hero-sub { font-size: 16px; line-height: 1.6; max-width: 34ch; }
+    /* O logo grande empurrava o CTA pra fora da primeira tela. */
+    .hero-logo { display: none; }
+    .hero-meta { margin-bottom: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video { display: none; }
+  }
+
+  /* --- 5.2 · videos maiores e mais visiveis ---------------------
+     Antes: card com corte 4/5, cinza a 35% e um degrade preto por
+     cima. No celular isso virava uma tarja escura. Agora o video e
+     retrato cheio, com cor, e o escurecimento so no rodape do card. */
+  .method-card .card-photo::after {
+    background: linear-gradient(to top, rgba(0,0,0,0.42), transparent 34%);
+  }
+  /* A FASE 4 tinha virado os pilares num carrossel horizontal pra
+     encurtar a pagina. Isso conflita com o fluxo vertical pedido: no
+     carrossel 3 dos 4 pilares ficam escondidos atras de um gesto que
+     quase ninguem faz. Volta a empilhar — o custo de altura vem de
+     volta em parte, e por isso o card fica mais enxuto que o original. */
+  @media (max-width: 759px) {
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow-x: visible;
+      gap: 0;
+      padding-inline: 0;
+      margin-inline: 0;
+      border-top: 1px solid var(--gray-200);
+    }
+    .method-card {
+      flex: none;
+      border: 0;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 0 36px;
+    }
+    .method-dots { display: none; }
+
+    .method-card .card-photo {
+      aspect-ratio: 4 / 5;
+      max-height: min(52svh, 470px);
+      margin-left: calc(var(--pad-x) * -1);
+      margin-right: calc(var(--pad-x) * -1);
+      margin-bottom: 22px;
+    }
+    .method-card h3 { margin-top: 4px; }
+    /* Sem filtro cinza: a foto do treino e o argumento de venda. */
+    .method-card .card-photo img,
+    .method-card .card-photo video,
+    .method-card .card-photo image-slot { filter: none; }
+    .method-card .card-photo::after {
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent 42%);
+    }
+    /* Botao de som maior — 38px e alvo apertado pra polegar. */
+    .card-photo .sound-toggle { width: 46px; height: 46px; right: 16px; bottom: 16px; }
+  }
+
+  /* --- 5.3 · secao TREINO FEMININO ------------------------------ */
+  .fem {
+    position: relative;
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: clamp(72px, 12vw, 130px) 0;
+    overflow: clip;
+  }
+  .fem::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 20% 0%, rgba(165,28,32,0.20), transparent 65%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, rgba(165,28,32,0.10), transparent 60%);
+    pointer-events: none;
+  }
+  .fem .container { position: relative; z-index: 2; }
+
+  .fem-head { max-width: 640px; }
+  .fem-head h2 {
+    margin: 18px 0 0;
+    font-size: clamp(40px, 11vw, 88px);
+    line-height: 0.92;
+    color: var(--white);
+  }
+  .fem-head h2 .accent { color: var(--red-bright); }
+  .fem-lead {
+    margin: 22px 0 0;
+    max-width: 46ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.68);
+  }
+
+  /* Galeria: uma foto grande em retrato + duas menores embaixo.
+     Empilha na vertical no celular, vira 2 colunas a partir de 760px. */
+  .fem-shots {
+    display: grid;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .fem-shots-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fem-shot {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(165,28,32,0.18) 0%, rgba(255,255,255,0.03) 60%),
+      repeating-linear-gradient(0deg, transparent 0 23px, rgba(255,255,255,0.03) 23px 24px);
+    aspect-ratio: 1;
+  }
+  .fem-shot--lead { aspect-ratio: 4 / 5; }
+  .fem-shot img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .fem-shot:hover img { transform: scale(1.04); }
+  /* Enquanto a foto nao chega, o quadro fica como moldura vazia e
+     avisa qual arquivo falta — sem icone de imagem quebrada. */
+  .fem-shot.is-empty img { display: none; }
+  .fem-shot.is-empty::after {
+    content: 'foto';
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+    border: 1px dashed rgba(255,255,255,0.12);
+  }
+  .fem-shot figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 40px 20px 18px;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  }
+  .fem-shot.is-empty figcaption { display: none; }
+
+  .fem-points {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.10);
+  }
+  .fem-points li {
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .fem-points .n {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--red-bright);
+  }
+  .fem-points h3 {
+    margin: 10px 0 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+  .fem-points p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.62);
+  }
+
+  .fem-cta {
+    margin-top: 36px;
+    display: grid;
+    gap: 16px;
+    align-items: center;
+  }
+  .fem-cta p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .fem-cta p b { color: var(--white); }
+
+  @media (min-width: 760px) {
+    .fem-shots {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+      gap: 16px;
+    }
+    .fem-shots-row { grid-template-columns: 1fr; gap: 16px; }
+    .fem-shot--lead { aspect-ratio: auto; }
+    .fem-points {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 32px;
+      margin-top: 56px;
+    }
+    .fem-points li { border-bottom: none; padding: 28px 0 0; }
+    .fem-cta {
+      grid-template-columns: 1fr auto;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+    .fem-cta .btn-primary { width: auto; }
+  }
+
+  /* --- 5.4 · full-bleed no celular ------------------------------
+     Midia encostada nas bordas parece feed; midia com margem de 20px
+     parece slide de PowerPoint. So a midia sangra, o texto nao. */
+  @media (max-width: 759px) {
+    .fem-shots {
+      margin-left: calc(var(--pad-x) * -1);
+      margin-right: calc(var(--pad-x) * -1);
+      gap: 6px;
+    }
+    .fem-shots-row { gap: 6px; }
+    .fem { padding: 64px 0; }
+    .fem-head h2 { font-size: clamp(38px, 12vw, 56px); }
+    .fem-shots { margin-top: 28px; }
+    .fem-points { margin-top: 28px; }
+    .fem-points li { padding: 20px 0; }
+    .fem-cta .btn-primary { width: 100%; justify-content: center; }
+  }
+
+  /* ============================================================
+     FASE 6 - nenhum botao corta a propria legenda
+     .btn tem overflow:hidden + white-space:nowrap. Num flex apertado
+     ele engolia o texto (RO MINHA AULA GRAT) em vez de quebrar a
+     linha. Agora o botao nao encolhe: quem se adapta e o container.
+     ============================================================ */
+  .btn { flex-shrink: 0; max-width: 100%; }
+  .hero-ctas, .insta-foot, .fem-cta, .guide-cta { flex-wrap: wrap; }
+
+  @media (max-width: 680px) {
+    /* Menos respiro lateral e menos espacamento entre letras: a
+       legenda inteira cabe sem diminuir a area de toque. */
+    .btn { padding: 16px 20px; letter-spacing: 0.12em; }
+    .insta-foot { flex-direction: column; align-items: stretch; gap: 12px; }
+    .insta-foot a, .hero-ctas .btn, .plans .btn, .trial-form .btn { width: 100%; }
+  }
+
+  /* A foto do modal de pilar estava baixa demais pra se enxergar quem
+     esta nela. Sobe a altura e ancora o corte no terco superior, que e
+     onde ficam os rostos. */
+  .method-photo { min-height: 420px; }
+  .method-photo .slot img,
+  .method-photo .slot video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    /* Sem isso a imagem ficava na altura natural e sobrava uma faixa
+       morta com o numero fantasma do pilar embaixo. */
+    object-position: 50% 30%;
+  }
+  @media (max-width: 880px) { .method-photo { min-height: 46svh; } }
+
+  /* Links do rodape tinham 21px de altura: alvo pequeno demais pro
+     polegar. 44px e o minimo recomendado de area de toque. */
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* CTA dos cards de plano cortava a legenda por 4px no desktop. */
+  .plans .btn { width: 100%; padding-left: 20px; padding-right: 20px; }
+
+  /* Os 44px de area de toque nos links do rodape somavam altura demais
+     empilhados. Em duas colunas o polegar continua servido e a pagina
+     nao cresce. */
+  /* O gap de 12px vira parte da area de toque em vez de somar altura:
+     cada link ocupa 44px cheios no lugar de 21px + 12px de respiro. */
+  .footer-col ul { gap: 0; }
+
+  /* ============================================================
+     FASE 6b - capa do guia com volume de livro
+     A capa era um retangulo chapado. Lombada, leve perspectiva e
+     sombra projetada fazem ela ler como objeto, nao como print.
+     ============================================================ */
+  .guia-cover {
+    position: relative;
+    border: none;
+    border-radius: 2px 4px 4px 2px;
+    overflow: visible;
+    transform: perspective(900px) rotateY(-9deg);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.35),
+      0 12px 28px rgba(0,0,0,0.45),
+      0 28px 60px rgba(0,0,0,0.35);
+  }
+  /* Lombada: faixa escura na borda esquerda + fio de luz do papel. */
+  .guia-cover::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 9px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.12) 62%, rgba(0,0,0,0.30));
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* Miolo de paginas na borda direita. */
+  .guia-cover::after {
+    content: "";
+    position: absolute;
+    top: 3px; bottom: 3px; right: -3px;
+    width: 3px;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,0.55) 0 1px, rgba(140,140,140,0.35) 1px 2px);
+    border-radius: 0 2px 2px 0;
+    pointer-events: none;
+  }
+  .guia-cover img { border-radius: 2px 4px 4px 2px; }
+  .guia-cover:hover {
+    transform: perspective(900px) rotateY(-3deg) translateY(-4px);
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.35),
+      0 18px 36px rgba(0,0,0,0.50),
+      0 40px 80px rgba(165,28,32,0.20);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .guia-cover, .guia-cover:hover { transform: none; transition: none; }
+  }
+
+  /* Botao de som do hero: mesmo desenho dos pilares, ancorado acima do
+     conteudo. Sem ele o video de abertura era mudo e sem controle. */
+  /* Canto superior direito, abaixo da nav: em baixo ele colidia com o
+     CTA secundario, com a linha de prova e com o botao do chat. */
+  .hero .sound-toggle {
+    position: absolute;
+    right: 28px;
+    top: 108px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px; height: 48px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  }
+  .hero .sound-toggle:hover { background: rgba(165,28,32,0.85); transform: scale(1.08); }
+  .hero .sound-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hero .sound-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+  .hero .sound-toggle .icon-on { display: none; }
+  .hero .sound-toggle[aria-pressed="true"] .icon-on { display: block; }
+  .hero .sound-toggle[aria-pressed="true"] .icon-off { display: none; }
+  @media (max-width: 759px) {
+    .hero .sound-toggle { right: 18px; top: 94px; width: 44px; height: 44px; }
+  }
+
+  /* ============================================================
+     FASE 6c - card de confirmacao do bot legivel
+     Os rotulos estavam em 9px, 0.18em de tracking e 45% de opacidade:
+     sumiam no fundo escuro. Quem esta conferindo o proprio nome e
+     telefone antes de mandar precisa enxergar o que esta conferindo.
+     ============================================================ */
+  .chat-confirm { padding: 18px; gap: 10px; }
+  .chat-confirm .summary-head {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: rgba(255,255,255,0.62);
+    border-bottom-color: rgba(255,255,255,0.14);
+    padding-bottom: 10px;
+  }
+  .chat-confirm .row {
+    grid-template-columns: 96px 1fr;
+    font-size: 13px;
+    align-items: center;
+  }
+  .chat-confirm .row .key {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.72);
+  }
+  .chat-confirm .row .val { font-size: 13.5px; }
+  /* O aviso de enviado era verde fraco sobre tracejado apagado. */
+  .chat-confirm .done-msg {
+    color: #6ee7a0;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+  }
+  @media (max-width: 420px) {
+    .chat-confirm .row { grid-template-columns: 84px 1fr; gap: 8px; }
+  }
+
+  /* No celular a capa fica sozinha na linha: centralizada respira melhor
+     que encostada na margem esquerda. A perspectiva vira simetrica pra
+     nao puxar o olho pra um lado. */
+  @media (max-width: 759px) {
+    .guia-cta .guia-cover {
+      justify-self: center;
+      margin-left: auto;
+      margin-right: auto;
+      transform: perspective(900px) rotateY(-5deg);
+      transform-origin: center center;
+    }
+  }
+
+  /* ============================================================
+     FASE 7 - links do menu abrem a secao em modal
+     A secao continua existindo na rolagem; o modal so a hospeda
+     enquanto esta aberto.
+     ============================================================ */
+  .sec-modal {
+    position: fixed; inset: 0; z-index: 120;
+    display: none;
+  }
+  .sec-modal.open { display: block; }
+  .sec-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(8,8,9,0.86);
+    backdrop-filter: blur(6px);
+    animation: secFade 0.25s var(--ease-out);
+  }
+  @keyframes secFade { from { opacity: 0; } to { opacity: 1; } }
+  .sec-shell {
+    position: absolute;
+    inset: 24px;
+    max-width: 1180px;
+    margin: 0 auto;
+    background: var(--dark, #0f0f11);
+    border: 1px solid rgba(255,255,255,0.10);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    animation: secUp 0.32s var(--ease-out);
+  }
+  @keyframes secUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .sec-bar {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px 14px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.02);
+  }
+  .sec-title {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+  .sec-close {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 26px; line-height: 1;
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    cursor: pointer;
+    transition: background 0.25s var(--ease-out);
+  }
+  .sec-close:hover { background: var(--red, #a51c20); }
+  .sec-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* O corpo rola sozinho; a pagina atras fica travada. */
+  .sec-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  /* Dentro do modal a secao nao precisa do respiro de pagina inteira,
+     e nada dela pode ficar preso na tela. */
+  .sec-body > section {
+    padding-top: 28px;
+    padding-bottom: 28px;
+    min-height: 0;
+  }
+  .sec-body > section [style*="position: sticky"],
+  .sec-body .sticky-cta { position: static; }
+  /* O espacador segura a altura da pagina enquanto a secao esta fora,
+     senao a rolagem pula quando o modal fecha. */
+  .sec-holder { display: block; }
+
+  @media (max-width: 759px) {
+    .sec-shell { inset: 0; border: none; }
+    .sec-bar { padding: 10px 10px 10px 18px; }
+  }
+
+  /* Entrada da area do aluno. Fica discreta de proposito: o objetivo da
+     landing e converter visitante, nao servir quem ja e aluno. Quem ja
+     treina procura esse link; quem nunca treinou nao pode se distrair dele. */
+  .nav-aluno {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    transition: color 0.2s;
+  }
+  .nav-aluno:hover { color: var(--white); }
+  /* No celular o menu esconde os links de secao, mas esse continua:
+     e o unico jeito de o aluno chegar na area dele pelo topo. */
+  /* No celular os dois links tem que caber ao lado da marca: o CTA
+     vermelho perde respiro lateral e o "Sou aluno" encolhe. Sem isso
+     a barra fica 7px mais larga que a tela. */
+  @media (max-width: 880px) {
+    .nav-links a.nav-aluno {
+      display: inline-flex;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 0;
+      /* 44px e o minimo de area de toque; sem isso o link fica com 41. */
+      min-width: 44px;
+      justify-content: center;
+    }
+    .nav-links { gap: 12px; }
+    .nav-links a.nav-cta { padding-left: 14px; padding-right: 14px; font-size: 11px; letter-spacing: 0.08em; }
+  }
+
+  /* O video do hero e vertical (464x832) e o rosto fica no terco
+     superior do quadro. Numa tela larga o object-fit:cover corta uma
+     faixa horizontal do meio, e a cabeca de quem fala fica de fora.
+     Ancorar o recorte perto do topo devolve o rosto ao enquadramento.
+     Enquanto nao existir um hero.mp4 horizontal, isso e o melhor
+     possivel: ampliar um video de 464px numa tela de 1920 continua
+     custando nitidez, e nenhum CSS inventa pixel. */
+  @media (min-width: 960px) {
+    .hero-video { object-position: 50% 16%; }
+  }
+  @media (min-width: 1600px) {
+    .hero-video { object-position: 50% 12%; }
+  }
+
 </style>
 </head>
 <body>
@@ -3556,8 +4195,10 @@
       <a href="#pra-quem">Pra quem é</a>
       <a href="#metodologia">Método</a>
       <a href="#alunos">Alunos</a>
+      <a href="#feminino">Feminino</a>
       <a href="#horarios">Horários</a>
       <a href="#planos">Planos</a>
+      <a href="/alunos" class="nav-aluno">Sou aluno</a>
       <a href="#aula" class="nav-cta" data-origem="nav">Aula Grátis</a>
     </div>
   </div>
@@ -3565,6 +4206,11 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" data-screen-label="01 Hero">
+  <video class="hero-video" muted loop autoplay playsinline preload="metadata"
+         poster="assets/metodo-03-mentalidade-hq.jpg" aria-hidden="true" tabindex="-1">
+    <source src="assets/hero.mp4" type="video/mp4" />
+    <source src="assets/metodo-03-mentalidade.mp4" type="video/mp4" />
+  </video>
   <div class="hero-watermark" aria-hidden="true">
     <span class="glyph">I</span>
   </div>
@@ -3581,7 +4227,7 @@
       </h1>
       <p class="hero-sub">
         Você viu a gente no Instagram. Agora vem sentir na pele.
-        Sua primeira aula na Imperial é grátis — sem kimono, sem experiência,
+        Sua primeira aula na Imperial é grátis. Sem kimono, sem experiência e
         sem compromisso. Só você e o tatame.
       </p>
       <div class="hero-ctas">
@@ -3638,7 +4284,7 @@
       <article class="who-card" data-turma="Adulto">
         <div class="eyebrow"><span class="dot"></span>Já treinei</div>
         <h3>Volta pro tatame no seu nível.</h3>
-        <p>Gi e No-Gi todo dia, turma que compete e treino que te puxa pra cima — sem repetir o básico que você já sabe.</p>
+        <p>Gi e No-Gi todo dia, turma que compete e treino que te puxa pra cima, sem repetir o básico que você já sabe.</p>
         <a class="more" href="#aula" data-origem="pra-quem" data-turma="Adulto">
           <span>Quero minha aula grátis</span><span class="arrow-r"></span>
         </a>
@@ -3664,7 +4310,7 @@
       </div>
       <p class="lead">
         Aqui ninguém treina por treinar. Em uma única aula você passa pelos
-        quatro pilares que sustentam o aluno Imperial — e sai sabendo
+        quatro pilares que sustentam o aluno Imperial. Sai sabendo
         exatamente onde está pisando.
       </p>
     </div>
@@ -3692,7 +4338,7 @@
         </div>
         <div class="num">02</div>
         <h3>Condicionamento</h3>
-        <p>Você vai suar, mas no seu ritmo. O treino se ajusta a quem chegou hoje e a quem compete no fim de semana — ninguém fica pra trás nem de fora.</p>
+        <p>Você vai suar, mas no seu ritmo. O treino se ajusta a quem chegou hoje e a quem compete no fim de semana. Ninguém fica pra trás nem de fora.</p>
         <div class="more">
           <span>Ver detalhes</span>
           <span class="arrow-r"></span>
@@ -3700,10 +4346,8 @@
       </article>
 
       <article class="method-card" data-method="03">
-        <div class="card-photo has-video">
-          <video muted loop autoplay playsinline preload="metadata" poster="assets/metodo-03-mentalidade-hq.jpg" aria-label="Vídeo do treino da equipe">
-            <source src="assets/metodo-03-mentalidade.mp4" type="video/mp4" />
-          </video>
+        <div class="card-photo">
+          <img src="assets/equipe-bandeira.jpg" alt="Equipe Imperial reunida com a bandeira da academia" loading="lazy" decoding="async" />
         </div>
         <div class="num">03</div>
         <h3>Mentalidade</h3>
@@ -3720,7 +4364,7 @@
         </div>
         <div class="num">04</div>
         <h3>Comunidade</h3>
-        <p>Você não vai treinar sozinho num canto. Chegou, já tem alguém puxando você pra roda — é o pilar que faz o aluno voltar na segunda aula.</p>
+        <p>Você não vai treinar sozinho num canto. Chegou, já tem alguém puxando você pra roda. É o pilar que faz o aluno voltar na segunda aula.</p>
         <div class="more">
           <span>Ver detalhes</span>
           <span class="arrow-r"></span>
@@ -3744,7 +4388,7 @@
         <h2>Você já viu por lá.<br/>Agora vê <span class="accent">de perto.</span></h2>
       </div>
       <p class="lead">
-        Treino, campeonato, graduação e a rotina real da equipe — direto do
+        Treino, campeonato, graduação e a rotina real da equipe, direto do
         nosso perfil. Tudo o que você vê aqui acontece toda semana,
         no mesmo tatame onde vai ser sua aula grátis.
       </p>
@@ -3758,7 +4402,7 @@
         <div class="eyebrow"><span class="dot"></span>Em destaque</div>
         <h3>Isso é <span class="accent">Imperial.</span></h3>
         <p>
-          Dá o play e vê como é o nosso tatame por dentro — treino de verdade,
+          Dá o play e vê como é o nosso tatame por dentro: treino de verdade,
           equipe junto e o padrão que a gente cobra em cada aula.
         </p>
         <a href="https://www.instagram.com/reel/DaA2DAzR9ZH/" target="_blank" rel="noopener" class="btn btn-secondary">
@@ -3787,7 +4431,7 @@
         <div class="insta-group-head">
           <span class="tag">Infantil &amp; Juvenil</span>
           <h3>Kids e teens <span class="accent">no tatame</span></h3>
-          <p>Disciplina, respeito e confiança — do jeito que criança entende.</p>
+          <p>Disciplina, respeito e confiança, do jeito que criança entende.</p>
         </div>
         <div class="insta-grid">
         <div class="insta-card"><iframe src="https://www.instagram.com/p/DHdmbl9gepQ/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Turma infantil da Imperial Jiu Jitsu"></iframe></div>
@@ -3800,7 +4444,7 @@
         <div class="insta-group-head">
           <span class="tag">Campeonato</span>
           <h3>Pódio <span class="accent">Imperial</span></h3>
-          <p>Quem treina aqui compete — e volta com medalha.</p>
+          <p>Quem treina aqui compete e volta com medalha.</p>
         </div>
         <div class="insta-grid">
         <div class="insta-card"><iframe src="https://www.instagram.com/p/DGawgfNJNxi/embed/" loading="lazy" scrolling="no" allowtransparency="true" frameborder="0" title="Campeonato — equipe Imperial Jiu Jitsu"></iframe></div>
@@ -3820,6 +4464,63 @@
     </div>
   </div>
 </section>
+<!-- ================= 06 TREINO FEMININO ================= -->
+<section class="fem" id="feminino" data-screen-label="05b Feminino">
+  <div class="container">
+
+    <header class="fem-head reveal">
+      <div class="eyebrow on-dark"><span class="dot"></span>Turma feminina</div>
+      <h2 class="display">O tatame também<br/>é <span class="accent">delas.</span></h2>
+      <p class="fem-lead">
+        Aula feminina com professora, turma só de mulheres e ninguém te olhando
+        de canto. Você entra sem saber nada, sai sabendo se defender
+        e volta porque gostou, não porque prometeu.
+      </p>
+    </header>
+
+    <div class="fem-shots reveal">
+      <figure class="fem-shot fem-shot--lead">
+        <img src="assets/feminino-01.jpg" alt="Alunas da turma feminina da Imperial Jiu Jitsu no tatame, da faixa branca a faixa preta" loading="lazy" decoding="async" onerror="this.closest('.fem-shot').classList.add('is-empty')" />
+        <figcaption>Turma feminina · terça e quinta</figcaption>
+      </figure>
+      <div class="fem-shots-row">
+        <figure class="fem-shot">
+          <img src="assets/feminino-02.jpg" alt="Aluna da Imperial com a medalha conquistada em campeonato" loading="lazy" decoding="async" onerror="this.closest('.fem-shot').classList.add('is-empty')" />
+        </figure>
+        <figure class="fem-shot">
+          <img src="assets/feminino-03.jpg" alt="Turma da Imperial reunida no tatame depois do treino" loading="lazy" decoding="async" onerror="this.closest('.fem-shot').classList.add('is-empty')" />
+        </figure>
+      </div>
+    </div>
+
+    <ul class="fem-points reveal-stagger">
+      <li>
+        <span class="n">01</span>
+        <h3>Você não vai ser a única.</h3>
+        <p>Turma fechada de mulheres, do zero à faixa colorida. Ninguém começa sozinha aqui.</p>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <h3>Defesa pessoal de verdade.</h3>
+        <p>Como sair de agarrão, de queda e de posição desvantajosa. Treinado com resistência, não em teoria.</p>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <h3>Kimono emprestado.</h3>
+        <p>Vem de roupa de treino. A gente empresta o kimono na primeira aula e você não gasta nada pra testar.</p>
+      </li>
+    </ul>
+
+    <div class="fem-cta reveal">
+      <p>Primeira aula da turma feminina é <b>grátis</b>.</p>
+      <a href="#aula" class="btn btn-primary" data-origem="feminino" data-turma="Feminino">
+        Quero minha aula grátis <span class="arrow"></span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
 <!-- ================= 06 PRIMEIRA AULA ================= -->
 <section class="steps section-pad" id="primeira-aula" data-screen-label="06 Primeira aula">
   <div class="container">
@@ -3869,7 +4570,7 @@
         </figure>
         <div class="guia-body">
           <h3>Baixa o guia e monta a mochila</h3>
-          <p>São 15 páginas com a lista do que levar, o que deixar em casa, como a aula funciona e a grade completa. Camiseta, short sem bolso, água e chinelo — o kimono a gente empresta.</p>
+          <p>São 15 páginas com a lista do que levar, o que deixar em casa, como a aula funciona e a grade completa. Camiseta, short sem bolso, água e chinelo. O kimono a gente empresta.</p>
           <a class="guia-link" href="assets/guia-primeiro-treino.pdf" download data-guia>
             Baixar o guia em PDF <span class="arrow-r"></span>
           </a>
@@ -3896,7 +4597,7 @@
       <div>
         <div class="eyebrow"><span class="dot"></span>Guia gratuito</div>
         <h3>O que levar pro tatame</h3>
-        <p>15 páginas, direto no seu celular. Sai junto com a confirmação da sua aula grátis — mas se quiser dar uma olhada antes, é só baixar.</p>
+        <p>15 páginas, direto no seu celular. Sai junto com a confirmação da sua aula grátis. Se quiser dar uma olhada antes, é só baixar.</p>
         <div class="guia-cta-actions">
           <a class="btn btn-primary" href="#aula" data-origem="guia-cta">Quero minha aula grátis <span class="arrow"></span></a>
           <a class="btn btn-secondary" href="assets/guia-primeiro-treino.pdf" download data-guia>Baixar o guia</a>
@@ -3919,8 +4620,8 @@
       </div>
       <p class="lead">
         Manhã, almoço, tarde para o juvenil e a sessão da noite.
-        Clique no horário que encaixa na sua rotina e confirme sua presença —
-        leva 20 segundos e a vaga já fica no seu nome.
+        Clique no horário que encaixa na sua rotina e confirme sua presença.
+        Leva 20 segundos e a vaga já fica no seu nome.
       </p>
     </div>
 
@@ -4061,15 +4762,19 @@
         <h2>Escolhe o ritmo.<br/><span class="accent">Testa antes.</span></h2>
       </div>
       <p class="lead">
-        A primeira aula é grátis. Os planos são pra depois que você já sabe que quer voltar.
+        A primeira aula é grátis. Plano é conversa pra depois, quando você já souber que quer voltar.
       </p>
     </div>
+
+    <div class="plans-base reveal" id="plansBase"></div>
+
+    <p class="plans-step">Depois é só escolher por quanto tempo:</p>
 
     <div class="plans-grid reveal-stagger" id="plansGrid"></div>
     <div class="plan-kids-wrap reveal" id="planKids"></div>
 
     <p class="plans-foot">
-      Sem taxa de matrícula · Cancelamento simples · Kids tem plano próprio — pergunta no chat
+      Sem taxa de matrícula · Sem multa pra cancelar · Ninguém paga nada pra experimentar
     </p>
   </div>
 </section>
@@ -4140,7 +4845,7 @@
         pilares num treino e decide depois.
       </p>
       <div class="perks">
-        <div class="perk">100% grátis — sem cartão, sem matrícula</div>
+        <div class="perk">100% grátis, sem cartão e sem matrícula</div>
         <div class="perk">Kimono emprestado se você não tiver</div>
         <div class="perk">Faixa-preta conduzindo do início ao fim</div>
         <div class="perk">Conversa pós-treino sobre seu próximo passo</div>
@@ -4218,6 +4923,7 @@
           <li><a href="#horarios">Horários</a></li>
           <li><a href="#planos">Planos</a></li>
           <li><a href="#aula">Aula Grátis</a></li>
+          <li><a href="/alunos">Sou aluno</a></li>
         </ul>
       </div>
 
@@ -4311,9 +5017,7 @@
       <div class="slot" data-slot="02">
         <video muted loop playsinline preload="none" poster="assets/metodo-02-condicionamento-hq.jpg" aria-label="Vídeo dos atletas Imperial campeões"><source src="assets/metodo-02-condicionamento.mp4" type="video/mp4" /></video>
       </div>
-      <div class="slot" data-slot="03">
-        <video muted loop playsinline preload="none" poster="assets/metodo-03-mentalidade-hq.jpg" aria-label="Vídeo do atleta Imperial medalhista"><source src="assets/metodo-03-mentalidade.mp4" type="video/mp4" /></video>
-      </div>
+      <div class="slot" data-slot="03"><img src="assets/equipe-bandeira.jpg" alt="Equipe Imperial reunida com a bandeira da academia" decoding="async" /></div>
       <div class="slot" data-slot="04"><img src="assets/metodo-04-comunidade.jpg" alt="Comunidade Imperial reunida na praia" decoding="async" /></div>
       <button class="slot-nav prev" type="button" data-method-step="-1" aria-label="Pilar anterior">‹</button>
       <button class="slot-nav next" type="button" data-method-step="1" aria-label="Próximo pilar">›</button>
@@ -4408,22 +5112,48 @@
   // [[dono confirma]] — a linha de micro-prova do hero.
   const HERO_PROOF = '+120 alunos · faixa-preta no tatame · 1ª aula grátis';
 
+  // [[dono confirma]] — o que TODO plano inclui. Fica visível uma vez só,
+  // acima dos cards, pra pessoa saber o mínimo que ela leva em qualquer opção
+  // em vez de decifrar "tudo do plano anterior" card a card.
+  const PLAN_BASE = {
+    title: 'Em qualquer plano, o treino é o mesmo',
+    items: [
+      'Venha quantos dias quiser, ninguém conta sua frequência',
+      'Gi e No-Gi, sem separar o que você pode treinar',
+      'Qualquer horário da grade, inclusive sábado',
+      'Turma de iniciante com o professor do seu lado',
+      'Kimono emprestado enquanto você não tem o seu',
+      'Sem taxa de matrícula pra começar',
+    ],
+  };
+
   // [[dono confirma]] — preços. price: null mostra "Consultar no WhatsApp"
   // e o CTA vira link de WhatsApp, em vez de inventar valor.
+  // `extras` = só o que esse plano soma em cima da base acima.
   const PLANS = [
     {
-      name: 'Mensal', badge: null, price: 180, note: 'sem fidelidade',
-      items: ['Gi + No-Gi', 'Todos os horários', 'Kimono emprestado no 1º mês'],
+      name: 'Mensal', badge: null, price: 180, note: 'sem fidelidade · cancela quando quiser',
+      extrasLabel: 'Pra quem ainda tá conhecendo a rotina. Mês a mês, sem amarra.',
+      extras: [],
     },
     {
       name: 'Trimestral', badge: 'Mais escolhido', featured: true, price: null,
       note: 'cobrado a cada 3 meses',
-      items: ['Tudo do Mensal', '1 camisa da equipe', 'Prioridade em campeonato'],
+      extrasLabel: 'Três meses é o tempo em que o corpo pega o jeito. O que muda:',
+      extras: [
+        'Conversa com o professor sobre o seu jogo a cada ciclo',
+        'Camisa da equipe, pra você deixar de ser visita',
+      ],
     },
     {
       name: 'Anual', badge: 'Melhor valor', price: null,
       note: 'equivale a 2 meses grátis',
-      items: ['Tudo do Trimestral', 'Kimono da equipe', 'Graduação inclusa'],
+      extrasLabel: 'Um ano é onde o jiu-jitsu vira parte da sua vida. O que muda:',
+      extras: [
+        'Kimono da equipe, pra treinar com o nome da casa',
+        'Preparação pra graduação junto com o professor',
+        'Mesmo valor do começo ao fim dos 12 meses',
+      ],
     },
   ];
 
@@ -4434,7 +5164,13 @@
     badge: 'Ter · Qui · 17h',
     price: null,
     note: 'irmãos com desconto',
-    items: ['Turma separada por idade', 'Professor dedicado', 'Pais assistem', 'Graduação infantil'],
+    extrasLabel: 'Na turma infantil, o que os pais mais perguntam:',
+    items: [
+      'Turma separada por idade, criança treina com criança',
+      'Professor que fica só com eles a aula inteira',
+      'Você pode assistir de perto, sempre',
+      'Disciplina e respeito antes de qualquer técnica',
+    ],
   };
 
   // As mesmas 6 perguntas alimentam a seção #duvidas e os atalhos do chat.
@@ -4454,12 +5190,12 @@
     },
     {
       q: 'Quanto custa?',
-      a: 'Os planos estão logo abaixo. A primeira aula é grátis e sem compromisso — você decide depois de sentir o tatame.',
+      a: 'Os planos estão logo abaixo. A primeira aula é grátis e sem compromisso. Você decide depois de sentir o tatame.',
       cta: true,
     },
     {
       q: 'Tem idade mínima ou máxima?',
-      a: 'Kids a partir de 5 anos (Ter/Qui 17h). Adulto não tem limite — a turma vai de 16 a 60+.',
+      a: 'Kids a partir de 5 anos (Ter/Qui 17h). Adulto não tem limite: a turma vai de 16 a 60+.',
     },
     {
       q: 'Tive lesão / tenho limitação.',
@@ -4590,7 +5326,7 @@
   // navegadores) enquanto está visível. O botão de som é o gesto do usuário
   // que libera o áudio; só um card toca com som por vez.
   (function () {
-    const vids = Array.from(document.querySelectorAll(".card-photo video, .method-photo video"));
+    const vids = Array.from(document.querySelectorAll(".card-photo video, .method-photo video, .hero-video"));
     if (!vids.length) return;
     const inlineVids = vids.filter((v) => v.closest(".card-photo"));
 
@@ -4863,7 +5599,7 @@
     if (/\b(como|o que|quanto|qual|quais|por que|funciona)\b/.test(t)) return null;
 
     if (/^(oi|ola|salve|opa|eai|e ai|bom dia|boa tarde|boa noite|hey|hi|hello)[\s.!?]*$/.test(t)) {
-      return 'Salve! Manda sua dúvida aí — sobre treinos, horários, aula grátis, o que precisar.';
+      return 'Salve! Manda sua dúvida aí: treinos, horários, aula grátis, o que precisar.';
     }
     if (/\b(agendar|agendamento|marcar|quero treinar|quero comecar|quero fazer)\b/.test(t)) {
       return 'Pra agendar sua aula experimental grátis, clica no botão "Aula Grátis" aqui em cima do chat. É 1 minutinho.';
@@ -4872,7 +5608,7 @@
       return 'WhatsApp da academia: (71) 99240-3473. Pode chamar a qualquer hora.';
     }
     if (/\b(insta|instagram)\b/.test(t)) {
-      return 'No Instagram: @imperialjiujitsu — treino, campeonato e a rotina da equipe.';
+      return 'No Instagram a gente é @imperialjiujitsu: treino, campeonato e a rotina da equipe.';
     }
     return null;
   }
@@ -4897,7 +5633,7 @@
     {
       k: 'criancas',
       re: /\b(crianca|criancas|filho|filha|kids|infantil|juvenil|adolescente|teen|menor de idade|meu moleque)\b/,
-      a: 'Tem sim: a turma Juvenil (kids e teens) treina Terça e Quinta às 17h, no tatame infantil. É a mesma metodologia dos adultos adaptada pra idade — disciplina, respeito e confiança antes de qualquer técnica. A primeira aula da criança também é grátis. Pra confirmar a faixa etária certinha do seu filho, chama no WhatsApp ' + WHATS + '.'
+      a: 'Tem sim: a turma Juvenil (kids e teens) treina Terça e Quinta às 17h, no tatame infantil. É a mesma metodologia dos adultos adaptada pra idade: disciplina, respeito e confiança antes de qualquer técnica. A primeira aula da criança também é grátis. Pra confirmar a faixa etária certinha do seu filho, chama no WhatsApp ' + WHATS + '.'
     },
     {
       k: 'gi-nogi',
@@ -4907,7 +5643,7 @@
     {
       k: 'preco',
       re: /\b(preco|precos|valor|valores|quanto custa|custa|mensalidade|plano|planos|matricula|taxa|pagamento|caro|barato)\b/,
-      a: 'Valores de plano e matrícula eu prefiro não chutar — quem passa isso certinho é a recepção, no WhatsApp ' + WHATS + '. O que eu garanto: a aula experimental é 100% grátis, sem cartão e sem compromisso. Muita gente prefere sentir o tatame antes de falar de preço.'
+      a: 'Valores de plano e matrícula eu prefiro não chutar. Quem passa isso certinho é a recepção, no WhatsApp ' + WHATS + '. O que eu garanto: a aula experimental é 100% grátis, sem cartão e sem compromisso. Muita gente prefere sentir o tatame antes de falar de preço.'
     },
     {
       k: 'aula-experimental',
@@ -4922,27 +5658,27 @@
     {
       k: 'condicionamento',
       re: /\b(fora de forma|sedentario|gordo|acima do peso|sem condicionamento|velho|idade|nao aguento|lesao|joelho|coluna|ombro|machucado|cirurgia)\b/,
-      a: 'Ninguém chega pronto — chega pra ficar. A intensidade é calibrada pra quem entrou hoje, e a ideia é você sair cansado, não quebrado. Tem gente de todas as idades e níveis no mesmo tatame. Se você tem lesão ou restrição médica, avisa antes que o professor adapta o treino: manda no WhatsApp ' + WHATS + ' que a gente já se organiza.'
+      a: 'Ninguém chega pronto, chega pra ficar. A intensidade é calibrada pra quem entrou hoje, e a ideia é você sair cansado, não quebrado. Tem gente de todas as idades e níveis no mesmo tatame. Se você tem lesão ou restrição médica, avisa antes que o professor adapta o treino: manda no WhatsApp ' + WHATS + ' que a gente já se organiza.'
     },
     {
       k: 'mulheres',
       re: /\b(mulher|mulheres|feminino|garota|menina|elas treinam|minha esposa|namorada)\b/,
-      a: 'Treinam sim, na mesma turma. A Imperial tem mulheres do iniciante ao time de competição — dá pra ver na foto da equipe aqui do site. Quem chega nova é acolhida pelo grupo, não deixada num canto: isso é literalmente um dos nossos quatro pilares.'
+      a: 'Treinam sim, na mesma turma. A Imperial tem mulheres do iniciante ao time de competição, dá pra ver na foto da equipe aqui do site. Quem chega nova é acolhida pelo grupo, não deixada num canto: isso é literalmente um dos nossos quatro pilares.'
     },
     {
       k: 'competicao',
       re: /\b(compet\w*|campeonato|torneio|podio|medalha)\b/,
-      a: 'Tem equipe de competição estruturada, e a galera volta com medalha — dá uma olhada na seção "Pódio Imperial" aqui do site. Mas competir é escolha sua: a maioria treina pela técnica, pelo condicionamento e pela cabeça, sem nunca pisar num campeonato.'
+      a: 'Tem equipe de competição estruturada, e a galera volta com medalha. Dá uma olhada na seção "Pódio Imperial" aqui do site. Mas competir é escolha sua: a maioria treina pela técnica, pelo condicionamento e pela cabeça, sem nunca pisar num campeonato.'
     },
     {
       k: 'faixa',
       re: /\b(faixa|graduacao|graduar|azul|roxa|marrom|preta|evoluir|quanto tempo pra)\b/,
-      a: 'A graduação segue um currículo estruturado por faixa: cada movimento é destrinchado, drillado e refinado até virar reflexo, e a faixa vem quando o jogo acompanha. Não tem prazo fixo — depende de frequência e evolução. Quem conduz o treino aqui é faixa-preta.'
+      a: 'A graduação segue um currículo estruturado por faixa: cada movimento é destrinchado, drillado e refinado até virar reflexo, e a faixa vem quando o jogo acompanha. Não tem prazo fixo, depende de frequência e evolução. Quem conduz o treino aqui é faixa-preta.'
     },
     {
       k: 'endereco',
       re: /\b(onde (fica|e|voces|estao)|endereco|localizacao|como chego|chegar|bairro|rua|estacionamento|mapa|perto de)\b/,
-      a: 'A academia fica em Salvador, Bahia. O ponto exato está no Google Maps — tem o botão "Ver no Google Maps" na seção "Onde te esperamos" aqui do site, com o mapa embutido. Tem estacionamento próximo e o tatame é climatizado. Se quiser a referência do bairro na mão, chama no WhatsApp ' + WHATS + '.'
+      a: 'A academia fica em Salvador, Bahia. O ponto exato está no Google Maps, tem o botão "Ver no Google Maps" na seção "Onde te esperamos" aqui do site, com o mapa embutido. Tem estacionamento próximo e o tatame é climatizado. Se quiser a referência do bairro na mão, chama no WhatsApp ' + WHATS + '.'
     },
     {
       k: 'funcionamento',
@@ -4952,7 +5688,7 @@
     {
       k: 'contato',
       re: /\b(whatsapp|whats|zap|telefone|contato|instagram|insta|fal(ar|o|am)\b|atendente|humano|numero)\b/,
-      a: 'WhatsApp da academia: ' + WHATS + ' — pode chamar a qualquer hora, tem gente de verdade do outro lado. No Instagram a gente é @imperialjiujitsu: treino, campeonato e a rotina da equipe.'
+      a: 'WhatsApp da academia: ' + WHATS + '. Pode chamar a qualquer hora, tem gente de verdade do outro lado. No Instagram a gente é @imperialjiujitsu: treino, campeonato e a rotina da equipe.'
     },
     {
       k: 'metodologia',
@@ -5106,7 +5842,7 @@ TOM:
     wrap.innerHTML = '<div class="tools-label">O que eu posso fazer por você</div>'
       + '<button type="button" class="tool-card" data-tool="trial">'
       +   '<div class="tool-icon">01</div>'
-      +   '<div class="tool-info"><span class="tool-title">Agendar aula grátis</span><span class="tool-desc">Marque seu 1º treino — sem compromisso, sem mensalidade</span></div>'
+      +   '<div class="tool-info"><span class="tool-title">Agendar aula grátis</span><span class="tool-desc">Marque seu 1º treino, sem compromisso e sem mensalidade</span></div>'
       +   '<span class="tool-arrow"></span>'
       + '</button>'
       + '<button type="button" class="tool-card" data-tool="session">'
@@ -5133,7 +5869,7 @@ TOM:
         else if (t === 'info') {
           clearTools();
           renderMessage('user', 'Quero tirar uma dúvida');
-          renderMessage('ai', 'Beleza, manda a pergunta aí embaixo — sobre horários, faixas, metodologia, o que precisar. Ou escolhe uma das sugestões abaixo.');
+          renderMessage('ai', 'Beleza, manda a pergunta aí embaixo: horários, faixas, metodologia, o que precisar. Ou escolhe uma das sugestões abaixo.');
           renderSuggestions();
         }
         else if (t === 'whatsapp') {
@@ -5223,7 +5959,7 @@ TOM:
     bookingFlow = { mode: 'trial', step: 'name', data: {} };
     setQuickActive('trial');
     chatText.placeholder = 'Digite seu nome completo...';
-    renderMessage('ai', 'Demorou! Vamos agendar sua aula experimental — grátis e sem compromisso. Primeiro, qual seu nome completo?');
+    renderMessage('ai', 'Demorou! Vamos agendar sua aula experimental, grátis e sem compromisso. Primeiro, qual seu nome completo?');
     renderFlowControls();
     chatText.focus();
   }
@@ -5283,7 +6019,7 @@ TOM:
           return;
         }
         const labels = slots.map(function(s){ return s.t + '  ·  ' + TYPE_LABEL[s.k]; });
-        renderMessage('ai', DAY_FULL[choice] + ' — qual horário e modalidade?');
+        renderMessage('ai', DAY_FULL[choice] + '. Qual horário e modalidade?');
         renderChips(labels, function(_, idx) {
           const slot = slots[idx];
           f.data.time = slot.t;
@@ -5330,7 +6066,7 @@ TOM:
           window.open('https://wa.me/5571992403473?text=' + msg, '_blank');
           const firstName = f.data.name.split(/\s+/)[0];
           renderMessage('ai', 'Te direcionei pro WhatsApp da academia, ' + firstName + '. Continue por lá pra confirmar. Já te coloquei no roster da ' + DAY_FULL[f.data.day] + ' às ' + f.data.time + '. Boas mãos.');
-          renderMessage('ai', 'Antes de vir, baixa o guia do primeiro treino — tem a lista do que levar e como a aula funciona: ' + location.origin + '/assets/guia-primeiro-treino.pdf');
+          renderMessage('ai', 'Antes de vir, baixa o guia do primeiro treino. Tem a lista do que levar e como a aula funciona: ' + location.origin + '/assets/guia-primeiro-treino.pdf');
           bookingFlow = null;
           setQuickActive(null);
           chatText.placeholder = 'Pergunte sobre treinos, horários, aula grátis...';
@@ -5384,7 +6120,7 @@ TOM:
               console.warn('[chat] não foi possível confirmar a presença agora.');
               const msg = 'Oi! Quero confirmar presença no treino de ' + DAY_FULL[d.day] + ' às ' + d.time + ' (' + TYPE_LABEL[d.type] + '). Meu nome: ' + d.name + '.';
               const wa = 'https://api.whatsapp.com/send?phone=5571992403473&text=' + encodeURIComponent(msg);
-              renderMessage('ai', firstName + ', não consegui registrar sua presença automaticamente — sua vaga ainda NÃO está garantida. Confirma no WhatsApp que a gente registra na hora: ' + wa);
+              renderMessage('ai', firstName + ', não consegui registrar sua presença automaticamente, então sua vaga ainda NÃO está garantida. Confirma no WhatsApp que a gente registra na hora: ' + wa);
             });
         }, { btnLabel: 'Adicionar no roster →', doneLabel: '→ Enviando confirmação' });
       }
@@ -5411,7 +6147,7 @@ TOM:
       if (f.step === 'name') {
         const nomeOk = validaNome(text);
         if (!nomeOk) {
-          renderMessage('ai', 'Preciso do seu nome de verdade pra registrar — só letras, entre 2 e 80 caracteres.');
+          renderMessage('ai', 'Preciso do seu nome de verdade pra registrar: só letras, entre 2 e 80 caracteres.');
           return true;
         }
         f.data.name = nomeOk;
@@ -5436,7 +6172,7 @@ TOM:
       if (f.step === 'name') {
         const nomeOk = validaNome(text);
         if (!nomeOk) {
-          renderMessage('ai', 'Preciso do seu nome de verdade pra registrar — só letras, entre 2 e 80 caracteres.');
+          renderMessage('ai', 'Preciso do seu nome de verdade pra registrar: só letras, entre 2 e 80 caracteres.');
           return true;
         }
         f.data.name = nomeOk;
@@ -5499,7 +6235,7 @@ TOM:
       chatHistory.push({ role: 'ai', content: cleaned });
     } catch (err) {
       typingNode.remove();
-      renderMessage('ai', 'Não consegui puxar essa resposta agora. Chama no WhatsApp (71) 99240-3473 que a gente te responde direto — ou pergunta sobre aula grátis, horários, kimono, turma infantil ou Gi/No-Gi que eu respondo na hora.');
+      renderMessage('ai', 'Não consegui puxar essa resposta agora. Chama no WhatsApp (71) 99240-3473 que a gente te responde direto. Ou pergunta sobre aula grátis, horários, kimono, turma infantil ou Gi/No-Gi que eu respondo na hora.');
       console.warn('[chat] resposta indisponível no momento.');
     } finally {
       isLoading = false;
@@ -5620,13 +6356,32 @@ TOM:
         ' <span class="arrow"></span></a>';
     }
 
+    const baseWrap = document.getElementById('plansBase');
+    if (baseWrap) {
+      baseWrap.innerHTML = '<h3>' + escapeHtml(PLAN_BASE.title) + '</h3>' +
+        '<ul>' + PLAN_BASE.items.map(function (i) {
+          return '<li>' + escapeHtml(i) + '</li>';
+        }).join('') + '</ul>';
+    }
+
+    // Card lista só o que o plano SOMA em cima da base — o mínimo já está
+    // explicado uma vez no bloco acima.
+    function extrasHtml(p) {
+      const label = p.extrasLabel ? '<p class="plan-extras-label">' + escapeHtml(p.extrasLabel) + '</p>' : '';
+      const list = p.extras || p.items || [];
+      if (!list.length) return label;
+      return label + '<ul>' + list.map(function (i) {
+        return '<li>' + escapeHtml(i) + '</li>';
+      }).join('') + '</ul>';
+    }
+
     grid.innerHTML = PLANS.map(function (p) {
       return '<article class="plan ' + (p.featured ? 'is-featured' : '') + '">' +
         (p.badge ? '<span class="badge">' + escapeHtml(p.badge) + '</span>' : '') +
         '<h3>' + escapeHtml(p.name) + '</h3>' +
         priceHtml(p) +
         '<p class="note">' + escapeHtml(p.note || '') + '</p>' +
-        '<ul>' + (p.items || []).map(function (i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('') + '</ul>' +
+        extrasHtml(p) +
         ctaHtml(p, 'planos') +
         '</article>';
     }).join('');
@@ -5638,7 +6393,7 @@ TOM:
         '<div class="plan-kids-info">' +
           '<span class="badge">' + escapeHtml(k.badge) + '</span>' +
           '<h3>' + escapeHtml(k.name) + '</h3>' +
-          '<ul>' + k.items.map(function (i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('') + '</ul>' +
+          extrasHtml(k) +
         '</div>' +
         '<div class="plan-kids-buy">' + priceHtml(k) +
           '<p class="note">' + escapeHtml(k.note || '') + '</p>' +
@@ -5666,7 +6421,7 @@ TOM:
     '01': {
       tag: 'Pilar 01',
       titleHtml: 'Técnica que <span class="accent">vence</span>.',
-      lead: 'Você não vai copiar posição no escuro. Cada movimento é destrinchado, drillado e refinado até virar reflexo — sistemas modernos de passagem, retenção de guarda e finalização, testados em alto nível. Na aula grátis você já leva o primeiro pra casa.',
+      lead: 'Você não vai copiar posição no escuro. Cada movimento é destrinchado, drillado e refinado até virar reflexo. São sistemas modernos de passagem, retenção de guarda e finalização, testados em alto nível. Na aula grátis você já leva o primeiro pra casa.',
       bullets: [
         'Currículo estruturado por faixa',
         'Drills focados em timing e retenção',
@@ -5677,7 +6432,7 @@ TOM:
     '02': {
       tag: 'Pilar 02',
       titleHtml: 'Gás de <span class="accent">luta</span>.',
-      lead: 'Preparação física feita pro jiu jitsu, não pra academia: força funcional, mobilidade e gás pra aguentar 10 minutos de luta sem desmontar. Se você está começando do zero, o professor calibra a intensidade — você sai cansado, não quebrado.',
+      lead: 'Preparação física feita pro jiu jitsu, não pra academia: força funcional, mobilidade e gás pra aguentar 10 minutos de luta sem desmontar. Se você está começando do zero, o professor calibra a intensidade. Você sai cansado, não quebrado.',
       bullets: [
         'Força funcional grappling-specific',
         'Mobilidade de quadril e ombros',
@@ -5688,7 +6443,7 @@ TOM:
     '03': {
       tag: 'Pilar 03',
       titleHtml: 'Cabeça <span class="accent">forte</span>.',
-      lead: 'O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo. É o pilar que os alunos dizem sentir primeiro fora daqui — no trabalho, em casa, no trânsito.',
+      lead: 'O tatame ensina antes de tudo a controlar a si mesmo. Disciplina, paciência sob pressão e a calma de quem sabe o que está fazendo. É o pilar que os alunos dizem sentir primeiro fora daqui: no trabalho, em casa, no trânsito.',
       bullets: [
         'Disciplina diária e ritual de treino',
         'Foco e leitura sob pressão',
@@ -6118,7 +6873,7 @@ TOM:
     const name = validaNome(nameEl.value);
     const belt = beltEl.value;
     if (!name) {
-      nameEl.setCustomValidity('Use só letras — entre 2 e 80 caracteres.');
+      nameEl.setCustomValidity('Use só letras, entre 2 e 80 caracteres.');
       nameEl.reportValidity();
       return;
     }
@@ -6171,7 +6926,7 @@ TOM:
       form.innerHTML = '<div class="booking-success is-fallback">'
         + '<div class="check">!</div>'
         + '<h4>Não consegui confirmar automaticamente</h4>'
-        + '<p>Sua vaga <b>ainda não está garantida</b>. Manda a confirmação no WhatsApp que a gente registra na hora — a mensagem já vai pronta.</p>'
+        + '<p>Sua vaga <b>ainda não está garantida</b>. Manda a confirmação no WhatsApp que a gente registra na hora, a mensagem já vai pronta.</p>'
         + '<a class="btn btn-primary" href="' + wa + '" target="_blank" rel="noopener">Confirmar no WhatsApp <span class="arrow"></span></a>'
         + '<button type="button" class="btn btn-secondary" id="bkSuccessClose">Fechar</button>'
         + '</div>';
@@ -6434,7 +7189,169 @@ TOM:
     });
     atualizar();
   })();
+
+  /* ============================================================
+     FASE 5 — video que toca sozinho ao entrar na tela
+     O autoplay do atributo dispara no load e o iOS pausa o video
+     quando ele sai da viewport, mas nao volta a tocar sozinho na
+     rolagem de volta. O observer devolve esse comportamento (e
+     pausa o que esta fora da tela, que e o que poupa bateria).
+     ============================================================ */
+  (function () {
+    var vids = document.querySelectorAll('.hero-video, .card-photo video');
+    if (!vids.length) return;
+
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduz.matches) {
+      vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
+      return;
+    }
+
+    // Sem IntersectionObserver o atributo autoplay ja cobre o basico.
+    if (!('IntersectionObserver' in window)) return;
+
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          // O play() pode ser rejeitado (economia de dados, aba oculta).
+          // Nao ha o que fazer nesse caso alem de manter o poster.
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          // Sair da secao tem que calar o video, nao so pausar: senao o
+          // audio volta sozinho quando a pessoa rola de volta.
+          if (!v.paused) v.pause();
+          if (!v.muted) {
+            v.muted = true;
+            var bt = v.parentElement && v.parentElement.querySelector('.sound-toggle');
+            if (bt) {
+              bt.setAttribute('aria-pressed', 'false');
+              bt.setAttribute('aria-label', 'Ativar som do vídeo');
+            }
+          }
+        }
+      });
+    }, { threshold: 0.25 });
+
+    vids.forEach(function (v) {
+      // So muda no primeiro load. Depois disso quem manda e o botao de som:
+      // re-mutar aqui apagava a escolha da pessoa a cada rolagem.
+      if (!v.dataset.somIniciado) {
+        v.muted = true;        // exigencia de autoplay dos navegadores
+        v.dataset.somIniciado = '1';
+      }
+      v.setAttribute('playsinline', '');
+      obs.observe(v);
+    });
+  })();
+
+  /* ============================================================
+     FASE 7 - links do menu abrem a secao em modal
+     A secao real e movida pro modal e devolvida ao fechar. Um
+     espacador da mesma altura fica no lugar dela pra rolagem nao
+     pular. Nada e duplicado, entao nao ha ID repetido.
+     ============================================================ */
+  // O markup do modal vem depois deste script no documento, entao ele
+  // ainda nao existe durante o parse. Espera o DOM fechar.
+  document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('secModal');
+    var corpo = document.getElementById('secBody');
+    var titulo = document.getElementById('secModalTitle');
+    if (!modal || !corpo) return;
+
+    var atual = null;
+    var espacador = null;
+    var voltarFoco = null;
+
+    function abrir(sec, rotulo, origem) {
+      if (atual) devolver();
+      atual = sec;
+      voltarFoco = origem || null;
+      espacador = document.createElement('div');
+      espacador.className = 'sec-holder';
+      espacador.style.height = sec.offsetHeight + 'px';
+      sec.parentNode.insertBefore(espacador, sec);
+      corpo.appendChild(sec);
+      // As animacoes de entrada dependem do observer, que nao dispara
+      // dentro do modal: sem isso o conteudo entra invisivel.
+      sec.classList.add('in', 'is-visible');
+      sec.querySelectorAll('.reveal, .reveal-stagger, .reveal-stagger > *').forEach(function (e) {
+        e.classList.add('in', 'is-visible');
+      });
+      titulo.textContent = rotulo || '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      corpo.scrollTop = 0;
+      var b = modal.querySelector('.sec-close');
+      if (b) b.focus();
+    }
+
+    function devolver() {
+      if (!atual || !espacador || !espacador.parentNode) return;
+      espacador.parentNode.insertBefore(atual, espacador);
+      espacador.parentNode.removeChild(espacador);
+      espacador = null;
+      atual = null;
+    }
+
+    function fechar() {
+      if (!atual) return;
+      devolver();
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (voltarFoco) voltarFoco.focus();
+      voltarFoco = null;
+    }
+
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) {
+      var alvo = a.getAttribute('href').slice(1);
+      if (!alvo) return;
+      a.addEventListener('click', function (ev) {
+        var sec = document.getElementById(alvo);
+        if (!sec) return;
+        ev.preventDefault();
+        abrir(sec, a.textContent.trim(), a);
+      });
+    });
+
+    modal.addEventListener('click', function (ev) {
+      if (ev.target.hasAttribute && ev.target.hasAttribute('data-sclose')) fechar();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && modal.classList.contains('open')) fechar();
+    });
+
+    // CTA dentro do modal que aponta pra outra secao fecha o modal antes:
+    // senao a pessoa clica em "quero minha aula" e nada acontece, porque o
+    // alvo esta atras do fundo escurecido.
+    corpo.addEventListener('click', function (ev) {
+      var link = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      var id = link.getAttribute('href').slice(1);
+      if (!id || !document.getElementById(id)) return;
+      fechar();
+    });
+  });
+
 </script>
+
+<!-- ================= MODAL DE SECAO =================
+     Nao duplica conteudo: a secao real e MOVIDA pra ca ao abrir e
+     devolvida ao fechar. Uma copia so no documento, entao grade,
+     formulario e carrosseis continuam funcionando sem reescrita. -->
+<div class=sec-modal id=secModal aria-hidden=true>
+  <div class=sec-backdrop data-sclose></div>
+  <div class=sec-shell role=dialog aria-modal=true aria-labelledby=secModalTitle>
+    <header class=sec-bar>
+      <span class=sec-title id=secModalTitle></span>
+      <button class=sec-close type=button data-sclose aria-label=Fechar>&times;</button>
+    </header>
+    <div class=sec-body id=secBody></div>
+  </div>
+</div>
 
 </body>
 </html>

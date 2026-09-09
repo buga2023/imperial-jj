@@ -15,7 +15,7 @@ export default defineConfig({
     {
       name: 'tela',
       testMatch: /.*\.tela\.spec\.ts/,
-      use: { ...devices['iPhone 13'], baseURL: 'http://localhost:3000/alunos' },
+      use: { ...devices['iPhone 13'], baseURL: 'http://localhost:3000' },
     },
   ],
   webServer: {

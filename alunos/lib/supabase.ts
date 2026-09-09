@@ -8,11 +8,21 @@ export function clienteNavegador() {
   return createBrowserClient(URL, ANON);
 }
 
+export type Faixa = 'branca' | 'azul' | 'roxa' | 'marrom' | 'preta';
+
 export type Perfil = {
   id: string;
   nome: string;
   foto_path: string | null;
-  faixa: 'branca' | 'azul' | 'roxa' | 'marrom' | 'preta' | null;
+  faixa: Faixa | null;
+  descricao: string | null;
   telefone: string | null;
   nascimento: string;
+  aprovado_em: string | null;
 };
+
+/** URL pública de um arquivo do bucket `rosto`. Nulo vira nulo. */
+export function urlDaFoto(path: string | null): string | null {
+  if (!path) return null;
+  return `${URL}/storage/v1/object/public/rosto/${path}`;
+}
