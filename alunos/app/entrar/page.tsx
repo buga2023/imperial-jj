@@ -41,7 +41,13 @@ export default function Entrar() {
       // motivo. Traduzo as que aparecem de verdade e mando o resto pro
       // WhatsApp, que é onde tem gente pra ajudar.
       const m = error.message.toLowerCase();
-      if (m.includes('invalid login')) setErro('E-mail ou senha não conferem.');
+      // "Email not confirmed" precisa vir antes de "invalid login": o
+      // Supabase às vezes devolve as duas coisas com a mesma cara, e
+      // dizer "senha errada" pra quem só não confirmou o e-mail manda a
+      // pessoa trocar a senha sem necessidade.
+      if (m.includes('not confirmed') || m.includes('email_not_confirmed'))
+        setErro('Sua conta existe, mas o e-mail ainda não foi confirmado. Procura o e-mail da Imperial, inclusive no spam.');
+      else if (m.includes('invalid login')) setErro('E-mail ou senha não conferem.');
       else if (m.includes('already registered')) setErro('Esse e-mail já tem conta. Tenta entrar.');
       else if (m.includes('rate') || m.includes('seconds')) setErro('Muitas tentativas seguidas. Espera um minuto.');
       else if (m.includes('password')) setErro('Essa senha é fraca demais. Usa pelo menos 8 caracteres.');
