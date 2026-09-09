@@ -149,8 +149,14 @@ create policy perfis_admin_aprova on public.perfis
 -- 5. A VIEW QUE O APP CONSOME
 -- Telefone e nascimento continuam fora. Descrição entra.
 -- Quem não foi aprovado não aparece para os colegas.
+--
+-- DROP antes do CREATE porque `create or replace view` só aceita
+-- acrescentar coluna no fim da lista, e `descricao` entra no meio.
+-- Derrubar é seguro: view não guarda dado, e nada no banco depende
+-- desta (o app é o único consumidor).
 -- ------------------------------------------------------------
-create or replace view public.perfis_publicos
+drop view if exists public.perfis_publicos;
+create view public.perfis_publicos
 with (security_invoker = true) as
   select id, nome, foto_path, faixa, descricao, criado_em
   from public.perfis
@@ -162,7 +168,8 @@ with (security_invoker = true) as
 -- security_invoker: quem não é admin não enxerga linha nenhuma aqui,
 -- porque a política de `perfis` já barra. A view não cria buraco.
 -- ------------------------------------------------------------
-create or replace view public.pendentes
+drop view if exists public.pendentes;
+create view public.pendentes
 with (security_invoker = true) as
   select id, nome, foto_path, faixa, descricao, criado_em
   from public.perfis
