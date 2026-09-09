@@ -18,10 +18,15 @@ export default defineConfig({
       use: { ...devices['iPhone 13'], baseURL: 'http://localhost:3000' },
     },
   ],
+  // Build de produção, não `next dev`. O servidor de dev compila cada
+  // rota na primeira visita, e com vários processos batendo em rotas
+  // frias ao mesmo tempo uns estouram o tempo — falha de teste que não
+  // corresponde a bug nenhum. O build já está compilado, e de quebra é
+  // o mesmo artefato que vai pro ar.
   webServer: {
-    command: 'npm run dev',
+    command: 'npm run build && npm run start',
     url: 'http://localhost:3000/alunos/entrar',
-    reuseExistingServer: true,
-    timeout: 120_000,
+    reuseExistingServer: false,
+    timeout: 180_000,
   },
 });
